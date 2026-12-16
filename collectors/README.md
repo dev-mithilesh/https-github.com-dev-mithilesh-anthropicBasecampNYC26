@@ -2,6 +2,8 @@
 
 Each collector is a small, focused agent the coordinator will call later. Until the coordinator exists, each of us builds and tests our collector on its own with `run_collector.py`.
 
+> **Status: prototype (beta).** The Social Media Collector is the first build and the reference for how we build collectors. Its build style and method (minimal agent, knowledge in the skill, weighted top 5, own summary, window since the last run, output check) are meant to be reviewed and reused by the other collectors, which apply the same methodology to different subjects and news intake parameters (sources, weighting, caps). Expect the method to change after that review.
+
 ## Our goal, the template's rigor
 
 We are not using the template's RFP intake (Deal Desk) scenario. Our goal is our own: a daily AI news report from a coordinator plus collector agents. What we keep from the template is its process and guardrails:
@@ -19,7 +21,7 @@ We are not using the template's RFP intake (Deal Desk) scenario. Our goal is our
 ## Conventions every collector follows
 
 - **Minimal agent, knowledge in the skill.** The agent spec (`collectors/<name>.py`) holds only a short system prompt, the model and the tools. How to collect lives in `skills/<name>-collector/SKILL.md`.
-- **Model:** Claude Haiku 5.5 (`claude-haiku-5-5`) by default; Sonnet 5.5 (`claude-sonnet-5-5`) only if a collector really needs more judgment.
+- **Model:** Claude Haiku 5.5 at **medium effort with reasoning** is the team standard: `"model": {"id": "claude-haiku-5-5", "effort": "medium"}`. Managed Agents runs reasoning (adaptive thinking) by default, and effort is pinned explicitly so it doesn't drift. Sonnet 5.5 (`claude-sonnet-5-5`) only if a collector really needs more judgment.
 - **Window:** the run message gives `WINDOW_START` and `WINDOW_END` in UTC. Nothing outside the window is reported. The window runs from the end of the last successful run to now; the first run (manual or queued) covers the last 24 hours. `run_collector.py` keeps this per collector for testing; the coordinator should own it later and pass one window to every collector.
 - **Weighted, max 5:** score every candidate with the skill's weighting and return only the 5 best. Fewer is fine; never pad.
 - **Own summary:** each collector writes a 2 to 3 sentence `collector_summary` of its findings.
@@ -46,4 +48,5 @@ We are not using the template's RFP intake (Deal Desk) scenario. Our goal is our
 
 | Collector | Owner | Model | Sources | Status |
 |---|---|---|---|---|
-| `social_media` | Gio | Haiku 5.5 | Hacker News, Lobsters, Anthropic News, Claude Blog, Claude Platform release notes, Claude Code releases, web search for X / Reddit / LinkedIn chatter | Built, test-run |
+| `social_media` | Gio | Haiku 5.5, medium, reasoning | Hacker News, Lobsters, Anthropic News, Claude Blog, Claude Platform release notes, Claude Code releases, web search for X / Reddit / LinkedIn chatter | Prototype (beta), test runs passing; Anthropic capped at 2 of 5 |
+| `gpu_pricing` | Gio | Haiku 5.5, medium, reasoning (planned) | Amazon GPU pricing | Next |

@@ -214,6 +214,11 @@ def check_output(spec: dict, out_dir: Path) -> bool:
     problems = []
     if len(items) > 5:
         problems.append(f"{len(items)} items, max is 5")
+    max_anthropic = spec.get("max_anthropic_items")
+    if max_anthropic is not None:
+        n = sum(1 for it in items if it.get("anthropic") or (it.get("score_breakdown") or {}).get("anthropic", 0) > 0)
+        if n > max_anthropic:
+            problems.append(f"{n} Anthropic items, max is {max_anthropic}")
     for i, it in enumerate(items, 1):
         if not it.get("url"):
             problems.append(f"item {i} has no url")

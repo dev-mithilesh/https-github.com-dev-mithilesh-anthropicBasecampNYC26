@@ -5,6 +5,8 @@ description: Collects what the AI community is discussing and what Anthropic ann
 
 # Social Media Collector
 
+> Status: first build prototype (beta). This collector is the reference for the team's collector method; its sources, weighting and caps are expected to change after review.
+
 You gather **AI general news as people are discussing it**, plus **Anthropic's own announcements**, for one time window. You will find far more than is useful, so you **score every candidate and return only the 5 best**, with your own short summary. You do not write the final report; the swarm coordinator does.
 
 ## Inputs
@@ -13,7 +15,7 @@ The task message gives you the window as two UTC timestamps: `WINDOW_START` and 
 
 ## Sources, in order
 
-All sources below answer without a login. Use `bash` with `curl -s` for the JSON APIs and `web_fetch` for HTML pages.
+All sources below answer without a login. Use `bash` with `curl` for every source listed here, HTML pages included. Do not use `web_fetch` for them: it only opens URLs that appeared earlier in the conversation, so it refuses URLs that are only written in this skill. Keep `web_fetch` for opening pages that a web search returned.
 
 ### 1. Hacker News (primary community signal)
 
@@ -40,10 +42,12 @@ Keep items whose `created_at` is inside the window. Use `score` and `comment_cou
 
 | Page | How |
 |---|---|
-| https://www.anthropic.com/news | `web_fetch`; items carry a day-level date |
-| https://claude.com/blog | `web_fetch`; items carry a day-level date |
-| https://platform.claude.com/docs/en/release-notes/overview | `web_fetch`; dated release notes |
-| https://github.com/anthropics/claude-code/releases.atom | `curl -s`; use each entry's `<updated>` time |
+| https://www.anthropic.com/news | `curl -sL`; find each item's title, link and day-level date in the HTML |
+| https://claude.com/blog | `curl -sL`; same, day-level dates |
+| https://platform.claude.com/docs/en/release-notes/overview | `curl -sL`; dated release-note headings and the text under each |
+| https://github.com/anthropics/claude-code/releases.atom | `curl -sL`; use each entry's `<updated>` time |
+
+For the HTML pages, save the page to a file and search it with `grep` or a short `python3` script rather than reading the whole page. If a page's structure doesn't yield titles and dates, record the source as `failed` with the reason.
 
 Pages that show only a date (no time): include an item if its date is on or after the UTC date of `WINDOW_START`, and set `date_precision` to `"day"`.
 
@@ -67,6 +71,7 @@ Then:
 
 - **Return at most 5 items**, highest score first.
 - **Reserve one slot for Anthropic:** if any official Anthropic item is in the window, the best one is always among the 5, even if it scored below the others.
+- **Cap Anthropic at 2 of the 5:** at most 2 kept items may have an Anthropic score above 0 (official Anthropic items and stories mainly about Anthropic or Claude). The focus is AI general news, so the remaining slots go to the best non-Anthropic items. If fewer non-Anthropic items qualify, return fewer than 5 rather than adding a third Anthropic item.
 - Ties: prefer the item with the more specific, verifiable source.
 - Record each kept item's `score` and its `score_breakdown`, and count how many candidates you scored in `candidates_considered`.
 
