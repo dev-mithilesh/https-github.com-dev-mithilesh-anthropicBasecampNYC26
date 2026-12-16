@@ -61,3 +61,15 @@ table.checks{width:100%;border-collapse:collapse;background:var(--panel);border-
 .checks td.ok{color:var(--ok)}.checks td.bad{color:var(--bad)}.dups{color:var(--muted)}
 .empty{color:var(--muted)}footer{margin-top:40px;color:var(--muted)}
 @media(max-width:860px){.sidebar{position:static;width:auto;border-right:0;border-bottom:1px solid var(--line)}main{margin-left:0;padding:16px}}
+.tab.dim{opacity:.62}.count.off{background:rgba(154,160,199,.14);color:var(--muted)}
+.arch-btn{display:block;width:100%;margin:0 0 20px;padding:9px 12px;border-radius:10px;cursor:pointer;color:var(--text);
+font-size:13.5px;border:1px solid rgba(139,92,246,.6);background:linear-gradient(90deg,rgba(139,92,246,.22),rgba(34,211,238,.12))}
+.arch-btn:hover{box-shadow:0 0 16px rgba(139,92,246,.5)}
+dialog.arch{width:min(1220px,96vw);max-height:94vh;padding:0;border:1px solid var(--line);border-radius:16px;background:#07080f;color:var(--text);overflow:auto}
+dialog.arch::backdrop{background:rgba(3,3,10,.78);backdrop-filter:blur(3px)}
+.arch-bar{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;
+background:rgba(10,11,22,.96);border-bottom:1px solid var(--line)}
+.arch-close{cursor:pointer;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--text)}
+.arch-close:hover{border-color:rgba(139,92,246,.6)}
+dialog.arch svg{display:block;width:100%;height:auto}
+.demo-banner{margin:0 0 12px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;font-size:12.5px;color:var(--muted)}

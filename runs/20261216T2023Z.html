@@ -11,8 +11,9 @@
 <aside class="sidebar">
   <a class="brand" href="../index.html"><span class="orb"></span><span>AI News Swarm</span></a>
   <p class="tagline mono">Coordinator + collector agents, run on demand</p>
-  <h2 class="side-h">All runs <span class="count">1</span></h2>
-  <nav class="runs"><a class="run-link current" href="../runs/20261216T2023Z.html"><span class="when">Dec 16, 2026 20:23 UTC</span><span class="meta mono">5 items</span></a></nav>
+  <button type="button" class="arch-btn" id="arch-btn">View the architecture</button>
+  <h2 class="side-h">All runs <span class="count">2</span></h2>
+  <nav class="runs"><a class="run-link" href="../runs/20261216T2055Z.html"><span class="when">Dec 16, 2026 20:55 UTC</span><span class="meta mono">18 items</span></a><a class="run-link current" href="../runs/20261216T2023Z.html"><span class="when">Dec 16, 2026 20:23 UTC</span><span class="meta mono">5 items</span></a></nav>
 </aside>
 <main>
   <div class="topbar">
@@ -138,8 +139,157 @@
   <div class="chips"><span class="chip">Hacker News</span><span class="chip mono">Dec 16, 2026 17:18 UTC</span><span class="chip ok">Confirmed</span><span class="chip mono key">us-states-sue-openai-anthropic-google</span></div>
   <p class="also">Also seen at <a href="https://news.ycombinator.com/item?id=50922597" target="_blank" rel="noopener noreferrer">[1]</a> <a href="https://www.axios.com/2026/12/16/state-lawsuit-openai-anthropic-ai" target="_blank" rel="noopener noreferrer">[2]</a> <a href="https://www.cnn.com/2026/12/16/business/states-sue-ai-companies" target="_blank" rel="noopener noreferrer">[3]</a> <a href="https://news.ycombinator.com/item?id=50918857" target="_blank" rel="noopener noreferrer">[4]</a></p>
 </article></section><section class="panel" data-panel="checks"><table class="checks"><thead><tr><th>Collector</th><th>Items received</th><th>Within 5</th><th>Action</th></tr></thead><tbody><tr><td>Social Media</td><td>5</td><td class="ok">yes</td><td>none</td></tr><tr><td>Social Media (runner check)</td><td></td><td class="ok">yes</td><td>passed</td></tr></tbody></table><h4>Duplicates removed across collectors</h4><ul class="dups"><li>None</li></ul><p class="mono small">Session sesn_01WLgFJ9Ykz7d9uD7GL2TbC6</p></section>
-  <footer class="mono small">Generated 2026-12-16 20:31 UTC by swarm/pages.py. Items come from public sources; check links before relying on them.</footer>
+  <footer class="mono small">Generated 2026-12-16 20:55 UTC by swarm/pages.py. Items come from public sources; check links before relying on them.</footer>
 </main>
+<dialog id="arch" class="arch" aria-label="AI News Swarm architecture"><div class="arch-bar"><b>How the AI News Swarm works</b><button type="button" class="arch-close">Close</button></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 900" font-family="Segoe UI, Inter, Roboto, Helvetica, Arial, sans-serif">
+  <title>AI News Swarm architecture</title>
+  <desc>A person runs swarm/run_swarm.py with one optional guidance input. It starts the Swarmmaster coordinator on Claude Managed Agents, which calls every built collector agent in parallel with the same time window. Each collector does a full pass of its sources and writes its top 5 items to the shared session filesystem. The Swarmmaster checks and de-duplicates them and writes report.json. run_swarm.py re-checks every file, and swarm/pages.py publishes the run to the gh-pages branch as the GitHub Pages site plus a single-file demo.html.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0c1a"/><stop offset="1" stop-color="#07080f"/>
+    </linearGradient>
+    <linearGradient id="coord" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9aa0c7"/>
+    </marker>
+    <style>
+      .box{fill:#121426;stroke:#3b3f6b;stroke-width:1.5}
+      .hl{fill:#16183a;stroke:url(#coord);stroke-width:2.5}
+      .plan{fill:#10111f;stroke:#5b6090;stroke-width:1.5;stroke-dasharray:7 5}
+      .h{fill:#e7e9ff;font-size:17px;font-weight:700}
+      .t{fill:#c9ccf0;font-size:13px}
+      .m{fill:#9aa0c7;font-size:12px;font-family:Consolas, Menlo, monospace}
+      .tag{font-size:11px;font-weight:700}
+      .line{stroke:#9aa0c7;stroke-width:1.6;fill:none}
+      .lbl{fill:#f472b6;font-size:12px}
+    </style>
+  </defs>
+  <rect width="1180" height="900" rx="18" fill="url(#bg)"/>
+  <text x="40" y="46" fill="#e7e9ff" font-size="24" font-weight="700">AI News Swarm: architecture</text>
+  <text x="40" y="70" class="t">Built at the Anthropic Partner Basecamp, NYC, December 2026 (Specialist Swarm track). Run by hand; one optional input.</text>
+
+  <!-- Row 1: person and run command -->
+  <rect x="40" y="100" width="170" height="70" rx="12" class="box"/>
+  <text x="125" y="130" text-anchor="middle" class="h">You</text>
+  <text x="125" y="152" text-anchor="middle" class="t">run it by hand</text>
+  <path d="M210,135 L330,135" class="line" marker-end="url(#arrow)"/>
+  <text x="270" y="124" text-anchor="middle" class="lbl">guidance</text>
+  <text x="270" y="155" text-anchor="middle" class="m">(optional)</text>
+  <rect x="335" y="92" width="500" height="86" rx="12" class="box"/>
+  <text x="355" y="120" class="h">swarm/run_swarm.py</text>
+  <text x="355" y="142" class="t">Sets up the environment, every built collector and the Swarmmaster,</text>
+  <text x="355" y="160" class="t">then picks the window: since the last successful run (24 hours on the first).</text>
+  <rect x="870" y="100" width="270" height="70" rx="12" class="box"/>
+  <text x="890" y="128" class="h">Local state</text>
+  <text x="890" y="150" class="m">.collector_ids.json, .env (key)</text>
+  <path d="M835,135 L866,135" class="line" marker-end="url(#arrow)"/>
+  <path d="M585,178 L585,218" class="line" marker-end="url(#arrow)"/>
+
+  <!-- Row 2: Swarmmaster -->
+  <rect x="160" y="222" width="850" height="92" rx="14" class="hl"/>
+  <text x="185" y="252" class="h">Swarmmaster coordinator</text>
+  <text x="400" y="252" class="m">Claude Managed Agents | Opus 5.5, medium | swarm/swarmmaster.py</text>
+  <text x="185" y="276" class="t">Calls every collector in its roster in parallel (multiagent threads), all with the SAME window and guidance.</text>
+  <text x="185" y="297" class="t">It only coordinates: no web tools of its own.</text>
+
+  <!-- fan-out arrows -->
+  <path d="M585,314 L585,334 L140,334 L140,368" class="line" marker-end="url(#arrow)"/>
+  <path d="M585,334 L362,334 L362,368" class="line" marker-end="url(#arrow)"/>
+  <path d="M585,334 L585,368" class="line" marker-end="url(#arrow)"/>
+  <path d="M585,334 L808,334 L808,368" class="line" marker-end="url(#arrow)"/>
+  <path d="M585,334 L1030,334 L1030,368" class="line" marker-end="url(#arrow)"/>
+  <text x="600" y="327" class="lbl">same window to all</text>
+
+  <!-- Row 3: collectors -->
+  <g>
+    <rect x="40" y="372" width="200" height="190" rx="12" class="box"/>
+    <text x="56" y="398" class="h">Social Media</text>
+    <text x="56" y="418" class="tag" fill="#34d399">BETA, REFERENCE BUILD</text>
+    <text x="56" y="438" class="m">Haiku 5.5, medium</text>
+    <text x="56" y="460" class="t">Hacker News, Lobsters,</text>
+    <text x="56" y="478" class="t">Anthropic News, Claude Blog,</text>
+    <text x="56" y="496" class="t">release notes, web search</text>
+    <text x="56" y="518" class="t">Anthropic capped at 2 of 5</text>
+    <text x="56" y="546" class="m">Owner: Gio</text>
+  </g>
+  <g>
+    <rect x="262" y="372" width="200" height="190" rx="12" class="box"/>
+    <text x="278" y="398" class="h">Video</text>
+    <text x="278" y="418" class="tag" fill="#34d399">BETA</text>
+    <text x="278" y="438" class="m">Haiku 5.5, medium</text>
+    <text x="278" y="460" class="t">29 vetted AI YouTube</text>
+    <text x="278" y="478" class="t">channels via public RSS</text>
+    <text x="278" y="496" class="t">No Shorts or livestreams</text>
+    <text x="278" y="518" class="t">At most 1 item per channel</text>
+    <text x="278" y="546" class="m">Owner: Kevin</text>
+  </g>
+  <g>
+    <rect x="484" y="372" width="200" height="190" rx="12" class="box"/>
+    <text x="500" y="398" class="h">Stocks</text>
+    <text x="500" y="418" class="tag" fill="#fbbf24">BETA, WRAPS TEAM SKILL</text>
+    <text x="500" y="438" class="m">Haiku 5.5, medium</text>
+    <text x="500" y="460" class="t">Price script (Yahoo Finance)</text>
+    <text x="500" y="478" class="t">plus themed web searches</text>
+    <text x="500" y="496" class="t">AI stock moves and causes</text>
+    <text x="500" y="518" class="t">News only, no investment advice</text>
+    <text x="500" y="546" class="m">Skill: Mithilesh</text>
+  </g>
+  <g>
+    <rect x="706" y="372" width="200" height="190" rx="12" class="box"/>
+    <text x="722" y="398" class="h">News</text>
+    <text x="722" y="418" class="tag" fill="#fbbf24">BETA, WRAPS TEAM SKILL</text>
+    <text x="722" y="438" class="m">Haiku 5.5, medium</text>
+    <text x="722" y="460" class="t">Model releases, research,</text>
+    <text x="722" y="478" class="t">open source, industry</text>
+    <text x="722" y="496" class="t">and policy; original sources</text>
+    <text x="722" y="518" class="t">Precise status labels</text>
+    <text x="722" y="546" class="m">Skill: pavan4awsus-debug</text>
+  </g>
+  <g>
+    <rect x="928" y="372" width="212" height="190" rx="12" class="plan"/>
+    <text x="944" y="398" class="h">GPU Pricing</text>
+    <text x="944" y="418" class="tag" fill="#9aa0c7">PLANNED, NOT CALLED YET</text>
+    <text x="944" y="438" class="m">Haiku 5.5, medium</text>
+    <text x="944" y="460" class="t">Retail cards 16 to 32 GB VRAM</text>
+    <text x="944" y="478" class="t">plus cloud GPU rentals (AWS,</text>
+    <text x="944" y="496" class="t">SkyPilot catalog, Vast.ai)</text>
+    <text x="944" y="518" class="t">At least 2 of 5 items retail</text>
+    <text x="944" y="546" class="m">Owner: Gio</text>
+  </g>
+  <!-- converge to shared filesystem -->
+  <path d="M140,562 L140,612" class="line" marker-end="url(#arrow)"/>
+  <path d="M362,562 L362,612" class="line" marker-end="url(#arrow)"/>
+  <path d="M584,562 L584,612" class="line" marker-end="url(#arrow)"/>
+  <path d="M806,562 L806,612" class="line" marker-end="url(#arrow)"/>
+  <rect x="34" y="574" width="1112" height="22" rx="6" fill="#0a0b16"/>
+  <text x="590" y="590" text-anchor="middle" class="t">Every collector: one skill, a FULL pass of all its sources on every call, weighted scoring, de-duplication by story, then ONLY its top 5 items plus a short summary.</text>
+  <rect x="40" y="616" width="1100" height="44" rx="10" class="box"/>
+  <text x="60" y="643" class="t">Shared session filesystem:</text>
+  <text x="240" y="643" class="m">/mnt/session/outputs/&lt;collector&gt;.json  (collector, window, collector_summary, items: at most 5, sources_checked)</text>
+  <path d="M590,660 L590,690" class="line" marker-end="url(#arrow)"/>
+
+  <!-- Row 5: checks -->
+  <rect x="40" y="694" width="530" height="96" rx="12" class="hl"/>
+  <text x="60" y="720" class="h">Swarmmaster checks and report</text>
+  <text x="60" y="742" class="t">At most 5 per collector (one follow-up, else truncate),</text>
+  <text x="60" y="760" class="t">removes stories two collectors both found, picks top stories,</text>
+  <text x="60" y="778" class="m">writes report.json</text>
+  <path d="M570,742 L606,742" class="line" marker-end="url(#arrow)"/>
+  <rect x="610" y="694" width="530" height="96" rx="12" class="box"/>
+  <text x="630" y="720" class="h">run_swarm.py re-checks every file</text>
+  <text x="630" y="742" class="t">validate_output: 5 max, no duplicate stories, full pass,</text>
+  <text x="630" y="760" class="t">dates inside the window. The window moves forward</text>
+  <text x="630" y="778" class="t">only when every check passes.</text>
+  <path d="M875,790 L875,816" class="line" marker-end="url(#arrow)"/>
+
+  <!-- Row 6: publish -->
+  <rect x="40" y="820" width="1100" height="58" rx="12" class="hl"/>
+  <text x="60" y="845" class="h">swarm/pages.py publishes to the gh-pages branch</text>
+  <text x="60" y="866" class="t">GitHub Pages news site: a page per run, every past run, search, sidebar, a tab per collector, a Checks tab. Plus demo.html: the whole site in one file.</text>
+</svg>
+</dialog>
 <script>window.SWARM_PREFIX = "../";</script>
 <script src="../data/search.js"></script>
 <script src="../assets/app.js"></script>

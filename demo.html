@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI News Swarm (demo, 2 runs)</title>
+<style>
+:root{--bg:#07080f;--panel:rgba(18,20,38,.72);--line:rgba(140,150,255,.16);--text:#e7e9ff;--muted:#9aa0c7;
+--a1:#8b5cf6;--a2:#22d3ee;--a3:#f472b6;--ok:#34d399;--warn:#fbbf24;--bad:#f87171;--r:14px}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);
+font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Inter,Roboto,sans-serif}
+a{color:inherit}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.small{font-size:12px}.muted{color:var(--muted)}
+.bg-grid{position:fixed;inset:0;z-index:-1;background:
+radial-gradient(60rem 30rem at 80% -10%,rgba(139,92,246,.25),transparent 60%),
+radial-gradient(50rem 30rem at -10% 110%,rgba(34,211,238,.18),transparent 60%),
+linear-gradient(var(--line) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/40px 40px;
+mask-image:radial-gradient(ellipse at center,#000 55%,transparent 100%)}
+.sidebar{position:fixed;top:0;left:0;bottom:0;width:290px;padding:22px 16px;border-right:1px solid var(--line);
+background:rgba(10,11,22,.85);backdrop-filter:blur(12px);overflow-y:auto}
+.brand{display:flex;gap:10px;align-items:center;text-decoration:none;font-weight:700;font-size:19px;letter-spacing:.3px}
+.orb{width:22px;height:22px;border-radius:50%;background:conic-gradient(from 180deg,var(--a1),var(--a2),var(--a3),var(--a1));
+box-shadow:0 0 18px rgba(139,92,246,.8);animation:spin 8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.tagline{color:var(--muted);font-size:11.5px;margin:6px 0 20px}
+.side-h{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);display:flex;justify-content:space-between}
+.runs{display:flex;flex-direction:column;gap:6px}
+.run-link{display:block;padding:10px 12px;border-radius:10px;border:1px solid transparent;text-decoration:none}
+.run-link:hover{border-color:var(--line);background:rgba(139,92,246,.08)}
+.run-link.current{border-color:rgba(139,92,246,.6);background:linear-gradient(90deg,rgba(139,92,246,.18),rgba(34,211,238,.06))}
+.run-link .when{display:block;font-weight:600;font-size:13.5px}.run-link .meta{display:block;color:var(--muted);font-size:11.5px}
+main{margin-left:290px;padding:22px 36px 60px;max-width:1180px}
+.topbar{position:sticky;top:0;z-index:5;padding:10px 0 16px;background:linear-gradient(var(--bg) 70%,transparent)}
+#search{width:100%;padding:13px 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text);
+font-size:15px;outline:none;box-shadow:0 0 0 0 rgba(139,92,246,0);transition:box-shadow .2s}
+#search:focus{box-shadow:0 0 0 3px rgba(139,92,246,.35)}
+.results{margin-top:8px;max-height:60vh;overflow:auto;border:1px solid var(--line);border-radius:12px;background:rgba(12,13,26,.97)}
+.result{display:block;padding:11px 14px;border-bottom:1px solid var(--line);text-decoration:none}.result:hover{background:rgba(34,211,238,.07)}
+.result b{display:block}.result span{color:var(--muted);font-size:12px}
+.eyebrow{color:var(--a2);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:8px 0 0}
+h1{margin:4px 0 6px;font-size:30px;background:linear-gradient(90deg,#fff,#c4b5fd 45%,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.window{color:var(--muted);font-size:12.5px;margin:0 0 10px}
+.guidance{display:inline-block;padding:5px 12px;border-radius:999px;border:1px solid rgba(244,114,182,.45);background:rgba(244,114,182,.1);font-size:13px}
+.guidance.muted{border-color:var(--line);background:transparent}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.tab{cursor:pointer;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:14px}
+.tab.active,.tab:hover{color:var(--text);border-color:rgba(139,92,246,.6);background:rgba(139,92,246,.14)}
+.count{margin-left:8px;padding:0 7px;border-radius:999px;background:rgba(34,211,238,.15);color:var(--a2);font-size:11.5px}
+.panel{display:none}.panel.active{display:block}
+.lede{font-size:16px;color:#d6d9ff;margin:6px 0 18px;max-width:900px}.notes{color:var(--warn)}
+.card{position:relative;margin:0 0 14px;padding:18px 20px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line);
+backdrop-filter:blur(8px);transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:rgba(139,92,246,.55)}
+.card:target{border-color:var(--a2);box-shadow:0 0 0 2px rgba(34,211,238,.35)}
+.card-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.card h3{margin:0 0 6px;font-size:17px}.card h3 a{text-decoration:none}.card h3 a:hover{color:var(--a2)}
+.card p{margin:6px 0}.why span{color:var(--a3);font-weight:600;margin-right:6px}.price{color:var(--a2)}
+.score{flex:none;min-width:44px;text-align:center;padding:4px 8px;border-radius:10px;font-weight:700;
+background:linear-gradient(135deg,var(--a1),var(--a2));color:#0b0b17}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{padding:2px 9px;border-radius:999px;border:1px solid var(--line);font-size:11.5px;color:var(--muted)}
+.chip.ok{color:var(--ok);border-color:rgba(52,211,153,.4)}.chip.warn{color:var(--warn);border-color:rgba(251,191,36,.4)}
+.chip.ant{color:#fdba74;border-color:rgba(253,186,116,.45)}.chip.seg{color:var(--a2)}.chip.key{opacity:.7}
+.also{font-size:12.5px;color:var(--muted)}.also a{color:var(--a2);margin-right:4px}
+.section-head{margin-bottom:4px}.status{font-size:12px;padding:2px 10px;border-radius:999px;border:1px solid var(--line)}
+.status.ok{color:var(--ok)}.status.failed,.status.truncated{color:var(--bad)}.status.corrected{color:var(--warn)}
+table.checks{width:100%;border-collapse:collapse;background:var(--panel);border-radius:var(--r);overflow:hidden}
+.checks th,.checks td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}
+.checks td.ok{color:var(--ok)}.checks td.bad{color:var(--bad)}.dups{color:var(--muted)}
+.empty{color:var(--muted)}footer{margin-top:40px;color:var(--muted)}
+@media(max-width:860px){.sidebar{position:static;width:auto;border-right:0;border-bottom:1px solid var(--line)}main{margin-left:0;padding:16px}}
+.tab.dim{opacity:.62}.count.off{background:rgba(154,160,199,.14);color:var(--muted)}
+.arch-btn{display:block;width:100%;margin:0 0 20px;padding:9px 12px;border-radius:10px;cursor:pointer;color:var(--text);
+font-size:13.5px;border:1px solid rgba(139,92,246,.6);background:linear-gradient(90deg,rgba(139,92,246,.22),rgba(34,211,238,.12))}
+.arch-btn:hover{box-shadow:0 0 16px rgba(139,92,246,.5)}
+dialog.arch{width:min(1220px,96vw);max-height:94vh;padding:0;border:1px solid var(--line);border-radius:16px;background:#07080f;color:var(--text);overflow:auto}
+dialog.arch::backdrop{background:rgba(3,3,10,.78);backdrop-filter:blur(3px)}
+.arch-bar{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;
+background:rgba(10,11,22,.96);border-bottom:1px solid var(--line)}
+.arch-close{cursor:pointer;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--text)}
+.arch-close:hover{border-color:rgba(139,92,246,.6)}
+dialog.arch svg{display:block;width:100%;height:auto}
+.demo-banner{margin:0 0 12px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<aside class="sidebar">
+  <a class="brand" href="#" data-run="20261216T2055Z"><span class="orb"></span><span>AI News Swarm</span></a>
+  <p class="tagline mono">Coordinator + collector agents, run on demand</p>
+  <button type="button" class="arch-btn" id="arch-btn">View the architecture</button>
+  <h2 class="side-h">All runs <span class="count">2</span></h2>
+  <nav class="runs"><a class="run-link current" href="#" data-run="20261216T2055Z"><span class="when">Dec 16, 2026 20:55 UTC</span><span class="meta mono">18 items</span></a><a class="run-link" href="#" data-run="20261216T2023Z"><span class="when">Dec 16, 2026 20:23 UTC</span><span class="meta mono">5 items</span></a></nav>
+</aside>
+<main>
+  <p class="demo-banner mono">demo.html: the whole AI News Swarm site in one file. Open it in any browser; nothing else to load.</p>
+  <div class="topbar">
+    <input id="search" type="search" placeholder="Search every run: titles, summaries, sources, story keys" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+  <div class="run-view" data-run="20261216T2055Z">
+<header class="run-head">
+  <p class="eyebrow mono">Run 20261216T2055Z</p>
+  <h1>Dec 16, 2026 20:55 UTC</h1>
+  <p class="window mono">Window: Dec 15, 2026 20:10 UTC to Dec 16, 2026 20:50 UTC</p>
+  <span class="guidance muted">No guidance: general AI news</span>
+</header>
+<nav class="tabs"><button class="tab active" data-tab="top">Top stories</button><button class="tab" data-tab="social_media">Social Media<span class="count">5</span></button><button class="tab" data-tab="video">Video<span class="count">5</span></button><button class="tab" data-tab="stocks">Stocks<span class="count">5</span></button><button class="tab" data-tab="news">News<span class="count">3</span></button><button class="tab dim" data-tab="gpu_pricing">GPU Pricing<span class="count off">planned</span></button><button class="tab" data-tab="checks">Checks</button></nav>
+<section class="panel active" data-panel="top"><p class="lede">Interim view assembled from each collector&#x27;s latest passing run while the full Swarmmaster run finishes. Top stories are each collector&#x27;s highest-scored item; the Swarmmaster&#x27;s cross-collector checks and de-duplication were not run for this view.</p>
+<article class="card" id="20261216T2055Z~top--google-gemini-titanium-launch">
+  <div class="card-head">
+    <h3><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" target="_blank" rel="noopener noreferrer">Google publishes Gemini Titanium post</a></h3>
+    <span class="score" title="Weighted score out of 100">85</span>
+  </div>
+  <p>Google&#x27;s blog published a post on Gemini Titanium, framed around frontier cyber defense, which reached 519 points on Hacker News.</p>
+  <p class="why"><span>Why it matters</span> A new frontier Gemini model announcement is the kind of lab launch that shifts the competitive picture for AI readers.</p>
+  
+  <div class="chips"><span class="chip">Hacker News</span><span class="chip mono">Dec 16, 2026 16:03 UTC</span><span class="chip ok">Confirmed</span><span class="chip mono key">google-gemini-titanium-launch</span></div>
+  <p class="also">Also seen at <a href="https://www.reddit.com/r/ArtificialInteligence/comments/1ymi8ru/ai_alerts_of_the_day_googles_gemini_titanium/" target="_blank" rel="noopener noreferrer">[1]</a></p>
+</article>
+<article class="card" id="20261216T2055Z~top--jabil-q1-beat-raised-outlook">
+  <div class="card-head">
+    <h3><a href="https://www.benzinga.com/trading-ideas/movers/26/12/64225618/jabil-stock-jumps-on-q1-earnings-beat-raised-guidance" target="_blank" rel="noopener noreferrer">Jabil jumps ~20% on fiscal Q1 beat and raised FY2027 outlook</a></h3>
+    <span class="score" title="Weighted score out of 100">85</span>
+  </div>
+  <p>Jabil (JBL) rose 19.8% on the day to $284.60 after reporting fiscal Q1 results above estimates and raising its 2027 outlook to $50.4B; AI revenue was reported at $27.6B, more than half of sales. Intraday gains reached about 23%.</p>
+  <p class="why"><span>Why it matters</span> A large AI-exposed electronics manufacturer raised its outlook on AI demand; the move lifted AI server and EMS names and is a read-through for servers-ODM demand.</p>
+  <p class="price mono">284.6 USD (19.8%)</p>
+  <div class="chips"><span class="chip">Benzinga (cross-checked: The Motley Fool, Seeking Alpha)</span><span class="chip seg mono">JBL</span><span class="chip mono">Dec 16, 2026 00:00 UTC</span><span class="chip mono key">jabil-q1-beat-raised-outlook</span></div>
+  
+</article>
+<article class="card" id="20261216T2055Z~top--google-gemini-titanium-cyber-model">
+  <div class="card-head">
+    <h3><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" target="_blank" rel="noopener noreferrer">Google introduces Gemini Titanium, a frontier cybersecurity model</a></h3>
+    <span class="score" title="Weighted score out of 100">85</span>
+  </div>
+  <p>Google announced Gemini Titanium, which it describes as its frontier cybersecurity model for vulnerability discovery, patching and red teaming. Per Google, it is rolling out to select Google teams and to approved partners through a new, more tightly governed &#x27;Fairwind Beacon&#x27; tier within Google&#x27;s Fairwind Program.</p>
+  <p class="why"><span>Why it matters</span> Practitioners in security and AI-for-security get a frontier model with access restricted by governance tiers rather than general API availability. Google&#x27;s own claims of gains (for example, 5x more verified Chromium vulnerabilities than competing models in its class, and 140 previously unknown vulnerabilities) show where agentic security tooling is heading.</p>
+  
+  <div class="chips"><span class="chip">Google (Google DeepMind / blog.google)</span><span class="chip">Model releases</span><span class="chip mono">Dec 16, 2026 16:00 UTC</span><span class="chip warn">announced; limited rollout to approved partners (not generally available)</span><span class="chip mono key">google-gemini-titanium-cyber-model</span></div>
+  
+</article>
+<article class="card" id="20261216T2055Z~top--deepseek-v4-1-flash-release">
+  <div class="card-head">
+    <h3><a href="https://www.youtube.com/watch?v=WsdgTvE8N4A" target="_blank" rel="noopener noreferrer">DeepSeek’s New AI: This Is Where It Gets Insane</a></h3>
+    <span class="score" title="Weighted score out of 100">77</span>
+  </div>
+  <p>Two Minute Papers covers DeepSeek&#x27;s new V4.1 Flash 1214 model and links DeepSeek&#x27;s API news post; the video has 161,909 views.</p>
+  <p class="why"><span>Why it matters</span> A new DeepSeek model release is a model-launch story for readers tracking open model progress.</p>
+  
+  <div class="chips"><span class="chip">YouTube</span><span class="chip mono">Dec 16, 2026 10:26 UTC</span><span class="chip mono key">deepseek-v4-1-flash-release</span></div>
+  <p class="also">Also seen at <a href="https://www.youtube.com/watch?v=RsK_2eLVZH8" target="_blank" rel="noopener noreferrer">[1]</a></p>
+</article></section><section class="panel" data-panel="social_media"><div class="section-head"><span class="status ok">ok</span></div><p class="lede">The AI community talked most about Google&#x27;s Gemini releases in the window (Gemini Decision 2 on Dec 15, Gemini Titanium on Dec 16), Google&#x27;s $1 billion FTC settlement that lets schools opt out of AI Mode, and an open-weight AI policy statement calling on Congress to protect open models. Anthropic published Claude Code releases v2.1.349 and v2.1.350 on Dec 16, and in the same window also posted an Arm hardware-standard partnership and the December Economic Index report, which were scored but not kept in the top 5.</p><p class="notes">From this collector&#x27;s latest passing run (window 2026-12-15T20:10:52Z to 2026-12-16T20:10:52Z).</p>
+<article class="card" id="20261216T2055Z~social_media--google-gemini-titanium-launch">
+  <div class="card-head">
+    <h3><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" target="_blank" rel="noopener noreferrer">Google publishes Gemini Titanium post</a></h3>
+    <span class="score" title="Weighted score out of 100">85</span>
+  </div>
+  <p>Google&#x27;s blog published a post on Gemini Titanium, framed around frontier cyber defense, which reached 519 points on Hacker News.</p>
+  <p class="why"><span>Why it matters</span> A new frontier Gemini model announcement is the kind of lab launch that shifts the competitive picture for AI readers.</p>
+  
+  <div class="chips"><span class="chip">Hacker News</span><span class="chip mono">Dec 16, 2026 16:03 UTC</span><span class="chip ok">Confirmed</span><span class="chip mono key">google-gemini-titanium-launch</span></div>
+  <p class="also">Also seen at <a href="https://www.reddit.com/r/ArtificialInteligence/comments/1ymi8ru/ai_alerts_of_the_day_googles_gemini_titanium/" target="_blank" rel="noopener noreferrer">[1]</a></p>
+</article>
+<article class="card" id="20261216T2055Z~social_media--google-ftc-ai-mode-settlement">
+  <div class="card-head">
+    <h3><a href="https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/" target="_blank" rel="noopener noreferrer">Google to pay $1B and let schools opt out of AI Mode in FTC settlement</a></h3>
+    <span class="score" title="Weighted score out of 100">85</span>
+  </div>
+  <p>Reuters reports that Google agreed to pay $1 billion and let schools opt out of AI Mode as part of an FTC settlement.</p>
+  <p class="why"><span>Why it matters</span> A regulatory settlement over how AI features appear in search sets a concrete precedent for AI product rules.</p>
+  
+  <div class="chips"><span class="chip">Hacker News</span><span class="chip mono">Dec 16, 2026 15:54 UTC</span><span class="chip ok">Confirmed</span><span class="chip mono key">google-ftc-ai-mode-settlement</span></div>
+  <p class="also">Also seen at <a href="https://www.nytimes.com/2026/12/16/technology/google-search-ai-schools.html" target="_blank" rel="noopener noreferrer">[1]</a></p>
+</article>
+<article class="card" id="20261216T2055Z~social_media--anthropic-claude-code-releases-2-1-349-350">
+  <div class="card-head">
+    <h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.350" target="_blank" rel="noopener noreferrer">Anthropic releases Claude Code v2.1.349 and v2.1.350</a></h3>
+    <span class="score" title="Weighted score out of 100">85</span>
+  </div>
+  <p>Anthropic published Claude Code v2.1.349 at 18:15 UTC and v2.1.350 at 19:45 UTC on Dec 16, 2026, per the GitHub releases feed.</p>
+  <p class="why"><span>Why it matters</span> New Claude Code builds are the latest update to Anthropic&#x27;s coding agent used by developers.</p>
+  
+  <div class="chips"><span class="chip">Claude Code Releases</span><span class="chip mono">Dec 16, 2026 18:15 UTC</span><span class="chip ok">Confirmed</span><span class="chip ant">Anthropic</span><span class="chip mono key">anthropic-claude-code-releases-2-1-349-350</span></div>
+  <p class="also">Also seen at <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.349" target="_blank" rel="noopener noreferrer">[1]</a></p>
+</article>
+<article class="card" id="20261216T2055Z~social_media--google-gemini-decision-2-launch">
+  <div class="card-head">
+    <h3><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" target="_blank" rel="noopener noreferrer">Google publishes Gemini Decision 2 post</a></h3>
+    <span class="score" title="Weighted score out of 100">75</span>
+  </div>
+  <p>Google&#x27;s blog published a post on Gemini Decision 2, which reached 600 points on Hacker News on Dec 15.</p>
+  <p class="why"><span>Why it matters</span> A new Gemini model release that drew strong community attention is a major AI product launch.</p>
+  
+  <div class="chips"><span class="chip">Hacker News</span><span class="chip mono">Dec 15, 2026 22:07 UTC</span><span class="chip ok">Confirmed</span><span class="chip mono key">google-gemini-decision-2-launch</span></div>
+  
+</article>
+<article class="card" id="20261216T2055Z~social_media--open-intelligence-statement-congress-open-models">
+  <div class="card-head">
+    <h3><a href="https://openintelligence.foundation/protect-open-models/" target="_blank" rel="noopener noreferrer">Open Intelligence Foundation calls on Congress to protect open-weight AI</a></h3>
+    <span class="score" title="Weighted score out of 100">75</span>
+  </div>
+  <p>A statement on openintelligence.foundation calls on Congress to protect open-source and open-weight AI, and reached 1134 points on Hacker News.</p>
+  <p class="why"><span>Why it matters</span> A policy push on open-weight models bears directly on how AI models can be released and regulated.</p>
+  
+  <div class="chips"><span class="chip">Hacker News</span><span class="chip mono">Dec 16, 2026 00:36 UTC</span><span class="chip ok">Confirmed</span><span class="chip mono key">open-intelligence-statement-congress-open-models</span></div>
+  
+</article></section><section class="panel" data-panel="video"><div class="section-head"><span class="status ok">ok</span></div><p class="lede">The vetted channels covered DeepSeek&#x27;s V4.1 Flash release, a Google DeepMind Gemini-assisted quantum memory result, an OpenAI Daybreak security-review customer story, ChatGPT&#x27;s Skydive feature, and AI-driven hacking reaching government servers. Video lengths could not be verified from the sandbox, so duration_seconds is null for all items.</p><p class="notes">From this collector&#x27;s latest passing run (window 2026-12-15T20:24:22Z to 2026-12-16T20:24:22Z).</p>
+<article class="card" id="20261216T2055Z~video--deepseek-v4-1-flash-release">
+  <div class="card-head">
+    <h3><a href="https://www.youtube.com/watch?v=WsdgTvE8N4A" target="_blank" rel="noopener noreferrer">DeepSeek’s New AI: This Is Where It Gets Insane</a></h3>
+    <span class="score" title="Weighted score out of 100">77</span>
+  </div>
+  <p>Two Minute Papers covers DeepSeek&#x27;s new V4.1 Flash 1214 model and links DeepSeek&#x27;s API news post; the video has 161,909 views.</p>
+  <p class="why"><span>Why it matters</span> A new DeepSeek model release is a model-launch story for readers tracking open model progress.</p>
+  
+  <div class="chips"><span class="chip">YouTube</span><span class="chip mono">Dec 16, 2026 10:26 UTC</span><span class="chip mono key">deepseek-v4-1-flash-release</span></div>
+  <p class="also">Also seen at <a href="https://www.youtube.com/watch?v=RsK_2eLVZH8" target="_blank" rel="noopener noreferrer">[1]</a></p>
+</article>
+<article class="card" id="20261216T2055Z~video--google-deepmind-quantum-memory-gemini">
+  <div class="card-head">
+    <h3><a href="https://www.youtube.com/watch?v=gDcIGyv1BKI" target="_blank" rel="noopener noreferrer">Proving passive 3D quantum memory with Gemini 4 and Lean</a></h3>
+    <span class="score" title="Weighted score out of 100">72</span>
+  </div>
+  <p>Google DeepMind&#x27;s video describes Stanford physicist Patrick Hayden using Gemini models in Google Antigravity to finish a passive quantum memory proof in six weeks; it has 149,011 views.</p>
+  <p class="why"><span>Why it matters</span> Shows AI models being used as research tools for a hard physics problem, according to the video description.</p>
+  
+  <div class="chips"><span class="chip">YouTube</span><span class="chip mono">Dec 16, 2026 10:28 UTC</span><span class="chip mono key">google-deepmind-quantum-memory-gemini</span></div>
+  
+</article>
+<article class="card" id="20261216T2055Z~video--openai-daybreak-brex-security-reviews">
+  <div class="card-head">
+    <h3><a href="https://www.youtube.com/watch?v=QVjQIHkpx1I" target="_blank" rel="noopener noreferrer">How Brex is testing OpenAI Daybreak to speed up security reviews</a></h3>
+    <span class="score" title="Weighted score out of 100">67</span>
+  </div>
+  <p>OpenAI&#x27;s customer story video has Brex&#x27;s Head of Trust explain testing OpenAI Daybreak to speed up application security reviews, with fewer false alarms; engineers still decide which findings need a fix. It has 5,259 views.</p>
+  <p class="why"><span>Why it matters</span> Gives a concrete enterprise example of an AI tool used inside a security review workflow.</p>
+  
+  <div class="chips"><span class="chip">YouTube</span><span class="chip mono">Dec 16, 2026 16:37 UTC</span><span class="chip mono key">openai-daybreak-brex-security-reviews</span></div>
+  
+</article>
+<article class="card" id="20261216T2055Z~video--openai-skydive-launch">
+  <div class="card-head">
+    <h3><a href="https://www.youtube.com/watch?v=LMPo_oh-T1U" target="_blank" rel="noopener noreferrer">ChatGPT Just Changed How I Use My Computer</a></h3>
+    <span class="score" title="Weighted score out of 100">65</span>
+  </div>
+  <p>Matt Wolfe says ChatGPT has changed how he uses his computer and that Skydive blew him away; the description links the Skydive announcement. It has 1,511 views.</p>
+  <p class="why"><span>Why it matters</span> A hands-on reaction to Skydive, a ChatGPT feature the description links to an official announcement.</p>
+  
+  <div class="chips"><span class="chip">YouTube</span><span class="chip mono">Dec 16, 2026 19:58 UTC</span><span class="chip mono key">openai-skydive-launch</span></div>
+  
+</article>
+<article class="card" id="20261216T2055Z~video--ai-hacking-second-wave-government-servers">
+  <div class="card-head">
+    <h3><a href="https://www.youtube.com/watch?v=YJRg0mnzS8k" target="_blank" rel="noopener noreferrer">AI Keeps Getting Better At Hacking. Amazon May Have Found A Fix.</a></h3>
+    <span class="score" title="Weighted score out of 100">60</span>
+  </div>
+  <p>Nate B Jones discusses a second wave of AI cyberattacks, saying AI hacking reached 81 US government servers in under 13 hours and that Reuters reports it reached NASA; he argues formal verification may help. It has 14,365 views.</p>
+  <p class="why"><span>Why it matters</span> Covers AI-driven cyberattacks and what they mean for software users depend on but do not control.</p>
+  
+  <div class="chips"><span class="chip">YouTube</span><span class="chip mono">Dec 16, 2026 15:00 UTC</span><span class="chip mono key">ai-hacking-second-wave-government-servers</span></div>
+  
+</article></section><section class="panel" data-panel="stocks"><div class="section-head"><span class="status ok">ok</span></div><p class="lede">The price script covered the full universe (99 rows; all listings returned data, with some Asian listings dated Dec 15). The biggest AI moves in the window were Jabil&#x27;s earnings-driven jump and a broker-initiation move in Ciena; the memory cycle and OpenAI&#x27;s funding strain are the main market-moving news items. Most other large movers had no clear catalyst in the sources read.</p><p class="notes">From this collector&#x27;s latest passing run (window 2026-12-15T20:49:16Z to 2026-12-16T20:49:16Z).</p>
+<article class="card" id="20261216T2055Z~stocks--jabil-q1-beat-raised-outlook">
+  <div class="card-head">
+    <h3><a href="https://www.benzinga.com/trading-ideas/movers/26/12/64225618/jabil-stock-jumps-on-q1-earnings-beat-raised-guidance" target="_blank" rel="noopener noreferrer">Jabil jumps ~20% on fiscal Q1 beat and raised FY2027 outlook</a></h3>
+    <span class="score" title="Weighted score out of 100">85</span>
+  </div>
+  <p>Jabil (JBL) rose 19.8% on the day to $284.60 after reporting fiscal Q1 results above estimates and raising its 2027 outlook to $50.4B; AI revenue was reported at $27.6B, more than half of sales. Intraday gains reached about 23%.</p>
+  <p class="why"><span>Why it matters</span> A large AI-exposed electronics manufacturer raised its outlook on AI demand; the move lifted AI server and EMS names and is a read-through for servers-ODM demand.</p>
+  <p class="price mono">284.6 USD (19.8%)</p>
+  <div class="chips"><span class="chip">Benzinga (cross-checked: The Motley Fool, Seeking Alpha)</span><span class="chip seg mono">JBL</span><span class="chip mono">Dec 16, 2026 00:00 UTC</span><span class="chip mono key">jabil-q1-beat-raised-outlook</span></div>
+  
+</article>
+<article class="card" id="20261216T2055Z~stocks--memory-rally-peak-signals">
+  <div class="card-head">
+    <h3><a href="https://finance.biggo.com/news/97cc9847-e5e7-49bb-b0e9-f071f3e7ac03" target="_blank" rel="noopener noreferrer">Memory rally shows first signs of peaking as NAND falls and DRAM contract gains narrow</a></h3>
+    <span class="score" title="Weighted score out of 100">72</span>
+  </div>
+  <p>Reports on Dec 16 cite NAND contract prices falling about 30% in two weeks and DRAM contract price gains narrowing, while JPMorgan still forecasts DRAM ASPs up 38% and HBM up 96% in 2027, with memory prices peaking in 1H27. Micron rose 8.5% on the day; SK hynix fell 3.0% (Dec 15 close).</p>
+  <p class="why"><span>Why it matters</span> Memory is the tightest AI component layer; a turn in NAND pricing and a narrowing in DRAM gains would hit Sandisk, Western Digital, Seagate, Kioxia and SK hynix first. The source is a single news aggregator and the signal is unconfirmed.</p>
+  
+  <div class="chips"><span class="chip">BigGo Finance (JPMorgan forecast via TokenPost and BigGo)</span><span class="chip mono">Dec 16, 2026 00:00 UTC</span><span class="chip mono key">memory-rally-peak-signals</span></div>
+  
+</article>
+<article class="card" id="20261216T2055Z~stocks--openai-credit-line-strain-ahead-of-ipo">
+  <div class="card-head">
+    <h3><a href="https://www.zerohedge.com/markets/funding-channels-are-closing-banks-balk-expanding-openais-52-billion-credit-line-ahead-its" target="_blank" rel="noopener noreferrer">Banks balk at expanding OpenAI&#x27;s $5.2B credit line ahead of its IPO</a></h3>
+    <span class="score" title="Weighted score out of 100">70</span>
+  </div>
+  <p>A ZeroHedge report says banks are reluctant to expand OpenAI&#x27;s $5.2B credit line ahead of its planned IPO, after a funding round pitched in October at about $30B and a $1.4T valuation. Reported, not confirmed by OpenAI in the sources read.</p>
+  <p class="why"><span>Why it matters</span> Frontier-lab funding is a demand anchor for compute, cloud and neocloud names (Oracle, CoreWeave, Nebius, Microsoft). Tighter credit would raise the financing bar for the AI buildout. Single-source report.</p>
+  
+  <div class="chips"><span class="chip">ZeroHedge</span><span class="chip mono">Dec 16, 2026 00:00 UTC</span><span class="chip mono key">openai-credit-line-strain-ahead-of-ipo</span></div>
+  
+</article>
+<article class="card" id="20261216T2055Z~stocks--nomura-custom-ai-chip-shipments-double">
+  <div class="card-head">
+    <h3><a href="https://slicast.com/brief/2026-12-15" target="_blank" rel="noopener noreferrer">Nomura projects custom AI chip shipments to roughly double; Broadcom up on the week</a></h3>
+    <span class="score" title="Weighted score out of 100">62</span>
+  </div>
+  <p>A Nomura projection cited in a Dec 15 AI infrastructure brief says custom AI chip shipments will roughly double. Broadcom (AVGO) closed at $363.26, +3.8% on the day and +14.8% on the week; no company-specific catalyst beyond the projection was found in the sources read.</p>
+  <p class="why"><span>Why it matters</span> Custom ASIC demand is a second source of accelerator demand beside Nvidia GPUs and touches Broadcom, Marvell, TSMC, packaging and HBM suppliers. The projection is a third-party forecast, not company guidance.</p>
+  
+  <div class="chips"><span class="chip">Slicast (citing Nomura)</span><span class="chip mono">Dec 15, 2026 00:00 UTC</span><span class="chip mono key">nomura-custom-ai-chip-shipments-double</span></div>
+  
+</article>
+<article class="card" id="20261216T2055Z~stocks--susquehanna-initiates-ciena-positive">
+  <div class="card-head">
+    <h3><a href="https://www.gurufocus.com/news/9260094/ciena-cien-stock-jumps-8-as-susquehanna-initiates-coverage-with-positive-rating" target="_blank" rel="noopener noreferrer">Ciena jumps after Susquehanna initiates coverage with Positive rating</a></h3>
+    <span class="score" title="Weighted score out of 100">55</span>
+  </div>
+  <p>Susquehanna began coverage of Ciena (CIEN) with a Positive rating and a $350 price target, and shares rose on Dec 16. The script shows CIEN at $278.83, +13.4% on the day and +5.5% on the week.</p>
+  <p class="why"><span>Why it matters</span> Optical networking is a bottleneck layer for AI clusters; a broker initiation moved a mid-cap networking name. Analyst action is the stated cause, not an operating change.</p>
+  <p class="price mono">278.83 USD (13.4%)</p>
+  <div class="chips"><span class="chip">GuruFocus</span><span class="chip seg mono">CIEN</span><span class="chip mono">Dec 16, 2026 00:00 UTC</span><span class="chip mono key">susquehanna-initiates-ciena-positive</span></div>
+  
+</article></section><section class="panel" data-panel="news"><div class="section-head"><span class="status ok">ok</span></div><p class="lede">Only three items could be verified inside the window from primary or near-primary sources: Google&#x27;s Gemini Decision 2 (released 15 Dec 2026) and Gemini Titanium (announced 16 Dec 2026, gated to approved partners), plus a House Democrats &#x27;AI Bill of Rights&#x27; framework (16 Dec 2026) that is a policy proposal with secondary sourcing only. Several other candidates were excluded because their primary timestamps fall before the window start or are date-only and cannot be placed inside the window.</p><p class="notes">From this collector&#x27;s latest passing run (window 2026-12-15T20:50:33Z to 2026-12-16T20:50:33Z).</p>
+<article class="card" id="20261216T2055Z~news--google-gemini-titanium-cyber-model">
+  <div class="card-head">
+    <h3><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" target="_blank" rel="noopener noreferrer">Google introduces Gemini Titanium, a frontier cybersecurity model</a></h3>
+    <span class="score" title="Weighted score out of 100">85</span>
+  </div>
+  <p>Google announced Gemini Titanium, which it describes as its frontier cybersecurity model for vulnerability discovery, patching and red teaming. Per Google, it is rolling out to select Google teams and to approved partners through a new, more tightly governed &#x27;Fairwind Beacon&#x27; tier within Google&#x27;s Fairwind Program.</p>
+  <p class="why"><span>Why it matters</span> Practitioners in security and AI-for-security get a frontier model with access restricted by governance tiers rather than general API availability. Google&#x27;s own claims of gains (for example, 5x more verified Chromium vulnerabilities than competing models in its class, and 140 previously unknown vulnerabilities) show where agentic security tooling is heading.</p>
+  
+  <div class="chips"><span class="chip">Google (Google DeepMind / blog.google)</span><span class="chip">Model releases</span><span class="chip mono">Dec 16, 2026 16:00 UTC</span><span class="chip warn">announced; limited rollout to approved partners (not generally available)</span><span class="chip mono key">google-gemini-titanium-cyber-model</span></div>
+  
+</article>
+<article class="card" id="20261216T2055Z~news--google-gemini-decision-2-release">
+  <div class="card-head">
+    <h3><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" target="_blank" rel="noopener noreferrer">Google releases Gemini Decision 2, a decision model for structured scoring</a></h3>
+    <span class="score" title="Weighted score out of 100">78</span>
+  </div>
+  <p>Google released Gemini Decision 2, its latest decision model, which returns probability scores for fixed questions instead of generating text. It accepts text, images, audio, video and PDFs and is available through the Gemini Decisions API in Google AI Studio and in public preview in Gemini for business, at $0.10 per 1M input tokens and $0 for output tokens.</p>
+  <p class="why"><span>Why it matters</span> Gives agent builders a cheap, low-latency classifier for routing, tool selection, action checks and rubric grading, with documented pricing and a 256K context window. Developers can compare it against their current routing models on cost and latency.</p>
+  
+  <div class="chips"><span class="chip">Google (Google DeepMind / blog.google)</span><span class="chip">Model releases</span><span class="chip mono">Dec 15, 2026 21:00 UTC</span><span class="chip warn">generally available in Google AI Studio; public preview in Gemini for business</span><span class="chip mono key">google-gemini-decision-2-release</span></div>
+  
+</article>
+<article class="card" id="20261216T2055Z~news--house-democrats-ai-bill-of-rights-framework">
+  <div class="card-head">
+    <h3><a href="https://oossa.com/en/incoming-house-speaker-jeffries-lays-out-10-pillars-for-ai-regulation" target="_blank" rel="noopener noreferrer">House Democrats (Jeffries) unveil a 10-point &#x27;AI Bill of Rights&#x27; framework</a></h3>
+    <span class="score" title="Weighted score out of 100">60</span>
+  </div>
+  <p>Incoming House Speaker Hakeem Jeffries released a 10-pillar AI framework from the House Democratic commission, covering areas including AI safety, civil rights, worker protections, data center impacts, child safety, data privacy and a right to a system that can be turned off. Per the Oossa report, the framework endorses no specific bills.</p>
+  <p class="why"><span>Why it matters</span> Signals the likely direction of US AI regulation when Democrats take the House majority, including proposed safety testing, audits and government review of certain models before release, and data center siting rules. These are policy intentions, not enacted law.</p>
+  
+  <div class="chips"><span class="chip">Oossa (secondary reporting; primary release not retrieved)</span><span class="chip">Industry: products, infrastructure, and policy</span><span class="chip mono">Dec 16, 2026 00:00 UTC</span><span class="chip warn">proposal (policy framework; no bills endorsed per secondary report)</span><span class="chip mono key">house-democrats-ai-bill-of-rights-framework</span></div>
+  
+</article></section><section class="panel" data-panel="gpu_pricing"><div class="section-head"><span class="status">planned</span></div><p class="empty">Planned: this collector is designed but not built yet, so the Swarmmaster doesn&#x27;t call it.</p></section><section class="panel" data-panel="checks"><table class="checks"><thead><tr><th>Collector</th><th>Items received</th><th>Within 5</th><th>Action</th></tr></thead><tbody><tr><td>Social Media</td><td>5</td><td class="ok">yes</td><td>none</td></tr><tr><td>Video</td><td>5</td><td class="ok">yes</td><td>none</td></tr><tr><td>Stocks</td><td>5</td><td class="ok">yes</td><td>none</td></tr><tr><td>News</td><td>3</td><td class="ok">yes</td><td>none</td></tr><tr><td>Social Media (runner check)</td><td></td><td class="ok">yes</td><td>passed</td></tr><tr><td>Video (runner check)</td><td></td><td class="ok">yes</td><td>passed</td></tr><tr><td>Stocks (runner check)</td><td></td><td class="ok">yes</td><td>passed</td></tr><tr><td>News (runner check)</td><td></td><td class="ok">yes</td><td>passed</td></tr></tbody></table><h4>Duplicates removed across collectors</h4><ul class="dups"><li>None</li></ul><p class="mono small">Session none: interim view assembled from collector runs, not a Swarmmaster session</p></section></div><div class="run-view" data-run="20261216T2023Z" hidden>
+<header class="run-head">
+  <p class="eyebrow mono">Run 20261216T2023Z</p>
+  <h1>Dec 16, 2026 20:23 UTC</h1>
+  <p class="window mono">Window: Dec 15, 2026 20:23 UTC to Dec 16, 2026 20:23 UTC</p>
+  <span class="guidance muted">No guidance: general AI news</span>
+</header>
+<nav class="tabs"><button class="tab active" data-tab="top">Top stories</button><button class="tab" data-tab="social_media">Social Media<span class="count">5</span></button><button class="tab" data-tab="checks">Checks</button></nav>
+<section class="panel active" data-panel="top"><p class="lede">Google dominated the window&#x27;s AI conversation with the launch of Gemini Titanium, a frontier model built for cyber defense, and a $1 billion FTC settlement that lets schools opt out of AI Mode. US states opened a new legal front by suing OpenAI, Anthropic and Google to stop what they call ultrahazardous AI models. Anthropic published its December 2026 Economic Index report, Undercurrents, and announced work with Arm on a model hardware standard.</p>
+<article class="card" id="20261216T2023Z~top--google-gemini-titanium-frontier-cyber-defense">
+  <div class="card-head">
+    <h3><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" target="_blank" rel="noopener noreferrer">Google launches Gemini Titanium for frontier cyber defense</a></h3>
+    <span class="score" title="Weighted score out of 100">85</span>
+  </div>
+  <p>Google announced Gemini Titanium, a frontier model aimed at cyber defense, which became the top AI story on Hacker News with 532 points.</p>
+  <p class="why"><span>Why it matters</span> A new frontier model focused on cyber defense raises the stakes for security teams using AI.</p>
+  
+  <div class="chips"><span class="chip mono key">google-gemini-titanium-frontier-cyber-defense</span></div>
+  
+</article>
+<article class="card" id="20261216T2023Z~top--google-ftc-ai-mode-settlement">
+  <div class="card-head">
+    <h3><a href="https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/" target="_blank" rel="noopener noreferrer">Google to pay $1 billion and let schools opt out of AI Mode in FTC settlement</a></h3>
+    <span class="score" title="Weighted score out of 100">85</span>
+  </div>
+  <p>Reuters reported that Google agreed to a $1 billion FTC settlement that lets schools opt out of AI Mode.</p>
+  <p class="why"><span>Why it matters</span> The settlement sets a concrete precedent for opt-outs from AI features in search.</p>
+  
+  <div class="chips"><span class="chip mono key">google-ftc-ai-mode-settlement</span></div>
+  
+</article>
+<article class="card" id="20261216T2023Z~top--us-states-sue-openai-anthropic-google">
+  <div class="card-head">
+    <h3><a href="https://www.bbc.com/news/articles/c3pw4glkp202o" target="_blank" rel="noopener noreferrer">US states sue OpenAI, Anthropic and Google to stop &#x27;ultrahazardous&#x27; AI models</a></h3>
+    <span class="score" title="Weighted score out of 100">77</span>
+  </div>
+  <p>The BBC reported that US states sued OpenAI, Anthropic and Google, seeking to stop what they call ultrahazardous AI.</p>
+  <p class="why"><span>Why it matters</span> A state-led lawsuit against major labs is a new legal front for frontier AI regulation.</p>
+  
+  <div class="chips"><span class="chip mono key">us-states-sue-openai-anthropic-google</span></div>
+  
+</article>
+<article class="card" id="20261216T2023Z~top--anthropic-economic-index-december-2026">
+  <div class="card-head">
+    <h3><a href="https://www.anthropic.com/research/economic-index-december-2026-report" target="_blank" rel="noopener noreferrer">Anthropic publishes December 2026 Economic Index report: Undercurrents</a></h3>
+    <span class="score" title="Weighted score out of 100">91</span>
+  </div>
+  <p>Anthropic released its Economic Index report titled Undercurrents, which Hacker News readers discussed at 29 points and 30 comments.</p>
+  <p class="why"><span>Why it matters</span> It gives a dated, official measure of how Claude is being used across the economy.</p>
+  
+  <div class="chips"><span class="chip mono key">anthropic-economic-index-december-2026</span></div>
+  
+</article>
+<article class="card" id="20261216T2023Z~top--anthropic-arm-model-hardware-standard">
+  <div class="card-head">
+    <h3><a href="https://www.anthropic.com/news/model-hardware-standard-arm" target="_blank" rel="noopener noreferrer">Anthropic advances a model hardware standard with Arm</a></h3>
+    <span class="score" title="Weighted score out of 100">87</span>
+  </div>
+  <p>Anthropic announced work with Arm on a model hardware standard, posted on its news page on December 16.</p>
+  <p class="why"><span>Why it matters</span> A hardware standard for models could shape how frontier AI runs on chips from different vendors.</p>
+  
+  <div class="chips"><span class="chip mono key">anthropic-arm-model-hardware-standard</span></div>
+  
+</article></section><section class="panel" data-panel="social_media"><div class="section-head"><span class="status ok">ok</span></div><p class="lede">The AI community spent this window on Google&#x27;s Gemini Titanium cyber-defense launch, Google&#x27;s $1 billion FTC settlement over AI Mode in schools, a call on Congress to protect open-weight models, and a multi-state lawsuit against OpenAI, Anthropic and Google. Anthropic published its December 2026 Economic Index report, a model hardware standard with Arm, and Claude Code releases v2.1.349 and v2.1.350, plus several Claude Blog and Platform release-note posts dated December 15 or 16.</p><p class="notes">File parsed with 5 items, all published inside the window. Collector considered 225 candidates. Collector notes that some Anthropic News and Claude Blog titles could not be verified on the page, and web search confirmed no items inside the window.</p>
+<article class="card" id="20261216T2023Z~social_media--anthropic-economic-index-december-2026">
+  <div class="card-head">
+    <h3><a href="https://www.anthropic.com/research/economic-index-december-2026-report" target="_blank" rel="noopener noreferrer">Anthropic publishes December 2026 Economic Index report: Undercurrents</a></h3>
+    <span class="score" title="Weighted score out of 100">91</span>
+  </div>
+  <p>Anthropic released its Economic Index report titled Undercurrents, which Hacker News readers discussed at 29 points and 30 comments.</p>
+  <p class="why"><span>Why it matters</span> It gives a dated, official measure of how Claude is being used across the economy.</p>
+  
+  <div class="chips"><span class="chip">Hacker News</span><span class="chip mono">Dec 16, 2026 18:13 UTC</span><span class="chip ok">Confirmed</span><span class="chip ant">Anthropic</span><span class="chip mono key">anthropic-economic-index-december-2026</span></div>
+  <p class="also">Also seen at <a href="https://news.ycombinator.com/item?id=50923471" target="_blank" rel="noopener noreferrer">[1]</a></p>
+</article>
+<article class="card" id="20261216T2023Z~social_media--anthropic-arm-model-hardware-standard">
+  <div class="card-head">
+    <h3><a href="https://www.anthropic.com/news/model-hardware-standard-arm" target="_blank" rel="noopener noreferrer">Anthropic advances a model hardware standard with Arm</a></h3>
+    <span class="score" title="Weighted score out of 100">87</span>
+  </div>
+  <p>Anthropic announced work with Arm on a model hardware standard, posted on its news page on December 16.</p>
+  <p class="why"><span>Why it matters</span> A hardware standard for models could shape how frontier AI runs on chips from different vendors.</p>
+  
+  <div class="chips"><span class="chip">Anthropic News</span><span class="chip mono">Dec 16, 2026 16:00 UTC</span><span class="chip ok">Confirmed</span><span class="chip ant">Anthropic</span><span class="chip mono key">anthropic-arm-model-hardware-standard</span></div>
+  <p class="also">Also seen at <a href="https://news.ycombinator.com/item?id=50921499" target="_blank" rel="noopener noreferrer">[1]</a></p>
+</article>
+<article class="card" id="20261216T2023Z~social_media--google-gemini-titanium-frontier-cyber-defense">
+  <div class="card-head">
+    <h3><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" target="_blank" rel="noopener noreferrer">Google launches Gemini Titanium for frontier cyber defense</a></h3>
+    <span class="score" title="Weighted score out of 100">85</span>
+  </div>
+  <p>Google announced Gemini Titanium, a frontier model aimed at cyber defense, which became the top AI story on Hacker News with 532 points.</p>
+  <p class="why"><span>Why it matters</span> A new frontier model focused on cyber defense raises the stakes for security teams using AI.</p>
+  
+  <div class="chips"><span class="chip">Hacker News</span><span class="chip mono">Dec 16, 2026 16:03 UTC</span><span class="chip ok">Confirmed</span><span class="chip mono key">google-gemini-titanium-frontier-cyber-defense</span></div>
+  <p class="also">Also seen at <a href="https://news.ycombinator.com/item?id=50921547" target="_blank" rel="noopener noreferrer">[1]</a></p>
+</article>
+<article class="card" id="20261216T2023Z~social_media--google-ftc-ai-mode-settlement">
+  <div class="card-head">
+    <h3><a href="https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/" target="_blank" rel="noopener noreferrer">Google to pay $1 billion and let schools opt out of AI Mode in FTC settlement</a></h3>
+    <span class="score" title="Weighted score out of 100">85</span>
+  </div>
+  <p>Reuters reported that Google agreed to a $1 billion FTC settlement that lets schools opt out of AI Mode.</p>
+  <p class="why"><span>Why it matters</span> The settlement sets a concrete precedent for opt-outs from AI features in search.</p>
+  
+  <div class="chips"><span class="chip">Hacker News</span><span class="chip mono">Dec 16, 2026 15:54 UTC</span><span class="chip ok">Confirmed</span><span class="chip mono key">google-ftc-ai-mode-settlement</span></div>
+  <p class="also">Also seen at <a href="https://news.ycombinator.com/item?id=50921426" target="_blank" rel="noopener noreferrer">[1]</a> <a href="https://www.nytimes.com/2026/12/16/technology/google-search-ai-schools.html" target="_blank" rel="noopener noreferrer">[2]</a></p>
+</article>
+<article class="card" id="20261216T2023Z~social_media--us-states-sue-openai-anthropic-google">
+  <div class="card-head">
+    <h3><a href="https://www.bbc.com/news/articles/c3pw4glkp202o" target="_blank" rel="noopener noreferrer">US states sue OpenAI, Anthropic and Google to stop &#x27;ultrahazardous&#x27; AI models</a></h3>
+    <span class="score" title="Weighted score out of 100">77</span>
+  </div>
+  <p>The BBC reported that US states sued OpenAI, Anthropic and Google, seeking to stop what they call ultrahazardous AI.</p>
+  <p class="why"><span>Why it matters</span> A state-led lawsuit against major labs is a new legal front for frontier AI regulation.</p>
+  
+  <div class="chips"><span class="chip">Hacker News</span><span class="chip mono">Dec 16, 2026 17:18 UTC</span><span class="chip ok">Confirmed</span><span class="chip mono key">us-states-sue-openai-anthropic-google</span></div>
+  <p class="also">Also seen at <a href="https://news.ycombinator.com/item?id=50922597" target="_blank" rel="noopener noreferrer">[1]</a> <a href="https://www.axios.com/2026/12/16/state-lawsuit-openai-anthropic-ai" target="_blank" rel="noopener noreferrer">[2]</a> <a href="https://www.cnn.com/2026/12/16/business/states-sue-ai-companies" target="_blank" rel="noopener noreferrer">[3]</a> <a href="https://news.ycombinator.com/item?id=50918857" target="_blank" rel="noopener noreferrer">[4]</a></p>
+</article></section><section class="panel" data-panel="checks"><table class="checks"><thead><tr><th>Collector</th><th>Items received</th><th>Within 5</th><th>Action</th></tr></thead><tbody><tr><td>Social Media</td><td>5</td><td class="ok">yes</td><td>none</td></tr><tr><td>Social Media (runner check)</td><td></td><td class="ok">yes</td><td>passed</td></tr></tbody></table><h4>Duplicates removed across collectors</h4><ul class="dups"><li>None</li></ul><p class="mono small">Session sesn_01WLgFJ9Ykz7d9uD7GL2TbC6</p></section></div>
+  <footer class="mono small">Generated 2026-12-16 20:55 UTC by swarm/pages.py. Items come from public sources; check links before relying on them.</footer>
+</main>
+<dialog id="arch" class="arch" aria-label="AI News Swarm architecture"><div class="arch-bar"><b>How the AI News Swarm works</b><button type="button" class="arch-close">Close</button></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 900" font-family="Segoe UI, Inter, Roboto, Helvetica, Arial, sans-serif">
+  <title>AI News Swarm architecture</title>
+  <desc>A person runs swarm/run_swarm.py with one optional guidance input. It starts the Swarmmaster coordinator on Claude Managed Agents, which calls every built collector agent in parallel with the same time window. Each collector does a full pass of its sources and writes its top 5 items to the shared session filesystem. The Swarmmaster checks and de-duplicates them and writes report.json. run_swarm.py re-checks every file, and swarm/pages.py publishes the run to the gh-pages branch as the GitHub Pages site plus a single-file demo.html.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0c1a"/><stop offset="1" stop-color="#07080f"/>
+    </linearGradient>
+    <linearGradient id="coord" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9aa0c7"/>
+    </marker>
+    <style>
+      .box{fill:#121426;stroke:#3b3f6b;stroke-width:1.5}
+      .hl{fill:#16183a;stroke:url(#coord);stroke-width:2.5}
+      .plan{fill:#10111f;stroke:#5b6090;stroke-width:1.5;stroke-dasharray:7 5}
+      .h{fill:#e7e9ff;font-size:17px;font-weight:700}
+      .t{fill:#c9ccf0;font-size:13px}
+      .m{fill:#9aa0c7;font-size:12px;font-family:Consolas, Menlo, monospace}
+      .tag{font-size:11px;font-weight:700}
+      .line{stroke:#9aa0c7;stroke-width:1.6;fill:none}
+      .lbl{fill:#f472b6;font-size:12px}
+    </style>
+  </defs>
+  <rect width="1180" height="900" rx="18" fill="url(#bg)"/>
+  <text x="40" y="46" fill="#e7e9ff" font-size="24" font-weight="700">AI News Swarm: architecture</text>
+  <text x="40" y="70" class="t">Built at the Anthropic Partner Basecamp, NYC, December 2026 (Specialist Swarm track). Run by hand; one optional input.</text>
+
+  <!-- Row 1: person and run command -->
+  <rect x="40" y="100" width="170" height="70" rx="12" class="box"/>
+  <text x="125" y="130" text-anchor="middle" class="h">You</text>
+  <text x="125" y="152" text-anchor="middle" class="t">run it by hand</text>
+  <path d="M210,135 L330,135" class="line" marker-end="url(#arrow)"/>
+  <text x="270" y="124" text-anchor="middle" class="lbl">guidance</text>
+  <text x="270" y="155" text-anchor="middle" class="m">(optional)</text>
+  <rect x="335" y="92" width="500" height="86" rx="12" class="box"/>
+  <text x="355" y="120" class="h">swarm/run_swarm.py</text>
+  <text x="355" y="142" class="t">Sets up the environment, every built collector and the Swarmmaster,</text>
+  <text x="355" y="160" class="t">then picks the window: since the last successful run (24 hours on the first).</text>
+  <rect x="870" y="100" width="270" height="70" rx="12" class="box"/>
+  <text x="890" y="128" class="h">Local state</text>
+  <text x="890" y="150" class="m">.collector_ids.json, .env (key)</text>
+  <path d="M835,135 L866,135" class="line" marker-end="url(#arrow)"/>
+  <path d="M585,178 L585,218" class="line" marker-end="url(#arrow)"/>
+
+  <!-- Row 2: Swarmmaster -->
+  <rect x="160" y="222" width="850" height="92" rx="14" class="hl"/>
+  <text x="185" y="252" class="h">Swarmmaster coordinator</text>
+  <text x="400" y="252" class="m">Claude Managed Agents | Opus 5.5, medium | swarm/swarmmaster.py</text>
+  <text x="185" y="276" class="t">Calls every collector in its roster in parallel (multiagent threads), all with the SAME window and guidance.</text>
+  <text x="185" y="297" class="t">It only coordinates: no web tools of its own.</text>
+
+  <!-- fan-out arrows -->
+  <path d="M585,314 L585,334 L140,334 L140,368" class="line" marker-end="url(#arrow)"/>
+  <path d="M585,334 L362,334 L362,368" class="line" marker-end="url(#arrow)"/>
+  <path d="M585,334 L585,368" class="line" marker-end="url(#arrow)"/>
+  <path d="M585,334 L808,334 L808,368" class="line" marker-end="url(#arrow)"/>
+  <path d="M585,334 L1030,334 L1030,368" class="line" marker-end="url(#arrow)"/>
+  <text x="600" y="327" class="lbl">same window to all</text>
+
+  <!-- Row 3: collectors -->
+  <g>
+    <rect x="40" y="372" width="200" height="190" rx="12" class="box"/>
+    <text x="56" y="398" class="h">Social Media</text>
+    <text x="56" y="418" class="tag" fill="#34d399">BETA, REFERENCE BUILD</text>
+    <text x="56" y="438" class="m">Haiku 5.5, medium</text>
+    <text x="56" y="460" class="t">Hacker News, Lobsters,</text>
+    <text x="56" y="478" class="t">Anthropic News, Claude Blog,</text>
+    <text x="56" y="496" class="t">release notes, web search</text>
+    <text x="56" y="518" class="t">Anthropic capped at 2 of 5</text>
+    <text x="56" y="546" class="m">Owner: Gio</text>
+  </g>
+  <g>
+    <rect x="262" y="372" width="200" height="190" rx="12" class="box"/>
+    <text x="278" y="398" class="h">Video</text>
+    <text x="278" y="418" class="tag" fill="#34d399">BETA</text>
+    <text x="278" y="438" class="m">Haiku 5.5, medium</text>
+    <text x="278" y="460" class="t">29 vetted AI YouTube</text>
+    <text x="278" y="478" class="t">channels via public RSS</text>
+    <text x="278" y="496" class="t">No Shorts or livestreams</text>
+    <text x="278" y="518" class="t">At most 1 item per channel</text>
+    <text x="278" y="546" class="m">Owner: Kevin</text>
+  </g>
+  <g>
+    <rect x="484" y="372" width="200" height="190" rx="12" class="box"/>
+    <text x="500" y="398" class="h">Stocks</text>
+    <text x="500" y="418" class="tag" fill="#fbbf24">BETA, WRAPS TEAM SKILL</text>
+    <text x="500" y="438" class="m">Haiku 5.5, medium</text>
+    <text x="500" y="460" class="t">Price script (Yahoo Finance)</text>
+    <text x="500" y="478" class="t">plus themed web searches</text>
+    <text x="500" y="496" class="t">AI stock moves and causes</text>
+    <text x="500" y="518" class="t">News only, no investment advice</text>
+    <text x="500" y="546" class="m">Skill: Mithilesh</text>
+  </g>
+  <g>
+    <rect x="706" y="372" width="200" height="190" rx="12" class="box"/>
+    <text x="722" y="398" class="h">News</text>
+    <text x="722" y="418" class="tag" fill="#fbbf24">BETA, WRAPS TEAM SKILL</text>
+    <text x="722" y="438" class="m">Haiku 5.5, medium</text>
+    <text x="722" y="460" class="t">Model releases, research,</text>
+    <text x="722" y="478" class="t">open source, industry</text>
+    <text x="722" y="496" class="t">and policy; original sources</text>
+    <text x="722" y="518" class="t">Precise status labels</text>
+    <text x="722" y="546" class="m">Skill: pavan4awsus-debug</text>
+  </g>
+  <g>
+    <rect x="928" y="372" width="212" height="190" rx="12" class="plan"/>
+    <text x="944" y="398" class="h">GPU Pricing</text>
+    <text x="944" y="418" class="tag" fill="#9aa0c7">PLANNED, NOT CALLED YET</text>
+    <text x="944" y="438" class="m">Haiku 5.5, medium</text>
+    <text x="944" y="460" class="t">Retail cards 16 to 32 GB VRAM</text>
+    <text x="944" y="478" class="t">plus cloud GPU rentals (AWS,</text>
+    <text x="944" y="496" class="t">SkyPilot catalog, Vast.ai)</text>
+    <text x="944" y="518" class="t">At least 2 of 5 items retail</text>
+    <text x="944" y="546" class="m">Owner: Gio</text>
+  </g>
+  <!-- converge to shared filesystem -->
+  <path d="M140,562 L140,612" class="line" marker-end="url(#arrow)"/>
+  <path d="M362,562 L362,612" class="line" marker-end="url(#arrow)"/>
+  <path d="M584,562 L584,612" class="line" marker-end="url(#arrow)"/>
+  <path d="M806,562 L806,612" class="line" marker-end="url(#arrow)"/>
+  <rect x="34" y="574" width="1112" height="22" rx="6" fill="#0a0b16"/>
+  <text x="590" y="590" text-anchor="middle" class="t">Every collector: one skill, a FULL pass of all its sources on every call, weighted scoring, de-duplication by story, then ONLY its top 5 items plus a short summary.</text>
+  <rect x="40" y="616" width="1100" height="44" rx="10" class="box"/>
+  <text x="60" y="643" class="t">Shared session filesystem:</text>
+  <text x="240" y="643" class="m">/mnt/session/outputs/&lt;collector&gt;.json  (collector, window, collector_summary, items: at most 5, sources_checked)</text>
+  <path d="M590,660 L590,690" class="line" marker-end="url(#arrow)"/>
+
+  <!-- Row 5: checks -->
+  <rect x="40" y="694" width="530" height="96" rx="12" class="hl"/>
+  <text x="60" y="720" class="h">Swarmmaster checks and report</text>
+  <text x="60" y="742" class="t">At most 5 per collector (one follow-up, else truncate),</text>
+  <text x="60" y="760" class="t">removes stories two collectors both found, picks top stories,</text>
+  <text x="60" y="778" class="m">writes report.json</text>
+  <path d="M570,742 L606,742" class="line" marker-end="url(#arrow)"/>
+  <rect x="610" y="694" width="530" height="96" rx="12" class="box"/>
+  <text x="630" y="720" class="h">run_swarm.py re-checks every file</text>
+  <text x="630" y="742" class="t">validate_output: 5 max, no duplicate stories, full pass,</text>
+  <text x="630" y="760" class="t">dates inside the window. The window moves forward</text>
+  <text x="630" y="778" class="t">only when every check passes.</text>
+  <path d="M875,790 L875,816" class="line" marker-end="url(#arrow)"/>
+
+  <!-- Row 6: publish -->
+  <rect x="40" y="820" width="1100" height="58" rx="12" class="hl"/>
+  <text x="60" y="845" class="h">swarm/pages.py publishes to the gh-pages branch</text>
+  <text x="60" y="866" class="t">GitHub Pages news site: a page per run, every past run, search, sidebar, a tab per collector, a Checks tab. Plus demo.html: the whole site in one file.</text>
+</svg>
+</dialog>
+<script>window.SWARM_DEMO = true; window.SWARM_PREFIX = ""; window.SWARM_INDEX = [{"run_id": "20261216T2055Z", "run_label": "Dec 16, 2026 20:55 UTC", "collector": "Social Media", "anchor": "social_media--google-gemini-titanium-launch", "title": "Google publishes Gemini Titanium post", "source": "Hacker News", "score": 85, "text": "google publishes gemini titanium post google's blog published a post on gemini titanium, framed around frontier cyber defense, which reached 519 points on hacker news. hacker news google-gemini-titanium-launch a new frontier gemini model announcement is the kind of lab launch that shifts the competitive picture for ai readers.  dec 16, 2026 20:55 utc social_media"}, {"run_id": "20261216T2055Z", "run_label": "Dec 16, 2026 20:55 UTC", "collector": "Social Media", "anchor": "social_media--google-ftc-ai-mode-settlement", "title": "Google to pay $1B and let schools opt out of AI Mode in FTC settlement", "source": "Hacker News", "score": 85, "text": "google to pay $1b and let schools opt out of ai mode in ftc settlement reuters reports that google agreed to pay $1 billion and let schools opt out of ai mode as part of an ftc settlement. hacker news google-ftc-ai-mode-settlement a regulatory settlement over how ai features appear in search sets a concrete precedent for ai product rules.  dec 16, 2026 20:55 utc social_media"}, {"run_id": "20261216T2055Z", "run_label": "Dec 16, 2026 20:55 UTC", "collector": "Social Media", "anchor": "social_media--anthropic-claude-code-releases-2-1-349-350", "title": "Anthropic releases Claude Code v2.1.349 and v2.1.350", "source": "Claude Code Releases", "score": 85, "text": "anthropic releases claude code v2.1.349 and v2.1.350 anthropic published claude code v2.1.349 at 18:15 utc and v2.1.350 at 19:45 utc on dec 16, 2026, per the github releases feed. claude code releases anthropic-claude-code-releases-2-1-349-350 new claude code builds are the latest update to anthropic's coding agent used by developers.  dec 16, 2026 20:55 utc social_media"}, {"run_id": "20261216T2055Z", "run_label": "Dec 16, 2026 20:55 UTC", "collector": "Social Media", "anchor": "social_media--google-gemini-decision-2-launch", "title": "Google publishes Gemini Decision 2 post", "source": "Hacker News", "score": 75, "text": "google publishes gemini decision 2 post google's blog published a post on gemini decision 2, which reached 600 points on hacker news on dec 15. hacker news google-gemini-decision-2-launch a new gemini model release that drew strong community attention is a major ai product launch.  dec 16, 2026 20:55 utc social_media"}, {"run_id": "20261216T2055Z", "run_label": "Dec 16, 2026 20:55 UTC", "collector": "Social Media", "anchor": "social_media--open-intelligence-statement-congress-open-models", "title": "Open Intelligence Foundation calls on Congress to protect open-weight AI", "source": "Hacker News", "score": 75, "text": "open intelligence foundation calls on congress to protect open-weight ai a statement on openintelligence.foundation calls on congress to protect open-source and open-weight ai, and reached 1134 points on hacker news. hacker news open-intelligence-statement-congress-open-models a policy push on open-weight models bears directly on how ai models can be released and regulated.  dec 16, 2026 20:55 utc social_media"}, {"run_id": "20261216T2055Z", "run_label": "Dec 16, 2026 20:55 UTC", "collector": "Video", "anchor": "video--deepseek-v4-1-flash-release", "title": "DeepSeek\u2019s New AI: This Is Where It Gets Insane", "source": "YouTube", "score": 77, "text": "deepseek\u2019s new ai: this is where it gets insane two minute papers covers deepseek's new v4.1 flash 1214 model and links deepseek's api news post; the video has 161,909 views. youtube deepseek-v4-1-flash-release a new deepseek model release is a model-launch story for readers tracking open model progress.  dec 16, 2026 20:55 utc video"}, {"run_id": "20261216T2055Z", "run_label": "Dec 16, 2026 20:55 UTC", "collector": "Video", "anchor": "video--google-deepmind-quantum-memory-gemini", "title": "Proving passive 3D quantum memory with Gemini 4 and Lean", "source": "YouTube", "score": 72, "text": "proving passive 3d quantum memory with gemini 4 and lean google deepmind's video describes stanford physicist patrick hayden using gemini models in google antigravity to finish a passive quantum memory proof in six weeks; it has 149,011 views. youtube google-deepmind-quantum-memory-gemini shows ai models being used as research tools for a hard physics problem, according to the video description.  dec 16, 2026 20:55 utc video"}, {"run_id": "20261216T2055Z", "run_label": "Dec 16, 2026 20:55 UTC", "collector": "Video", "anchor": "video--openai-daybreak-brex-security-reviews", "title": "How Brex is testing OpenAI Daybreak to speed up security reviews", "source": "YouTube", "score": 67, "text": "how brex is testing openai daybreak to speed up security reviews openai's customer story video has brex's head of trust explain testing openai daybreak to speed up application security reviews, with fewer false alarms; engineers still decide which findings need a fix. it has 5,259 views. youtube openai-daybreak-brex-security-reviews gives a concrete enterprise example of an ai tool used inside a security review workflow.  dec 16, 2026 20:55 utc video"}, {"run_id": "20261216T2055Z", "run_label": "Dec 16, 2026 20:55 UTC", "collector": "Video", "anchor": "video--openai-skydive-launch", "title": "ChatGPT Just Changed How I Use My Computer", "source": "YouTube", "score": 65, "text": "chatgpt just changed how i use my computer matt wolfe says chatgpt has changed how he uses his computer and that skydive blew him away; the description links the skydive announcement. it has 1,511 views. youtube openai-skydive-launch a hands-on reaction to skydive, a chatgpt feature the description links to an official announcement.  dec 16, 2026 20:55 utc video"}, {"run_id": "20261216T2055Z", "run_label": "Dec 16, 2026 20:55 UTC", "collector": "Video", "anchor": "video--ai-hacking-second-wave-government-servers", "title": "AI Keeps Getting Better At Hacking. Amazon May Have Found A Fix.", "source": "YouTube", "score": 60, "text": "ai keeps getting better at hacking. amazon may have found a fix. nate b jones discusses a second wave of ai cyberattacks, saying ai hacking reached 81 us government servers in under 13 hours and that reuters reports it reached nasa; he argues formal verification may help. it has 14,365 views. youtube ai-hacking-second-wave-government-servers covers ai-driven cyberattacks and what they mean for software users depend on but do not control.  dec 16, 2026 20:55 utc video"}, {"run_id": "20261216T2055Z", "run_label": "Dec 16, 2026 20:55 UTC", "collector": "Stocks", "anchor": "stocks--jabil-q1-beat-raised-outlook", "title": "Jabil jumps ~20% on fiscal Q1 beat and raised FY2027 outlook", "source": "Benzinga (cross-checked: The Motley Fool, Seeking Alpha)", "score": 85, "text": "jabil jumps ~20% on fiscal q1 beat and raised fy2027 outlook jabil (jbl) rose 19.8% on the day to $284.60 after reporting fiscal q1 results above estimates and raising its 2027 outlook to $50.4b; ai revenue was reported at $27.6b, more than half of sales. intraday gains reached about 23%. benzinga (cross-checked: the motley fool, seeking alpha) jabil-q1-beat-raised-outlook a large ai-exposed electronics manufacturer raised its outlook on ai demand; the move lifted ai server and ems names and is a read-through for servers-odm demand.  dec 16, 2026 20:55 utc stocks"}, {"run_id": "20261216T2055Z", "run_label": "Dec 16, 2026 20:55 UTC", "collector": "Stocks", "anchor": "stocks--memory-rally-peak-signals", "title": "Memory rally shows first signs of peaking as NAND falls and DRAM contract gains narrow", "source": "BigGo Finance (JPMorgan forecast via TokenPost and BigGo)", "score": 72, "text": "memory rally shows first signs of peaking as nand falls and dram contract gains narrow reports on dec 16 cite nand contract prices falling about 30% in two weeks and dram contract price gains narrowing, while jpmorgan still forecasts dram asps up 38% and hbm up 96% in 2027, with memory prices peaking in 1h27. micron rose 8.5% on the day; sk hynix fell 3.0% (dec 15 close). biggo finance (jpmorgan forecast via tokenpost and biggo) memory-rally-peak-signals memory is the tightest ai component layer; a turn in nand pricing and a narrowing in dram gains would hit sandisk, western digital, seagate, kioxia and sk hynix first. the source is a single news aggregator and the signal is unconfirmed.  dec 16, 2026 20:55 utc stocks"}, {"run_id": "20261216T2055Z", "run_label": "Dec 16, 2026 20:55 UTC", "collector": "Stocks", "anchor": "stocks--openai-credit-line-strain-ahead-of-ipo", "title": "Banks balk at expanding OpenAI's $5.2B credit line ahead of its IPO", "source": "ZeroHedge", "score": 70, "text": "banks balk at expanding openai's $5.2b credit line ahead of its ipo a zerohedge report says banks are reluctant to expand openai's $5.2b credit line ahead of its planned ipo, after a funding round pitched in october at about $30b and a $1.4t valuation. reported, not confirmed by openai in the sources read. zerohedge openai-credit-line-strain-ahead-of-ipo frontier-lab funding is a demand anchor for compute, cloud and neocloud names (oracle, coreweave, nebius, microsoft). tighter credit would raise the financing bar for the ai buildout. single-source report.  dec 16, 2026 20:55 utc stocks"}, {"run_id": "20261216T2055Z", "run_label": "Dec 16, 2026 20:55 UTC", "collector": "Stocks", "anchor": "stocks--nomura-custom-ai-chip-shipments-double", "title": "Nomura projects custom AI chip shipments to roughly double; Broadcom up on the week", "source": "Slicast (citing Nomura)", "score": 62, "text": "nomura projects custom ai chip shipments to roughly double; broadcom up on the week a nomura projection cited in a dec 15 ai infrastructure brief says custom ai chip shipments will roughly double. broadcom (avgo) closed at $363.26, +3.8% on the day and +14.8% on the week; no company-specific catalyst beyond the projection was found in the sources read. slicast (citing nomura) nomura-custom-ai-chip-shipments-double custom asic demand is a second source of accelerator demand beside nvidia gpus and touches broadcom, marvell, tsmc, packaging and hbm suppliers. the projection is a third-party forecast, not company guidance.  dec 16, 2026 20:55 utc stocks"}, {"run_id": "20261216T2055Z", "run_label": "Dec 16, 2026 20:55 UTC", "collector": "Stocks", "anchor": "stocks--susquehanna-initiates-ciena-positive", "title": "Ciena jumps after Susquehanna initiates coverage with Positive rating", "source": "GuruFocus", "score": 55, "text": "ciena jumps after susquehanna initiates coverage with positive rating susquehanna began coverage of ciena (cien) with a positive rating and a $350 price target, and shares rose on dec 16. the script shows cien at $278.83, +13.4% on the day and +5.5% on the week. gurufocus susquehanna-initiates-ciena-positive optical networking is a bottleneck layer for ai clusters; a broker initiation moved a mid-cap networking name. analyst action is the stated cause, not an operating change.  dec 16, 2026 20:55 utc stocks"}, {"run_id": "20261216T2055Z", "run_label": "Dec 16, 2026 20:55 UTC", "collector": "News", "anchor": "news--google-gemini-titanium-cyber-model", "title": "Google introduces Gemini Titanium, a frontier cybersecurity model", "source": "Google (Google DeepMind / blog.google)", "score": 85, "text": "google introduces gemini titanium, a frontier cybersecurity model google announced gemini titanium, which it describes as its frontier cybersecurity model for vulnerability discovery, patching and red teaming. per google, it is rolling out to select google teams and to approved partners through a new, more tightly governed 'fairwind beacon' tier within google's fairwind program. google (google deepmind / blog.google) google-gemini-titanium-cyber-model practitioners in security and ai-for-security get a frontier model with access restricted by governance tiers rather than general api availability. google's own claims of gains (for example, 5x more verified chromium vulnerabilities than competing models in its class, and 140 previously unknown vulnerabilities) show where agentic security tooling is heading.  dec 16, 2026 20:55 utc news"}, {"run_id": "20261216T2055Z", "run_label": "Dec 16, 2026 20:55 UTC", "collector": "News", "anchor": "news--google-gemini-decision-2-release", "title": "Google releases Gemini Decision 2, a decision model for structured scoring", "source": "Google (Google DeepMind / blog.google)", "score": 78, "text": "google releases gemini decision 2, a decision model for structured scoring google released gemini decision 2, its latest decision model, which returns probability scores for fixed questions instead of generating text. it accepts text, images, audio, video and pdfs and is available through the gemini decisions api in google ai studio and in public preview in gemini for business, at $0.10 per 1m input tokens and $0 for output tokens. google (google deepmind / blog.google) google-gemini-decision-2-release gives agent builders a cheap, low-latency classifier for routing, tool selection, action checks and rubric grading, with documented pricing and a 256k context window. developers can compare it against their current routing models on cost and latency.  dec 16, 2026 20:55 utc news"}, {"run_id": "20261216T2055Z", "run_label": "Dec 16, 2026 20:55 UTC", "collector": "News", "anchor": "news--house-democrats-ai-bill-of-rights-framework", "title": "House Democrats (Jeffries) unveil a 10-point 'AI Bill of Rights' framework", "source": "Oossa (secondary reporting; primary release not retrieved)", "score": 60, "text": "house democrats (jeffries) unveil a 10-point 'ai bill of rights' framework incoming house speaker hakeem jeffries released a 10-pillar ai framework from the house democratic commission, covering areas including ai safety, civil rights, worker protections, data center impacts, child safety, data privacy and a right to a system that can be turned off. per the oossa report, the framework endorses no specific bills. oossa (secondary reporting; primary release not retrieved) house-democrats-ai-bill-of-rights-framework signals the likely direction of us ai regulation when democrats take the house majority, including proposed safety testing, audits and government review of certain models before release, and data center siting rules. these are policy intentions, not enacted law.  dec 16, 2026 20:55 utc news"}, {"run_id": "20261216T2023Z", "run_label": "Dec 16, 2026 20:23 UTC", "collector": "Social Media", "anchor": "social_media--anthropic-economic-index-december-2026", "title": "Anthropic publishes December 2026 Economic Index report: Undercurrents", "source": "Hacker News", "score": 91, "text": "anthropic publishes december 2026 economic index report: undercurrents anthropic released its economic index report titled undercurrents, which hacker news readers discussed at 29 points and 30 comments. hacker news anthropic-economic-index-december-2026 it gives a dated, official measure of how claude is being used across the economy.  dec 16, 2026 20:23 utc social_media"}, {"run_id": "20261216T2023Z", "run_label": "Dec 16, 2026 20:23 UTC", "collector": "Social Media", "anchor": "social_media--anthropic-arm-model-hardware-standard", "title": "Anthropic advances a model hardware standard with Arm", "source": "Anthropic News", "score": 87, "text": "anthropic advances a model hardware standard with arm anthropic announced work with arm on a model hardware standard, posted on its news page on december 16. anthropic news anthropic-arm-model-hardware-standard a hardware standard for models could shape how frontier ai runs on chips from different vendors.  dec 16, 2026 20:23 utc social_media"}, {"run_id": "20261216T2023Z", "run_label": "Dec 16, 2026 20:23 UTC", "collector": "Social Media", "anchor": "social_media--google-gemini-titanium-frontier-cyber-defense", "title": "Google launches Gemini Titanium for frontier cyber defense", "source": "Hacker News", "score": 85, "text": "google launches gemini titanium for frontier cyber defense google announced gemini titanium, a frontier model aimed at cyber defense, which became the top ai story on hacker news with 532 points. hacker news google-gemini-titanium-frontier-cyber-defense a new frontier model focused on cyber defense raises the stakes for security teams using ai.  dec 16, 2026 20:23 utc social_media"}, {"run_id": "20261216T2023Z", "run_label": "Dec 16, 2026 20:23 UTC", "collector": "Social Media", "anchor": "social_media--google-ftc-ai-mode-settlement", "title": "Google to pay $1 billion and let schools opt out of AI Mode in FTC settlement", "source": "Hacker News", "score": 85, "text": "google to pay $1 billion and let schools opt out of ai mode in ftc settlement reuters reported that google agreed to a $1 billion ftc settlement that lets schools opt out of ai mode. hacker news google-ftc-ai-mode-settlement the settlement sets a concrete precedent for opt-outs from ai features in search.  dec 16, 2026 20:23 utc social_media"}, {"run_id": "20261216T2023Z", "run_label": "Dec 16, 2026 20:23 UTC", "collector": "Social Media", "anchor": "social_media--us-states-sue-openai-anthropic-google", "title": "US states sue OpenAI, Anthropic and Google to stop 'ultrahazardous' AI models", "source": "Hacker News", "score": 77, "text": "us states sue openai, anthropic and google to stop 'ultrahazardous' ai models the bbc reported that us states sued openai, anthropic and google, seeking to stop what they call ultrahazardous ai. hacker news us-states-sue-openai-anthropic-google a state-led lawsuit against major labs is a new legal front for frontier ai regulation.  dec 16, 2026 20:23 utc social_media"}];</script>
+<script>
+(function(){
+  document.querySelectorAll('.tab').forEach(function(t){
+    t.addEventListener('click',function(){
+      var root=t.closest('.run-view')||document;  // demo.html holds several runs; tabs act on their own run
+      root.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active');});
+      root.querySelectorAll('.panel').forEach(function(x){x.classList.remove('active');});
+      t.classList.add('active');
+      var p=root.querySelector('.panel[data-panel="'+t.getAttribute('data-tab')+'"]');
+      if(p){p.classList.add('active');}
+    });
+  });
+  // Open the tab that holds a linked story (#story_key)
+  if(location.hash){
+    var target=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    var panel=target&&target.closest('.panel');
+    if(panel){var tab=document.querySelector('.tab[data-tab="'+panel.getAttribute('data-panel')+'"]');if(tab){tab.click();}target.scrollIntoView();}
+  }
+  var input=document.getElementById('search'),box=document.getElementById('results');
+  var index=window.SWARM_INDEX||[],prefix=window.SWARM_PREFIX||'';
+  input.addEventListener('input',function(){
+    var q=input.value.trim().toLowerCase();
+    while(box.firstChild){box.removeChild(box.firstChild);}
+    if(q.length<2){box.hidden=true;return;}
+    var terms=q.split(/\s+/),hits=index.filter(function(e){return terms.every(function(w){return e.text.indexOf(w)>=0;});}).slice(0,60);
+    if(!hits.length){var none=document.createElement('div');none.className='result';none.textContent='No matches in any run.';box.appendChild(none);}
+    hits.forEach(function(e){
+      var a=document.createElement('a');a.className='result';
+      a.href=window.SWARM_DEMO?'#'+encodeURIComponent(e.run_id+'~'+(e.anchor||'')):prefix+'runs/'+e.run_id+'.html#'+encodeURIComponent(e.anchor||'');
+      var b=document.createElement('b');b.textContent=e.title;var s=document.createElement('span');
+      s.textContent=e.run_label+' | '+e.collector+(e.source?' | '+e.source:'')+(e.score!=null?' | score '+e.score:'');
+      a.appendChild(b);a.appendChild(s);box.appendChild(a);
+    });
+    box.hidden=false;
+  });
+  // Architecture diagram pop-up: the sidebar button opens it; Close, Esc or a click outside closes it.
+  var ab=document.getElementById('arch-btn'),ad=document.getElementById('arch');
+  if(ab&&ad){
+    ab.addEventListener('click',function(){if(ad.showModal){ad.showModal();}else{ad.setAttribute('open','');}});
+    ad.addEventListener('click',function(ev){if(ev.target===ad||(ev.target.closest&&ev.target.closest('.arch-close'))){if(ad.close){ad.close();}else{ad.removeAttribute('open');}}});
+  }
+  document.addEventListener('keydown',function(ev){if(ev.key==='/'&&document.activeElement!==input&&!(ad&&ad.open)){ev.preventDefault();input.focus();}
+    if(ev.key==='Escape'){box.hidden=true;}});
+})();
+</script>
+<script>
+(function(){
+  // demo.html: every run is in this one page; links switch runs and open the story's tab in script,
+  // so nothing depends on other files or on URL navigation (some viewers block it for local files).
+  var box=document.getElementById('results');
+  function showRun(id){
+    document.querySelectorAll('.run-view').forEach(function(v){v.hidden=v.getAttribute('data-run')!==id;});
+    document.querySelectorAll('.run-link').forEach(function(a){a.classList.toggle('current',a.getAttribute('data-run')===id);});
+  }
+  function go(h){
+    box.hidden=true;
+    var rid=h.split('~')[0],t=document.getElementById(h);
+    if(document.querySelector('.run-view[data-run="'+rid+'"]')){showRun(rid);}
+    if(t){var p=t.closest('.panel'),root=t.closest('.run-view');
+      if(p&&root){var b=root.querySelector('.tab[data-tab="'+p.getAttribute('data-panel')+'"]');if(b){b.click();}}
+      t.scrollIntoView();}
+    else{window.scrollTo(0,0);}
+  }
+  document.addEventListener('click',function(ev){
+    var a=ev.target.closest&&ev.target.closest('a[href^="#"]');if(!a){return;}
+    ev.preventDefault();
+    go(a.getAttribute('data-run')||decodeURIComponent(a.getAttribute('href').slice(1)));
+  });
+  if(location.hash){go(decodeURIComponent(location.hash.slice(1)));}
+})();
+</script>
+</body>
+</html>
