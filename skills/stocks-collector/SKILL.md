@@ -1,5 +1,5 @@
 ---
-name: stocks
+name: stocks-collector
 description: Produce an up-to-date briefing on the AI industry - latest news, AI stock moves, the full AI supply chain (chips, fabs, equipment, memory, networking, servers, power, cooling, cloud, models, software), what an investor should consider, and which companies are worth picking up based on their future growth. Use this whenever the user asks which AI stocks to buy or pick, which companies will grow, what's happening in AI, about AI or semiconductor stocks, AI supply chain bottlenecks, data center buildout, hyperscaler capex, or how some news affects AI companies - even if they only name one ticker (NVDA, TSM, MU, ...) or don't say "briefing".
 ---
 
