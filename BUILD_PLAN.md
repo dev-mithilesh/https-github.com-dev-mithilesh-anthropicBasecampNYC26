@@ -141,6 +141,9 @@ Every collector follows the same method. The Social Media Collector is the **fir
   - `index.html` shows the latest run.
   - `runs/<run_id>.html` is one page per run, with tabs: Top stories, one tab per collector, and Checks. Every registered collector gets a tab: one that wasn't in a run says why (planned, not called, or called but missing from the report). This needs the `roster` field that `run_swarm.py` saves with each run, so older runs show only the collectors that reported.
   - `demo.html` is the whole site in one self-contained file (every run, styles, search and script inlined). Download it and open it anywhere, no Pages needed; it is attached to the releases as the demo.
+- **Sources cited:** every item shows "Source:" with the publisher, a link to the article and its web address, plus any other outlets that reported the same story.
+- **Checks tab:** the results for the run, the cross-collector duplicates removed, the run's settings (window and how it was chosen, guidance, models, each collector's required sources and lane rules) and the list of checks every run goes through.
+- **Remaining work:** see [`TODO.md`](TODO.md).
 - **Architecture pop-up:** a "View the architecture" button at the top of the sidebar opens `docs/architecture.svg` in a pop-up (inlined, so it works in `demo.html` too); Close, Esc or a click outside closes it.
 - **Navigation:** a sidebar lists every run (newest first, with item count and guidance), and a search bar searches every item of every run (title, summary, source, story key). Results link straight to the story on its run page. Press `/` to search.
 - **Look:** dark AI theme (violet and cyan glow, grid background, glass cards, score badges, source and status chips). There are no external fonts, scripts or trackers.

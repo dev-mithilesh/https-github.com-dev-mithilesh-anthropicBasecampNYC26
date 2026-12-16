@@ -6,6 +6,7 @@ Run it by hand whenever you want the latest AI news. A **Swarmmaster** coordinat
 
 - **Site:** https://dev-mithilesh.github.io/https-github.com-dev-mithilesh-anthropicBasecampNYC26/ (live once Pages is switched on; see [`DEPLOY.md`](DEPLOY.md)). For a demo without Pages, download `demo.html` from the latest release (or the `gh-pages` branch) and open it: the whole site in one file
 - **Full plan:** [`BUILD_PLAN.md`](BUILD_PLAN.md), the single source of truth for goal, design, checks, owners, decisions and open questions
+- **What's left:** [`TODO.md`](TODO.md), open actions against the build plan
 - **Releases:** https://github.com/dev-mithilesh/https-github.com-dev-mithilesh-anthropicBasecampNYC26/releases, one per milestone of the build, each linking what it added
 
 ## How it works
