@@ -16,11 +16,31 @@ Usage: python swarm/pages.py <site_dir>
 
 import html
 import json
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 TITLE = "AI News Swarm"
+
+# Our own diagram from docs/ (trusted, not run data). Inlined so it also works inside demo.html.
+ARCH_SVG = Path(__file__).resolve().parent.parent / "docs" / "architecture.svg"
+
+
+def arch_parts() -> tuple:
+    """(sidebar button, pop-up dialog) for the architecture diagram; empty if the SVG is missing."""
+    if not ARCH_SVG.exists():
+        return "", ""
+    svg = ARCH_SVG.read_text(encoding="utf-8")
+    start, end = svg.find("<svg"), svg.find(">", svg.find("<svg"))
+    root = re.sub(r'\s(?:width|height)="\d+"', "", svg[start:end])  # scale with the dialog
+    svg = svg[:start] + root + svg[end:]
+    button = '<button type="button" class="arch-btn" id="arch-btn">View the architecture</button>'
+    dialog = ('<dialog id="arch" class="arch" aria-label="AI News Swarm architecture">'
+              '<div class="arch-bar"><b>How the AI News Swarm works</b>'
+              '<button type="button" class="arch-close">Close</button></div>'
+              f'{svg}</dialog>')
+    return button, dialog
 
 COLLECTOR_LABELS = {"social_media": "Social Media", "gpu_pricing": "GPU Pricing", "stocks": "Stocks",
                     "news": "News", "video": "Video", "ai_announcements": "AI Announcements"}
@@ -186,6 +206,7 @@ def page(title: str, body: str, runs: list, current: str, prefix: str) -> str:
         nav.append(f'<a class="run-link{" current" if rid == current else ""}" href="{prefix}runs/{esc(rid)}.html">'
                    f'<span class="when">{esc(nice_time(r.get("created_at", "")))}</span>'
                    f'<span class="meta mono">{n} items{" | " + esc(g[:40]) if g else ""}</span></a>')
+    arch_button, arch_dialog = arch_parts()
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -199,6 +220,7 @@ def page(title: str, body: str, runs: list, current: str, prefix: str) -> str:
 <aside class="sidebar">
   <a class="brand" href="{prefix}index.html"><span class="orb"></span><span>{TITLE}</span></a>
   <p class="tagline mono">Coordinator + collector agents, run on demand</p>
+  {arch_button}
   <h2 class="side-h">All runs <span class="count">{len(runs)}</span></h2>
   <nav class="runs">{''.join(nav) or '<p class="empty">No runs yet.</p>'}</nav>
 </aside>
@@ -210,6 +232,7 @@ def page(title: str, body: str, runs: list, current: str, prefix: str) -> str:
   {body}
   <footer class="mono small">Generated {esc(datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC'))} by swarm/pages.py. Items come from public sources; check links before relying on them.</footer>
 </main>
+{arch_dialog}
 <script>window.SWARM_PREFIX = {json.dumps(prefix)};</script>
 <script src="{prefix}data/search.js"></script>
 <script src="{prefix}assets/app.js"></script>
@@ -281,6 +304,16 @@ table.checks{width:100%;border-collapse:collapse;background:var(--panel);border-
 .empty{color:var(--muted)}footer{margin-top:40px;color:var(--muted)}
 @media(max-width:860px){.sidebar{position:static;width:auto;border-right:0;border-bottom:1px solid var(--line)}main{margin-left:0;padding:16px}}
 .tab.dim{opacity:.62}.count.off{background:rgba(154,160,199,.14);color:var(--muted)}
+.arch-btn{display:block;width:100%;margin:0 0 20px;padding:9px 12px;border-radius:10px;cursor:pointer;color:var(--text);
+font-size:13.5px;border:1px solid rgba(139,92,246,.6);background:linear-gradient(90deg,rgba(139,92,246,.22),rgba(34,211,238,.12))}
+.arch-btn:hover{box-shadow:0 0 16px rgba(139,92,246,.5)}
+dialog.arch{width:min(1220px,96vw);max-height:94vh;padding:0;border:1px solid var(--line);border-radius:16px;background:#07080f;color:var(--text);overflow:auto}
+dialog.arch::backdrop{background:rgba(3,3,10,.78);backdrop-filter:blur(3px)}
+.arch-bar{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;
+background:rgba(10,11,22,.96);border-bottom:1px solid var(--line)}
+.arch-close{cursor:pointer;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--text)}
+.arch-close:hover{border-color:rgba(139,92,246,.6)}
+dialog.arch svg{display:block;width:100%;height:auto}
 .demo-banner{margin:0 0 12px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;font-size:12.5px;color:var(--muted)}
 """
 
@@ -319,7 +352,13 @@ JS = r"""
     });
     box.hidden=false;
   });
-  document.addEventListener('keydown',function(ev){if(ev.key==='/'&&document.activeElement!==input){ev.preventDefault();input.focus();}
+  // Architecture diagram pop-up: the sidebar button opens it; Close, Esc or a click outside closes it.
+  var ab=document.getElementById('arch-btn'),ad=document.getElementById('arch');
+  if(ab&&ad){
+    ab.addEventListener('click',function(){if(ad.showModal){ad.showModal();}else{ad.setAttribute('open','');}});
+    ad.addEventListener('click',function(ev){if(ev.target===ad||(ev.target.closest&&ev.target.closest('.arch-close'))){if(ad.close){ad.close();}else{ad.removeAttribute('open');}}});
+  }
+  document.addEventListener('keydown',function(ev){if(ev.key==='/'&&document.activeElement!==input&&!(ad&&ad.open)){ev.preventDefault();input.focus();}
     if(ev.key==='Escape'){box.hidden=true;}});
 })();
 """
@@ -372,6 +411,7 @@ def demo_page(runs: list, index: list) -> str:
         views.append(f'<div class="run-view" data-run="{esc(rid)}"{"" if i == 0 else " hidden"}>{run_body(r, rid + "~")}</div>')
     body = "".join(views) or '<header class="run-head"><h1>No runs yet</h1></header>'
     stamp = datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')
+    arch_button, arch_dialog = arch_parts()
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -385,6 +425,7 @@ def demo_page(runs: list, index: list) -> str:
 <aside class="sidebar">
   <a class="brand" href="#" data-run="{esc(latest)}"><span class="orb"></span><span>{TITLE}</span></a>
   <p class="tagline mono">Coordinator + collector agents, run on demand</p>
+  {arch_button}
   <h2 class="side-h">All runs <span class="count">{len(runs)}</span></h2>
   <nav class="runs">{''.join(nav) or '<p class="empty">No runs yet.</p>'}</nav>
 </aside>
@@ -397,6 +438,7 @@ def demo_page(runs: list, index: list) -> str:
   {body}
   <footer class="mono small">Generated {esc(stamp)} by swarm/pages.py. Items come from public sources; check links before relying on them.</footer>
 </main>
+{arch_dialog}
 <script>window.SWARM_DEMO = true; window.SWARM_PREFIX = ""; window.SWARM_INDEX = {inline_js(json.dumps(index, ensure_ascii=True))};</script>
 <script>{inline_js(JS)}</script>
 <script>{inline_js(DEMO_JS)}</script>
