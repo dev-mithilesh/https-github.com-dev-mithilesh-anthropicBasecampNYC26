@@ -30,3 +30,6 @@ Thumbs.db
 
 # GitHub Pages worktree (gh-pages branch) used by swarm/run_swarm.py
 .swarm-site/
+
+# Local scratch output (site previews)
+temp/

@@ -68,6 +68,8 @@ We are not using the template's RFP intake (Deal Desk) scenario. Our goal is our
 |---|---|---|---|---|
 | `social_media` | Gio | Haiku 5.5, medium, reasoning | Hacker News, Lobsters, Anthropic News, Claude Blog, Claude Platform release notes, Claude Code releases, web search for X / Reddit / LinkedIn chatter | Prototype (beta), test runs passing; Anthropic capped at 2 of 5 |
 | `gpu_pricing` | Gio | Haiku 5.5, medium, reasoning | Retail cards with 16 to 32 GB of VRAM (web search plus retailer pages, optional Best Buy API) and cloud GPU rentals (AWS price files and What's New, SkyPilot catalog, Vast.ai); at least 2 of 5 items retail | Planned: scaffold and plan in `collectors/plans/gpu_pricing.md` |
+| `stocks` | Mithilesh (skill), Gio (spec) | Haiku 5.5, medium, reasoning | `skills/stocks-collector/` unchanged: price script for the whole universe plus themed web searches | Beta wrapper: replies in the call contract; news and moves only, no buy or sell picks |
+| `news` | pavan4awsus-debug (skill), Gio (spec) | Haiku 5.5, medium, reasoning | `skills/news-collector/` unchanged: model releases, research and benchmarks, open source, industry and policy, original sources | Beta wrapper: replies in the call contract; full pass of all four areas |
 | `video` | Kevin | Haiku 5.5, medium, reasoning | 29 vetted AI YouTube channels via RSS (independent news, research explainers, tool reviewers, official labs); descriptions; subscriber counts from channel pages | Beta, live test run passing; one item per channel; lengths unverified in the cloud sandbox (YouTube blocks watch pages there) |
 
 ### Video collector notes

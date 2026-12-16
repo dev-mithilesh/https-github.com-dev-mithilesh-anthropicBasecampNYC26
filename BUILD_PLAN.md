@@ -34,21 +34,21 @@ The window is everything since the last successful run; the first run covers the
 
 ## 2. How it works
 
+![AI News Swarm architecture diagram](docs/architecture.svg)
+
 ```
 person --(one input: optional guidance)--> swarm/run_swarm.py
                                               |  provisions agents, starts one session
                                               v
                                       Swarmmaster (coordinator agent)
-                 +------------------+---------+--------+-------------------+
-                 |                  |                  |                   |
-                 v                  v                  v                   v
-          Social Media        GPU Pricing          Stocks           (more collectors)
-          Collector (beta)    Collector (planned)  Collector (in progress)
-                 |                  |                  |                   |
-                 +---- each writes /mnt/session/outputs/<key>.json -------+
+        +---------------+---------------+---------------+---------------+---------------+
+        v               v               v               v               v               v
+  Social Media        Video           Stocks           News        GPU Pricing    (more collectors)
+     (beta)           (beta)      (beta, wrapper)  (beta, wrapper)  (planned)
+        +---------- each writes /mnt/session/outputs/<key>.json -----------+
                                               |  Swarmmaster checks, de-duplicates, writes report.json
                                               v
-                    run_swarm.py re-checks, publishes to gh-pages, prints the news
+         run_swarm.py re-checks, publishes to gh-pages (site + demo.html), prints the news
 ```
 
 - Everything runs on **Claude Managed Agents**. The Swarmmaster lists the collectors in its roster (`multiagent_20261001`, predefined agents only, no inline agents, no workflow runs) and delegates to all of them in parallel in one turn.
@@ -59,7 +59,8 @@ person --(one input: optional guidance)--> swarm/run_swarm.py
 |---|---|
 | `swarm/run_swarm.py` | The one command to run the swarm |
 | `swarm/swarmmaster.py` | The coordinator agent: prompt, report shape, roster config |
-| `swarm/pages.py` | Builds the static news site |
+| `swarm/pages.py` | Builds the static news site, including `demo.html` (the whole site in one file) |
+| `docs/architecture.svg` | The architecture diagram above |
 | `collectors/<key>.py` | One spec per collector: name, description, model, prompt, tools, required sources, limits |
 | `skills/<key>-collector/SKILL.md` | How each collector collects: sources, de-duplication, weighting, output |
 | `collectors/registry.py` | Which collectors exist, the call contract, the coordinator roster |
@@ -138,7 +139,8 @@ Every collector follows the same method. The Social Media Collector is the **fir
 - **History:** every run is stored as `data/runs/<run_id>.json` on `gh-pages` and never deleted, so the history travels with the repo.
 - **Pages:**
   - `index.html` shows the latest run.
-  - `runs/<run_id>.html` is one page per run, with tabs: Top stories, one tab per collector, and Checks.
+  - `runs/<run_id>.html` is one page per run, with tabs: Top stories, one tab per collector, and Checks. Every registered collector gets a tab: one that wasn't in a run says why (planned, not called, or called but missing from the report). This needs the `roster` field that `run_swarm.py` saves with each run, so older runs show only the collectors that reported.
+  - `demo.html` is the whole site in one self-contained file (every run, styles, search and script inlined). Download it and open it anywhere, no Pages needed; it is attached to the releases as the demo.
 - **Navigation:** a sidebar lists every run (newest first, with item count and guidance), and a search bar searches every item of every run (title, summary, source, story key). Results link straight to the story on its run page. Press `/` to search.
 - **Look:** dark AI theme (violet and cyan glow, grid background, glass cards, score badges, source and status chips). There are no external fonts, scripts or trackers.
 - **Safety:** all text comes from public web sources, so the site escapes it, allows only http(s) links, and builds search results without `innerHTML`.
@@ -163,9 +165,9 @@ Every collector follows the same method. The Social Media Collector is the **fir
 |---|---|---|---|---|---|
 | Social Media (`social_media`) | Gio | Beta: prototype and reference | Haiku 5.5, medium, reasoning | Hacker News, Lobsters, Anthropic News, Claude Blog, Claude Platform release notes, Claude Code releases, web search for X, Reddit and LinkedIn chatter | At most 2 Anthropic items; the best official Anthropic item keeps a reserved slot |
 | GPU Pricing (`gpu_pricing`) | Gio | Planned (`collectors/plans/gpu_pricing.md`) | Haiku 5.5, medium, reasoning | Retail cards with 16 to 32 GB of VRAM via web search and retailer pages (optional Best Buy API); cloud GPU prices from AWS price files and What's New, the SkyPilot catalog and Vast.ai | At least 2 of 5 items retail |
-| Stocks (`stocks`) | Mithilesh | Skill in progress (`skills/stocks-collector/`); needs a `collectors/stocks.py` spec and a `registry.py` entry to join the roster | | | |
+| Stocks (`stocks`) | Mithilesh (skill); spec by Gio | Beta wrapper: `collectors/stocks.py` uses `skills/stocks-collector/` unchanged and replies in the call contract | Haiku 5.5, medium, reasoning | The skill's price script (whole universe) plus its themed web searches (labs, chips, memory, data centers, financing, policy, earnings) | News and moves only, no buy, sell or growth picks; every number from the script or a source read in the session |
 | Video (`video`) | Kevin | Beta: live run and coordinator test passing | Haiku 5.5, medium, reasoning | 29 vetted AI YouTube channels via RSS (independent news, research explainers, tool reviewers, 4 official labs), with descriptions; subscriber counts from channel pages | At most 1 item per channel; Shorts, livestreams and off-topic videos dropped; lengths unverified in the cloud sandbox (YouTube bot check) |
-| News (`news`) | `pavan4awsus-debug` | Skill on `main` (`skills/news-collector/`, PR #5); needs a `collectors/news.py` spec and a `registry.py` entry to join the roster | | Model releases, research papers and benchmarks, open-source models and tools, industry, infrastructure and policy; original sources as the record | Only items inside the window; secondary-only reports labeled |
+| News (`news`) | `pavan4awsus-debug` (skill); spec by Gio | Beta wrapper: `collectors/news.py` uses `skills/news-collector/` (PR #5) unchanged and replies in the call contract | Haiku 5.5, medium, reasoning | Model releases, research papers and benchmarks, open-source models and tools, industry, infrastructure and policy; original sources as the record | Only items inside the window; secondary-only reports labeled |
 | AI announcements | open | Not started | | | |
 | Swarmmaster | Gio | Beta: scaffold running | Opus 5.5, medium | Collectors only | Checks at most 5 items per collector |
 | Demo | open | | | | |

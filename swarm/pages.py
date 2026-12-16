@@ -5,6 +5,8 @@ Output: <site>/index.html                (latest run)
         <site>/runs/<run_id>.html        (one page per run, tabs per collector)
         <site>/assets/style.css, <site>/assets/app.js
         <site>/data/search.js            (search index over every run, loaded by the search bar)
+        <site>/demo.html                 (the whole site in ONE self-contained file: every run, styles,
+                                          search and script inlined; download it and open it anywhere)
 
 All text from runs is untrusted web content: it is HTML-escaped here, links are limited to http(s),
 and the search script builds results with textContent, never innerHTML.
@@ -21,7 +23,13 @@ from pathlib import Path
 TITLE = "AI News Swarm"
 
 COLLECTOR_LABELS = {"social_media": "Social Media", "gpu_pricing": "GPU Pricing", "stocks": "Stocks",
-                    "news": "News", "ai_announcements": "AI Announcements"}
+                    "news": "News", "video": "Video", "ai_announcements": "AI Announcements"}
+
+ROSTER_NOTES = {
+    "planned": "Planned: this collector is designed but not built yet, so the Swarmmaster doesn't call it.",
+    "called": "Called in this run, but the Swarmmaster's report has no section for it. See the Checks tab.",
+    "absent": "Not part of the swarm for this run.",
+}
 
 
 def esc(x) -> str:
@@ -58,10 +66,15 @@ def anchor(collector: str, story_key: str) -> str:
     return f"{collector}--{story_key}" if story_key else ""
 
 
-def item_card(it: dict, collector: str) -> str:
+def item_card(it: dict, collector: str, idp: str = "") -> str:
+    """idp prefixes the card id; demo.html holds every run in one page, so ids need the run id."""
     chips = []
     if it.get("source"):
         chips.append(f'<span class="chip">{esc(it["source"])}</span>')
+    if it.get("ticker"):
+        chips.append(f'<span class="chip seg mono">{esc(it["ticker"])}</span>')
+    if it.get("area"):
+        chips.append(f'<span class="chip">{esc(it["area"])}</span>')
     if it.get("published_at"):
         chips.append(f'<span class="chip mono">{esc(nice_time(it["published_at"]))}</span>')
     if it.get("segment"):
@@ -83,7 +96,7 @@ def item_card(it: dict, collector: str) -> str:
         also_html = f'<p class="also">Also seen at {links}</p>'
     score = it.get("score")
     return f"""
-<article class="card" id="{esc(anchor(collector, it.get('story_key') or ''))}">
+<article class="card" id="{esc(idp + anchor(collector, it.get('story_key') or ''))}">
   <div class="card-head">
     <h3><a href="{safe_url(it.get('url'))}" target="_blank" rel="noopener noreferrer">{esc(it.get('title'))}</a></h3>
     {f'<span class="score" title="Weighted score out of 100">{esc(score)}</span>' if score is not None else ''}
@@ -96,7 +109,7 @@ def item_card(it: dict, collector: str) -> str:
 </article>"""
 
 
-def run_body(run: dict) -> str:
+def run_body(run: dict, idp: str = "") -> str:
     rep = run.get("report") or {}
     window = rep.get("window") or run.get("window") or {}
     guidance = rep.get("guidance") if rep.get("guidance") is not None else run.get("guidance", "")
@@ -107,7 +120,7 @@ def run_body(run: dict) -> str:
     tabs.append('<button class="tab active" data-tab="top">Top stories</button>')
     panels.append(f'<section class="panel active" data-panel="top">'
                   f'<p class="lede">{esc(rep.get("headline_summary"))}</p>'
-                  f'{"".join(item_card(i, "top") for i in top) or "<p class=empty>No top stories in this run.</p>"}'
+                  f'{"".join(item_card(i, "top", idp) for i in top) or "<p class=empty>No top stories in this run.</p>"}'
                   f'</section>')
     for s in sections:
         key = s.get("collector", "")
@@ -119,8 +132,20 @@ def run_body(run: dict) -> str:
         panels.append(f'<section class="panel" data-panel="{esc(key)}">'
                       f'<div class="section-head"><span class="status {esc(status)}">{esc(status)}</span></div>'
                       f'<p class="lede">{esc(s.get("collector_summary"))}</p>{notes}'
-                      f'{"".join(item_card(i, key) for i in items) or "<p class=empty>Nothing new in this window.</p>"}'
+                      f'{"".join(item_card(i, key, idp) for i in items) or "<p class=empty>Nothing new in this window.</p>"}'
                       f'</section>')
+    # Every registered collector gets a tab, so the page shows the whole swarm, not only who reported.
+    reported = {s.get("collector", "") for s in sections}
+    for key, info in (run.get("roster") or {}).items():
+        if key in reported:
+            continue
+        kind = "planned" if info.get("status") == "planned" else ("called" if info.get("in_run") else "absent")
+        tag = "planned" if kind == "planned" else ("missing" if kind == "called" else "off")
+        tabs.append(f'<button class="tab dim" data-tab="{esc(key)}">{esc(label(key, info.get("name")))}'
+                    f'<span class="count off">{tag}</span></button>')
+        panels.append(f'<section class="panel" data-panel="{esc(key)}">'
+                      f'<div class="section-head"><span class="status">{esc(kind)}</span></div>'
+                      f'<p class="empty">{esc(ROSTER_NOTES[kind])}</p></section>')
 
     rows = []
     for c in rep.get("checks") or []:
@@ -255,16 +280,19 @@ table.checks{width:100%;border-collapse:collapse;background:var(--panel);border-
 .checks td.ok{color:var(--ok)}.checks td.bad{color:var(--bad)}.dups{color:var(--muted)}
 .empty{color:var(--muted)}footer{margin-top:40px;color:var(--muted)}
 @media(max-width:860px){.sidebar{position:static;width:auto;border-right:0;border-bottom:1px solid var(--line)}main{margin-left:0;padding:16px}}
+.tab.dim{opacity:.62}.count.off{background:rgba(154,160,199,.14);color:var(--muted)}
+.demo-banner{margin:0 0 12px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;font-size:12.5px;color:var(--muted)}
 """
 
 JS = r"""
 (function(){
   document.querySelectorAll('.tab').forEach(function(t){
     t.addEventListener('click',function(){
-      document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active');});
-      document.querySelectorAll('.panel').forEach(function(x){x.classList.remove('active');});
+      var root=t.closest('.run-view')||document;  // demo.html holds several runs; tabs act on their own run
+      root.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active');});
+      root.querySelectorAll('.panel').forEach(function(x){x.classList.remove('active');});
       t.classList.add('active');
-      var p=document.querySelector('.panel[data-panel="'+t.getAttribute('data-tab')+'"]');
+      var p=root.querySelector('.panel[data-panel="'+t.getAttribute('data-tab')+'"]');
       if(p){p.classList.add('active');}
     });
   });
@@ -283,7 +311,8 @@ JS = r"""
     var terms=q.split(/\s+/),hits=index.filter(function(e){return terms.every(function(w){return e.text.indexOf(w)>=0;});}).slice(0,60);
     if(!hits.length){var none=document.createElement('div');none.className='result';none.textContent='No matches in any run.';box.appendChild(none);}
     hits.forEach(function(e){
-      var a=document.createElement('a');a.className='result';a.href=prefix+'runs/'+e.run_id+'.html#'+encodeURIComponent(e.anchor||'');
+      var a=document.createElement('a');a.className='result';
+      a.href=window.SWARM_DEMO?'#'+encodeURIComponent(e.run_id+'~'+(e.anchor||'')):prefix+'runs/'+e.run_id+'.html#'+encodeURIComponent(e.anchor||'');
       var b=document.createElement('b');b.textContent=e.title;var s=document.createElement('span');
       s.textContent=e.run_label+' | '+e.collector+(e.source?' | '+e.source:'')+(e.score!=null?' | score '+e.score:'');
       a.appendChild(b);a.appendChild(s);box.appendChild(a);
@@ -294,6 +323,85 @@ JS = r"""
     if(ev.key==='Escape'){box.hidden=true;}});
 })();
 """
+
+
+DEMO_JS = r"""
+(function(){
+  // demo.html: every run is in this one page; links switch runs and open the story's tab in script,
+  // so nothing depends on other files or on URL navigation (some viewers block it for local files).
+  var box=document.getElementById('results');
+  function showRun(id){
+    document.querySelectorAll('.run-view').forEach(function(v){v.hidden=v.getAttribute('data-run')!==id;});
+    document.querySelectorAll('.run-link').forEach(function(a){a.classList.toggle('current',a.getAttribute('data-run')===id);});
+  }
+  function go(h){
+    box.hidden=true;
+    var rid=h.split('~')[0],t=document.getElementById(h);
+    if(document.querySelector('.run-view[data-run="'+rid+'"]')){showRun(rid);}
+    if(t){var p=t.closest('.panel'),root=t.closest('.run-view');
+      if(p&&root){var b=root.querySelector('.tab[data-tab="'+p.getAttribute('data-panel')+'"]');if(b){b.click();}}
+      t.scrollIntoView();}
+    else{window.scrollTo(0,0);}
+  }
+  document.addEventListener('click',function(ev){
+    var a=ev.target.closest&&ev.target.closest('a[href^="#"]');if(!a){return;}
+    ev.preventDefault();
+    go(a.getAttribute('data-run')||decodeURIComponent(a.getAttribute('href').slice(1)));
+  });
+  if(location.hash){go(decodeURIComponent(location.hash.slice(1)));}
+})();
+"""
+
+
+def inline_js(text: str) -> str:
+    """Safe inside an inline <script>: no '</' can close the tag early (run text is untrusted)."""
+    return text.replace("</", "<\\/")
+
+
+def demo_page(runs: list, index: list) -> str:
+    """The whole site in ONE file: every run (newest shown first), styles, search and script inlined."""
+    latest = runs[0].get("run_id", "") if runs else ""
+    nav, views = [], []
+    for i, r in enumerate(runs):
+        rid = r.get("run_id", "")
+        n = sum(len(s.get("items") or []) for s in (r.get("report") or {}).get("sections") or [])
+        g = (r.get("report") or {}).get("guidance") or r.get("guidance") or ""
+        nav.append(f'<a class="run-link{" current" if i == 0 else ""}" href="#" data-run="{esc(rid)}">'
+                   f'<span class="when">{esc(nice_time(r.get("created_at", "")))}</span>'
+                   f'<span class="meta mono">{n} items{" | " + esc(g[:40]) if g else ""}</span></a>')
+        views.append(f'<div class="run-view" data-run="{esc(rid)}"{"" if i == 0 else " hidden"}>{run_body(r, rid + "~")}</div>')
+    body = "".join(views) or '<header class="run-head"><h1>No runs yet</h1></header>'
+    stamp = datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{TITLE} (demo, {len(runs)} run{"" if len(runs) == 1 else "s"})</title>
+<style>{CSS}</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<aside class="sidebar">
+  <a class="brand" href="#" data-run="{esc(latest)}"><span class="orb"></span><span>{TITLE}</span></a>
+  <p class="tagline mono">Coordinator + collector agents, run on demand</p>
+  <h2 class="side-h">All runs <span class="count">{len(runs)}</span></h2>
+  <nav class="runs">{''.join(nav) or '<p class="empty">No runs yet.</p>'}</nav>
+</aside>
+<main>
+  <p class="demo-banner mono">demo.html: the whole AI News Swarm site in one file. Open it in any browser; nothing else to load.</p>
+  <div class="topbar">
+    <input id="search" type="search" placeholder="Search every run: titles, summaries, sources, story keys" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+  {body}
+  <footer class="mono small">Generated {esc(stamp)} by swarm/pages.py. Items come from public sources; check links before relying on them.</footer>
+</main>
+<script>window.SWARM_DEMO = true; window.SWARM_PREFIX = ""; window.SWARM_INDEX = {inline_js(json.dumps(index, ensure_ascii=True))};</script>
+<script>{inline_js(JS)}</script>
+<script>{inline_js(DEMO_JS)}</script>
+</body>
+</html>"""
 
 
 def build_site(site: Path) -> list:
@@ -322,6 +430,7 @@ def build_site(site: Path) -> list:
     else:
         body, current = '<header class="run-head"><h1>No runs yet</h1><p class="lede">Run python swarm/run_swarm.py to gather the news.</p></header>', ""
     (site / "index.html").write_text(page(TITLE, body, runs, current, ""))
+    (site / "demo.html").write_text(demo_page(runs, index))
     return runs
 
 
