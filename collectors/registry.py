@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 STATE = ROOT / ".collector_ids.json"
 
-COLLECTORS = ["social_media", "gpu_pricing", "video"]
+COLLECTORS = ["social_media", "gpu_pricing", "video", "stocks", "news"]
 
 CALL_CONTRACT = """\
 Every collector accepts one task message with these lines:

@@ -4,24 +4,15 @@ An **AI news reporter built as a swarm of Claude agents**, made by our table at 
 
 Run it by hand whenever you want the latest AI news. A **Swarmmaster** coordinator calls a set of small, focused **collector** agents in parallel. Each collector checks every one of its sources, scores what it finds and returns only its **5 best items** with a short summary. The Swarmmaster checks what came back, removes stories two collectors both found, picks the top stories, and the run is published to our **GitHub Pages news site**, which keeps every past run with search and a sidebar.
 
-- **Site:** https://dev-mithilesh.github.io/https-github.com-dev-mithilesh-anthropicBasecampNYC26/ (live once Pages is switched on; see [`DEPLOY.md`](DEPLOY.md))
+- **Site:** https://dev-mithilesh.github.io/https-github.com-dev-mithilesh-anthropicBasecampNYC26/ (live once Pages is switched on; see [`DEPLOY.md`](DEPLOY.md)). For a demo without Pages, download `demo.html` from the latest release (or the `gh-pages` branch) and open it: the whole site in one file
 - **Full plan:** [`BUILD_PLAN.md`](BUILD_PLAN.md), the single source of truth for goal, design, checks, owners, decisions and open questions
 - **Releases:** https://github.com/dev-mithilesh/https-github.com-dev-mithilesh-anthropicBasecampNYC26/releases, one per milestone of the build, each linking what it added
 
 ## How it works
 
-```
-person --(one input: optional guidance)--> swarm/run_swarm.py
-                                              v
-                                      Swarmmaster (coordinator)
-        +---------------+---------------+------+--------+---------------+---------------+
-        v               v               v               v               v               v
-  Social Media        Video        GPU Pricing       Stocks           News        (more collectors)
-     (beta)           (beta)        (planned)     (skill only)    (skill only)
-        +---------------- each returns its top 5 weighted items -----------------------+
-                                              v
-              checked, de-duplicated, top stories picked, published to the site
-```
+![AI News Swarm architecture: run_swarm.py starts the Swarmmaster, which calls the Social Media, Video, Stocks and News collectors in parallel (GPU Pricing planned); each returns its top 5, the results are checked twice and published to the GitHub Pages site and demo.html](docs/architecture.svg)
+
+The diagram source is [`docs/architecture.svg`](docs/architecture.svg).
 
 | Part | Status | What it does |
 |---|---|---|
@@ -29,9 +20,9 @@ person --(one input: optional guidance)--> swarm/run_swarm.py
 | Social Media Collector | Beta, the reference build | Top AI general news people are discussing (Hacker News, Lobsters, web search for X, Reddit and LinkedIn chatter) plus Anthropic's official announcements, at most 2 of them |
 | Video Collector | Beta | Top AI topics from 29 vetted AI YouTube channels (public RSS feeds), at most one video per channel; built by Kevin |
 | GPU Pricing Collector | Planned | Retail graphics cards with 16 to 32 GB of VRAM and cloud GPU rental prices; at least 2 of 5 items retail |
-| Stocks Collector | Skill on `main` | AI-related market moves (`skills/stocks-collector/`); needs a `collectors/stocks.py` spec and a registry entry to join the swarm |
-| News Collector | Skill on `main` | Source-backed AI news: model releases, research, open source, industry and policy (`skills/news-collector/`); needs a spec and a registry entry to join the swarm |
-| News site (`swarm/pages.py`) | Beta | One page per run, full run history, search, sidebar, dark AI theme |
+| Stocks Collector | Beta, wraps the team skill | AI stock moves with their causes and market-moving AI industry news, from Mithilesh's `skills/stocks-collector/` (price script plus themed searches). News only: no buy or sell picks |
+| News Collector | Beta, wraps the team skill | Source-backed AI news: model releases, research, open source, industry and policy, from `skills/news-collector/` (pavan4awsus-debug) |
+| News site (`swarm/pages.py`) | Beta | One page per run, full run history, search, sidebar, dark AI theme; a tab for every collector (ones not in a run say why); `demo.html` is the whole site in one file |
 
 ## Run it
 

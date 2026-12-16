@@ -14,7 +14,7 @@ What happens, with no further input from you:
 3. Downloads the report and every collector's file, and re-checks them here (at most 5 items per
    collector, no duplicate stories, full pass, in-window dates).
 4. Adds the run to the GitHub Pages site (gh-pages branch): a new page for this run, the run history,
-   search and sidebar are rebuilt, then committed and pushed.
+   search and sidebar are rebuilt, plus demo.html (the whole site in one file), then committed and pushed.
 5. Prints the news.
 
 Window: from the end of the last successful swarm run to now; the first run covers 24 hours.
@@ -239,7 +239,10 @@ def main() -> None:
               "guidance": guidance, "session_id": session.id, "report": report,
               "collectors": {k: json.loads((out_dir / c["spec"]["output_file"]).read_text())
                              for k, c in collectors.items() if (out_dir / c["spec"]["output_file"]).exists()},
-              "client_checks": checks}
+              "client_checks": checks,
+              # Every registered collector, so the site can show a tab for ones not in this run.
+              "roster": {k: {"name": s["name"], "status": s.get("status", ""), "in_run": k in collectors}
+                         for k, s in registry.load_specs().items()}}
     (out_dir / "run.json").write_text(json.dumps(record, indent=2))
 
     if all(c["passed"] for c in checks.values()):
