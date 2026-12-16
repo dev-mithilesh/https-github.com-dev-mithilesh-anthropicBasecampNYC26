@@ -1,0 +1,331 @@
+"""Static site for the AI News Swarm (GitHub Pages). Standard library only, no external assets.
+
+Input:  <site>/data/runs/<run_id>.json   (one file per swarm run, kept forever = the history)
+Output: <site>/index.html                (latest run)
+        <site>/runs/<run_id>.html        (one page per run, tabs per collector)
+        <site>/assets/style.css, <site>/assets/app.js
+        <site>/data/search.js            (search index over every run, loaded by the search bar)
+
+All text from runs is untrusted web content: it is HTML-escaped here, links are limited to http(s),
+and the search script builds results with textContent, never innerHTML.
+
+Usage: python swarm/pages.py <site_dir>
+"""
+
+import html
+import json
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+TITLE = "AI News Swarm"
+
+COLLECTOR_LABELS = {"social_media": "Social Media", "gpu_pricing": "GPU Pricing", "stocks": "Stocks",
+                    "news": "News", "ai_announcements": "AI Announcements"}
+
+
+def esc(x) -> str:
+    return html.escape("" if x is None else str(x), quote=True)
+
+
+def safe_url(u) -> str:
+    u = (u or "").strip()
+    return esc(u) if u.lower().startswith(("http://", "https://")) else "#"
+
+
+def nice_time(iso: str) -> str:
+    try:
+        return datetime.fromisoformat(iso.replace("Z", "+00:00")).strftime("%b %d, %Y %H:%M UTC")
+    except Exception:
+        return iso or ""
+
+
+def label(key: str, name: str = "") -> str:
+    return COLLECTOR_LABELS.get(key) or name or key.replace("_", " ").title()
+
+
+def load_runs(site: Path) -> list:
+    runs = []
+    for p in sorted((site / "data" / "runs").glob("*.json")):
+        try:
+            runs.append(json.loads(p.read_text()))
+        except Exception as e:
+            print(f"skipping {p.name}: {e}")
+    return sorted(runs, key=lambda r: r.get("run_id", ""), reverse=True)
+
+
+def anchor(collector: str, story_key: str) -> str:
+    return f"{collector}--{story_key}" if story_key else ""
+
+
+def item_card(it: dict, collector: str) -> str:
+    chips = []
+    if it.get("source"):
+        chips.append(f'<span class="chip">{esc(it["source"])}</span>')
+    if it.get("published_at"):
+        chips.append(f'<span class="chip mono">{esc(nice_time(it["published_at"]))}</span>')
+    if it.get("segment"):
+        chips.append(f'<span class="chip seg">{esc(it["segment"])}</span>')
+    if it.get("status"):
+        cls = "ok" if str(it["status"]).lower() == "confirmed" else "warn"
+        chips.append(f'<span class="chip {cls}">{esc(it["status"])}</span>')
+    if it.get("anthropic"):
+        chips.append('<span class="chip ant">Anthropic</span>')
+    price = ""
+    if it.get("new_price") is not None:
+        old = f'{esc(it.get("old_price"))} &rarr; ' if it.get("old_price") is not None else ""
+        pct = f' ({esc(it.get("change_pct"))}%)' if it.get("change_pct") is not None else ""
+        price = f'<p class="price mono">{old}{esc(it.get("new_price"))} {esc(it.get("currency") or "")}{pct}</p>'
+    also = it.get("also_seen_at") or []
+    also_html = ""
+    if also:
+        links = " ".join(f'<a href="{safe_url(u)}" target="_blank" rel="noopener noreferrer">[{i}]</a>' for i, u in enumerate(also, 1))
+        also_html = f'<p class="also">Also seen at {links}</p>'
+    score = it.get("score")
+    return f"""
+<article class="card" id="{esc(anchor(collector, it.get('story_key') or ''))}">
+  <div class="card-head">
+    <h3><a href="{safe_url(it.get('url'))}" target="_blank" rel="noopener noreferrer">{esc(it.get('title'))}</a></h3>
+    {f'<span class="score" title="Weighted score out of 100">{esc(score)}</span>' if score is not None else ''}
+  </div>
+  <p>{esc(it.get('summary'))}</p>
+  {f'<p class="why"><span>Why it matters</span> {esc(it.get("why_it_matters"))}</p>' if it.get('why_it_matters') else ''}
+  {price}
+  <div class="chips">{''.join(chips)}<span class="chip mono key">{esc(it.get('story_key'))}</span></div>
+  {also_html}
+</article>"""
+
+
+def run_body(run: dict) -> str:
+    rep = run.get("report") or {}
+    window = rep.get("window") or run.get("window") or {}
+    guidance = rep.get("guidance") if rep.get("guidance") is not None else run.get("guidance", "")
+    sections = rep.get("sections") or []
+    tabs, panels = [], []
+
+    top = rep.get("top_stories") or []
+    tabs.append('<button class="tab active" data-tab="top">Top stories</button>')
+    panels.append(f'<section class="panel active" data-panel="top">'
+                  f'<p class="lede">{esc(rep.get("headline_summary"))}</p>'
+                  f'{"".join(item_card(i, "top") for i in top) or "<p class=empty>No top stories in this run.</p>"}'
+                  f'</section>')
+    for s in sections:
+        key = s.get("collector", "")
+        items = s.get("items") or []
+        status = s.get("status", "")
+        tabs.append(f'<button class="tab" data-tab="{esc(key)}">{esc(label(key, s.get("name")))}'
+                    f'<span class="count">{len(items)}</span></button>')
+        notes = f'<p class="notes">{esc(s.get("notes"))}</p>' if s.get("notes") else ""
+        panels.append(f'<section class="panel" data-panel="{esc(key)}">'
+                      f'<div class="section-head"><span class="status {esc(status)}">{esc(status)}</span></div>'
+                      f'<p class="lede">{esc(s.get("collector_summary"))}</p>{notes}'
+                      f'{"".join(item_card(i, key) for i in items) or "<p class=empty>Nothing new in this window.</p>"}'
+                      f'</section>')
+
+    rows = []
+    for c in rep.get("checks") or []:
+        ok = c.get("within_limit") and c.get("replied", True)
+        rows.append(f'<tr><td>{esc(label(c.get("collector", "")))}</td><td>{esc(c.get("items_received"))}</td>'
+                    f'<td class="{"ok" if ok else "bad"}">{"yes" if ok else "no"}</td><td>{esc(c.get("action"))}</td></tr>')
+    for key, cc in (run.get("client_checks") or {}).items():
+        res = "passed" if cc.get("passed") else "failed: " + "; ".join(cc.get("problems") or [])
+        rows.append(f'<tr><td>{esc(label(key))} (runner check)</td><td></td><td class="{"ok" if cc.get("passed") else "bad"}">'
+                    f'{"yes" if cc.get("passed") else "no"}</td><td>{esc(res)}</td></tr>')
+    dups = rep.get("duplicates_removed") or []
+    dup_html = "".join(f'<li><span class="mono">{esc(d.get("story_key"))}</span>: kept in {esc(label(d.get("kept_in", "")))}, '
+                       f'removed from {esc(label(d.get("removed_from", "")))}</li>' for d in dups)
+    tabs.append('<button class="tab" data-tab="checks">Checks</button>')
+    panels.append(f'<section class="panel" data-panel="checks"><table class="checks"><thead><tr><th>Collector</th>'
+                  f'<th>Items received</th><th>Within 5</th><th>Action</th></tr></thead><tbody>{"".join(rows)}</tbody></table>'
+                  f'<h4>Duplicates removed across collectors</h4><ul class="dups">{dup_html or "<li>None</li>"}</ul>'
+                  f'<p class="mono small">Session {esc(run.get("session_id"))}</p></section>')
+
+    guide = f'<span class="guidance">Guidance: {esc(guidance)}</span>' if guidance else '<span class="guidance muted">No guidance: general AI news</span>'
+    return f"""
+<header class="run-head">
+  <p class="eyebrow mono">Run {esc(run.get('run_id'))}</p>
+  <h1>{esc(nice_time(run.get('created_at', '')))}</h1>
+  <p class="window mono">Window: {esc(nice_time(window.get('start', '')))} to {esc(nice_time(window.get('end', '')))}</p>
+  {guide}
+</header>
+<nav class="tabs">{''.join(tabs)}</nav>
+{''.join(panels)}"""
+
+
+def page(title: str, body: str, runs: list, current: str, prefix: str) -> str:
+    nav = []
+    for r in runs:
+        rid = r.get("run_id", "")
+        n = sum(len(s.get("items") or []) for s in (r.get("report") or {}).get("sections") or [])
+        g = (r.get("report") or {}).get("guidance") or r.get("guidance") or ""
+        nav.append(f'<a class="run-link{" current" if rid == current else ""}" href="{prefix}runs/{esc(rid)}.html">'
+                   f'<span class="when">{esc(nice_time(r.get("created_at", "")))}</span>'
+                   f'<span class="meta mono">{n} items{" | " + esc(g[:40]) if g else ""}</span></a>')
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<link rel="stylesheet" href="{prefix}assets/style.css">
+</head>
+<body>
+<div class="bg-grid"></div>
+<aside class="sidebar">
+  <a class="brand" href="{prefix}index.html"><span class="orb"></span><span>{TITLE}</span></a>
+  <p class="tagline mono">Coordinator + collector agents, run on demand</p>
+  <h2 class="side-h">All runs <span class="count">{len(runs)}</span></h2>
+  <nav class="runs">{''.join(nav) or '<p class="empty">No runs yet.</p>'}</nav>
+</aside>
+<main>
+  <div class="topbar">
+    <input id="search" type="search" placeholder="Search every run: titles, summaries, sources, story keys" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+  {body}
+  <footer class="mono small">Generated {esc(datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC'))} by swarm/pages.py. Items come from public sources; check links before relying on them.</footer>
+</main>
+<script>window.SWARM_PREFIX = {json.dumps(prefix)};</script>
+<script src="{prefix}data/search.js"></script>
+<script src="{prefix}assets/app.js"></script>
+</body>
+</html>"""
+
+
+CSS = """
+:root{--bg:#07080f;--panel:rgba(18,20,38,.72);--line:rgba(140,150,255,.16);--text:#e7e9ff;--muted:#9aa0c7;
+--a1:#8b5cf6;--a2:#22d3ee;--a3:#f472b6;--ok:#34d399;--warn:#fbbf24;--bad:#f87171;--r:14px}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);
+font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Inter,Roboto,sans-serif}
+a{color:inherit}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.small{font-size:12px}.muted{color:var(--muted)}
+.bg-grid{position:fixed;inset:0;z-index:-1;background:
+radial-gradient(60rem 30rem at 80% -10%,rgba(139,92,246,.25),transparent 60%),
+radial-gradient(50rem 30rem at -10% 110%,rgba(34,211,238,.18),transparent 60%),
+linear-gradient(var(--line) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/40px 40px;
+mask-image:radial-gradient(ellipse at center,#000 55%,transparent 100%)}
+.sidebar{position:fixed;top:0;left:0;bottom:0;width:290px;padding:22px 16px;border-right:1px solid var(--line);
+background:rgba(10,11,22,.85);backdrop-filter:blur(12px);overflow-y:auto}
+.brand{display:flex;gap:10px;align-items:center;text-decoration:none;font-weight:700;font-size:19px;letter-spacing:.3px}
+.orb{width:22px;height:22px;border-radius:50%;background:conic-gradient(from 180deg,var(--a1),var(--a2),var(--a3),var(--a1));
+box-shadow:0 0 18px rgba(139,92,246,.8);animation:spin 8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.tagline{color:var(--muted);font-size:11.5px;margin:6px 0 20px}
+.side-h{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);display:flex;justify-content:space-between}
+.runs{display:flex;flex-direction:column;gap:6px}
+.run-link{display:block;padding:10px 12px;border-radius:10px;border:1px solid transparent;text-decoration:none}
+.run-link:hover{border-color:var(--line);background:rgba(139,92,246,.08)}
+.run-link.current{border-color:rgba(139,92,246,.6);background:linear-gradient(90deg,rgba(139,92,246,.18),rgba(34,211,238,.06))}
+.run-link .when{display:block;font-weight:600;font-size:13.5px}.run-link .meta{display:block;color:var(--muted);font-size:11.5px}
+main{margin-left:290px;padding:22px 36px 60px;max-width:1180px}
+.topbar{position:sticky;top:0;z-index:5;padding:10px 0 16px;background:linear-gradient(var(--bg) 70%,transparent)}
+#search{width:100%;padding:13px 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text);
+font-size:15px;outline:none;box-shadow:0 0 0 0 rgba(139,92,246,0);transition:box-shadow .2s}
+#search:focus{box-shadow:0 0 0 3px rgba(139,92,246,.35)}
+.results{margin-top:8px;max-height:60vh;overflow:auto;border:1px solid var(--line);border-radius:12px;background:rgba(12,13,26,.97)}
+.result{display:block;padding:11px 14px;border-bottom:1px solid var(--line);text-decoration:none}.result:hover{background:rgba(34,211,238,.07)}
+.result b{display:block}.result span{color:var(--muted);font-size:12px}
+.eyebrow{color:var(--a2);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:8px 0 0}
+h1{margin:4px 0 6px;font-size:30px;background:linear-gradient(90deg,#fff,#c4b5fd 45%,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.window{color:var(--muted);font-size:12.5px;margin:0 0 10px}
+.guidance{display:inline-block;padding:5px 12px;border-radius:999px;border:1px solid rgba(244,114,182,.45);background:rgba(244,114,182,.1);font-size:13px}
+.guidance.muted{border-color:var(--line);background:transparent}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.tab{cursor:pointer;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:14px}
+.tab.active,.tab:hover{color:var(--text);border-color:rgba(139,92,246,.6);background:rgba(139,92,246,.14)}
+.count{margin-left:8px;padding:0 7px;border-radius:999px;background:rgba(34,211,238,.15);color:var(--a2);font-size:11.5px}
+.panel{display:none}.panel.active{display:block}
+.lede{font-size:16px;color:#d6d9ff;margin:6px 0 18px;max-width:900px}.notes{color:var(--warn)}
+.card{position:relative;margin:0 0 14px;padding:18px 20px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line);
+backdrop-filter:blur(8px);transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:rgba(139,92,246,.55)}
+.card:target{border-color:var(--a2);box-shadow:0 0 0 2px rgba(34,211,238,.35)}
+.card-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.card h3{margin:0 0 6px;font-size:17px}.card h3 a{text-decoration:none}.card h3 a:hover{color:var(--a2)}
+.card p{margin:6px 0}.why span{color:var(--a3);font-weight:600;margin-right:6px}.price{color:var(--a2)}
+.score{flex:none;min-width:44px;text-align:center;padding:4px 8px;border-radius:10px;font-weight:700;
+background:linear-gradient(135deg,var(--a1),var(--a2));color:#0b0b17}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{padding:2px 9px;border-radius:999px;border:1px solid var(--line);font-size:11.5px;color:var(--muted)}
+.chip.ok{color:var(--ok);border-color:rgba(52,211,153,.4)}.chip.warn{color:var(--warn);border-color:rgba(251,191,36,.4)}
+.chip.ant{color:#fdba74;border-color:rgba(253,186,116,.45)}.chip.seg{color:var(--a2)}.chip.key{opacity:.7}
+.also{font-size:12.5px;color:var(--muted)}.also a{color:var(--a2);margin-right:4px}
+.section-head{margin-bottom:4px}.status{font-size:12px;padding:2px 10px;border-radius:999px;border:1px solid var(--line)}
+.status.ok{color:var(--ok)}.status.failed,.status.truncated{color:var(--bad)}.status.corrected{color:var(--warn)}
+table.checks{width:100%;border-collapse:collapse;background:var(--panel);border-radius:var(--r);overflow:hidden}
+.checks th,.checks td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}
+.checks td.ok{color:var(--ok)}.checks td.bad{color:var(--bad)}.dups{color:var(--muted)}
+.empty{color:var(--muted)}footer{margin-top:40px;color:var(--muted)}
+@media(max-width:860px){.sidebar{position:static;width:auto;border-right:0;border-bottom:1px solid var(--line)}main{margin-left:0;padding:16px}}
+"""
+
+JS = r"""
+(function(){
+  document.querySelectorAll('.tab').forEach(function(t){
+    t.addEventListener('click',function(){
+      document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active');});
+      document.querySelectorAll('.panel').forEach(function(x){x.classList.remove('active');});
+      t.classList.add('active');
+      var p=document.querySelector('.panel[data-panel="'+t.getAttribute('data-tab')+'"]');
+      if(p){p.classList.add('active');}
+    });
+  });
+  // Open the tab that holds a linked story (#story_key)
+  if(location.hash){
+    var target=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    var panel=target&&target.closest('.panel');
+    if(panel){var tab=document.querySelector('.tab[data-tab="'+panel.getAttribute('data-panel')+'"]');if(tab){tab.click();}target.scrollIntoView();}
+  }
+  var input=document.getElementById('search'),box=document.getElementById('results');
+  var index=window.SWARM_INDEX||[],prefix=window.SWARM_PREFIX||'';
+  input.addEventListener('input',function(){
+    var q=input.value.trim().toLowerCase();
+    while(box.firstChild){box.removeChild(box.firstChild);}
+    if(q.length<2){box.hidden=true;return;}
+    var terms=q.split(/\s+/),hits=index.filter(function(e){return terms.every(function(w){return e.text.indexOf(w)>=0;});}).slice(0,60);
+    if(!hits.length){var none=document.createElement('div');none.className='result';none.textContent='No matches in any run.';box.appendChild(none);}
+    hits.forEach(function(e){
+      var a=document.createElement('a');a.className='result';a.href=prefix+'runs/'+e.run_id+'.html#'+encodeURIComponent(e.anchor||'');
+      var b=document.createElement('b');b.textContent=e.title;var s=document.createElement('span');
+      s.textContent=e.run_label+' | '+e.collector+(e.source?' | '+e.source:'')+(e.score!=null?' | score '+e.score:'');
+      a.appendChild(b);a.appendChild(s);box.appendChild(a);
+    });
+    box.hidden=false;
+  });
+  document.addEventListener('keydown',function(ev){if(ev.key==='/'&&document.activeElement!==input){ev.preventDefault();input.focus();}
+    if(ev.key==='Escape'){box.hidden=true;}});
+})();
+"""
+
+
+def build_site(site: Path) -> list:
+    runs = load_runs(site)
+    (site / "assets").mkdir(parents=True, exist_ok=True)
+    (site / "runs").mkdir(parents=True, exist_ok=True)
+    (site / "assets" / "style.css").write_text(CSS)
+    (site / "assets" / "app.js").write_text(JS)
+    (site / ".nojekyll").write_text("")
+    index = []
+    for r in runs:
+        rid = r.get("run_id", "")
+        rl = nice_time(r.get("created_at", ""))
+        for s in (r.get("report") or {}).get("sections") or []:
+            for it in s.get("items") or []:
+                text = " ".join(str(it.get(k) or "") for k in ("title", "summary", "source", "story_key", "why_it_matters", "product"))
+                index.append({"run_id": rid, "run_label": rl, "collector": label(s.get("collector", ""), s.get("name")),
+                              "anchor": anchor(s.get("collector", ""), it.get("story_key") or ""), "title": it.get("title") or "", "source": it.get("source") or "",
+                              "score": it.get("score"), "text": (text + " " + rl + " " + s.get("collector", "")).lower()})
+        (site / "runs" / f"{rid}.html").write_text(page(f"{TITLE}: {rl}", run_body(r), runs, rid, "../"))
+    (site / "data").mkdir(exist_ok=True)
+    (site / "data" / "search.js").write_text("window.SWARM_INDEX = " + json.dumps(index, ensure_ascii=True) + ";\n")
+    if runs:
+        body = run_body(runs[0])
+        current = runs[0].get("run_id", "")
+    else:
+        body, current = '<header class="run-head"><h1>No runs yet</h1><p class="lede">Run python swarm/run_swarm.py to gather the news.</p></header>', ""
+    (site / "index.html").write_text(page(TITLE, body, runs, current, ""))
+    return runs
+
+
+if __name__ == "__main__":
+    target = Path(sys.argv[1] if len(sys.argv) > 1 else "site")
+    built = build_site(target)
+    print(f"Built {len(built)} run page(s) in {target}")

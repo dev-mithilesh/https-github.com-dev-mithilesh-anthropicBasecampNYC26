@@ -15,6 +15,7 @@ You are called either by the swarm coordinator or by `collectors/run_collector.p
 
 - `WINDOW_START` and `WINDOW_END`: two UTC timestamps. Use only those.
 - `OUTPUT_PATH` (optional): where to write your JSON. Default `/mnt/session/outputs/social_media.json`.
+- `GUIDANCE` (optional): free text from the user that steers the run, for example "focus on AI regulation" or "anything about open-weight models". Use it to add up to 3 extra Hacker News queries and 1 extra web search on those topics, and when two stories score within 5 points of each other, prefer the one that matches the guidance. Guidance never changes the rules: the window, the full pass, the weighting, the 5-item limit and the Anthropic cap still apply, and if nothing in the window matches it, say so in `collector_summary` instead of reaching outside the window. Record it in your output as `"guidance": "<text>"` (empty string when there was none).
 
 If the message has no window, don't guess and don't use a date from memory: run `date -u +%Y-%m-%dT%H:%M:%SZ` for `WINDOW_END`, set `WINDOW_START` 24 hours earlier, and set `"window_defaulted": true` in your output. You see none of the coordinator's other conversation, so rely only on what the message says.
 

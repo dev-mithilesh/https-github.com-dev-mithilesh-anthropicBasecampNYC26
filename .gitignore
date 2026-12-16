@@ -27,3 +27,6 @@ __pycache__/
 .idea/
 .DS_Store
 Thumbs.db
+
+# GitHub Pages worktree (gh-pages branch) used by swarm/run_swarm.py
+.swarm-site/

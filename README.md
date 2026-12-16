@@ -1,83 +1,81 @@
-# Option 3 — Specialist Swarm
+# AI News Swarm
 
-**Concept landed:** Skills, plugins & sub-agents
-**Tech:** [Claude Managed Agents multi-agent](https://platform.claude.com/docs/en/managed-agents/multi-agent) + [custom Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) + the pre-built [docx skill](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/quickstart)
-**Time:** 60 minutes
-**Output:** A coordinator agent that fans work out to 3-5 specialist sub-agents, each with its own skills, that assemble a real branded Word document.
+An **AI news reporter built as a swarm of Claude agents**, made by our table at the Anthropic Partner Basecamp (NYC, December 2026), Specialist Swarm track.
 
-## The pitch
+Run it by hand whenever you want the latest AI news. A **Swarmmaster** coordinator calls a set of small, focused **collector** agents in parallel. Each collector checks every one of its sources, scores what it finds and returns only its **5 best items** with a short summary. The Swarmmaster checks what came back, removes stories two collectors both found, picks the top stories, and the run is published to our **GitHub Pages news site**, which keeps every past run with search and a sidebar.
 
-This is the architecture that wins the next $50M transformation deal: **coordinator + specialists + skills**. It maps directly to how every services firm structures real work. A senior partner orchestrates; specialists (legal, pricing, technical) own their lanes; the senior partner synthesises and delivers.
+- **Site:** https://dev-mithilesh.github.io/https-github.com-dev-mithilesh-anthropicBasecampNYC26/ (live once Pages is switched on; see [`DEPLOY.md`](DEPLOY.md))
+- **Full plan:** [`BUILD_PLAN.md`](BUILD_PLAN.md), the single source of truth for goal, design, checks, owners, decisions and open questions
 
-You're going to build exactly that, in 60 minutes, around a Deal Desk scenario. Drop an RFP in, get a branded response doc out, watch the parallelism happen in real time on the events stream.
+## How it works
 
-## Setup (5 min)
+```
+person --(one input: optional guidance)--> swarm/run_swarm.py
+                                              v
+                                      Swarmmaster (coordinator)
+                 +------------------+---------+--------+-------------------+
+                 v                  v                  v                   v
+          Social Media        GPU Pricing          Stocks           (more collectors)
+             (beta)            (planned)        (in progress)
+                 +---- each returns its top 5 weighted items -------------+
+                                              v
+              checked, de-duplicated, top stories picked, published to the site
+```
 
-You need a workspace API key on the Console (multi-agent is currently in research preview — your workspace may need to be granted access).
+| Part | Status | What it does |
+|---|---|---|
+| Swarmmaster (`swarm/`) | Beta | Calls every collector in parallel, checks each returns at most 5 items, removes cross-collector duplicates, writes the report |
+| Social Media Collector | Beta, the reference build | Top AI general news people are discussing (Hacker News, Lobsters, web search for X, Reddit and LinkedIn chatter) plus Anthropic's official announcements, at most 2 of them |
+| GPU Pricing Collector | Planned | Retail graphics cards with 16 to 32 GB of VRAM and cloud GPU rental prices; at least 2 of 5 items retail |
+| Stocks Collector | In progress | AI-related market moves |
+| News site (`swarm/pages.py`) | Beta | One page per run, full run history, search, sidebar, dark AI theme |
+
+## Run it
+
+Use WSL or Linux, with your own Basecamp key. Never commit it: `.env` is git-ignored.
 
 ```bash
-cd 03-specialist-swarm
 pip install -r requirements.txt
-export ANTHROPIC_API_KEY="sk-ant-..."
+cp .env.example .env 2>/dev/null; nano .env      # ANTHROPIC_API_KEY=...
+set -a; source .env; set +a
+python swarm/run_swarm.py                        # asks one optional question, then runs hands-off
 ```
 
-## Pick a scenario card
+- `python swarm/run_swarm.py "focus on AI regulation"` steers the news with guidance and asks nothing.
+- `python swarm/run_swarm.py --yes` gathers general AI news with no questions.
+- `--no-publish` runs and prints without updating the site; `--hours 12` sets the window. By default the window runs from the last successful run, and the first run covers 24 hours.
+- Test one collector on its own with `python collectors/run_collector.py social_media`, or test how the Swarmmaster calls it with `python collectors/test_coordinator_call.py social_media`.
 
-Three cards in [`scenario-cards.md`](./scenario-cards.md). Each gives you a coordinator + a different roster of specialists. Pick one. Different teams should pick different cards.
+## Repo layout
 
-## Core build (25 min)
+| Path | What |
+|---|---|
+| `swarm/` | Swarmmaster agent, the run command, the site generator |
+| `collectors/` | One spec per collector, the registry, the runner and checks, a coordinator-call test, plans, and sample outputs |
+| `skills/<name>-collector/` | Each collector's skill: sources, de-duplication, weighting, output |
+| `BUILD_PLAN.md` | The plan |
+| `DEPLOY.md` | Switching on GitHub Pages (repo admin, once) |
+| `archive/` | Dated copies of replaced docs |
+| `setup_environment.py`, `create_*.py`, `upload_skills.py`, `run_deal_desk.py`, `stretch_*`, `scenario-cards.md`, `synthetic-data/`, `skills/pricing-playbook` and the other Deal Desk skills | The track's original starter template (Deal Desk). Kept untouched for reference; our build doesn't use them |
 
-1. **Create the specialists.** Run `python create_specialists.py`. This creates 3-4 sub-agents (Pricing, Legal, Technical Fit, Competitive) and saves their IDs to `.specialist_ids.json`.
+## Built on the starter template's method, not its scenario
 
-2. **Create the coordinator.** Run `python create_coordinator.py`. This creates the coordinator agent with `multiagent: coordinator` config, listing the specialists in its callable roster.
+The repo began as the track's **Specialist Swarm starter**: a coordinator plus specialists with one skill each, wired for an RFP "Deal Desk". The original instructions are archived as [`archive/README_starter-template_2026-12-16.md`](archive/README_starter-template_2026-12-16.md).
 
-3. **Upload the skills.** Run `python upload_skills.py`. This packages the custom skills in `skills/` and uploads them via the Skills API. Each specialist gets the skill that matches its domain.
+We built our own goal on it, a news swarm, but kept the template's process and guardrails:
 
-4. **Run the deal.** Run `python run_deal_desk.py`. This:
-   - Uploads the synthetic RFP (`synthetic-data/rfp-acme-corp.md`) as a file
-   - Starts a session against the coordinator
-   - Asks the coordinator to produce a full proposal response
-   - Streams the events so you can watch the parallel thread fan-out
-   - Saves the final docx to `outputs/proposal-response.docx`
+- A coordinator plus focused specialists, each with one skill.
+- Skills are attached before the coordinator is created, because the coordinator pins agent versions; ours is re-saved on every run.
+- Setup is safe to re-run.
+- Deliverables come only from `/mnt/session/outputs/`.
+- Every output is verified rather than assumed.
+- Sample data keeps the demo working.
+- The parallel fan-out is what the demo shows.
 
-By minute 30 you have a Word document in `outputs/`, generated by a coordinator + specialists who each used their own skill.
+`BUILD_PLAN.md` section 9 maps each guardrail to how we keep it.
 
-## Stretch goals (20 min)
+## Team rules
 
-See [`stretch-goals.md`](./stretch-goals.md). The big ones:
-
-- **Custom firm-voice skill** — codify your own firm's voice (every services firm has one)
-- **Critic sub-agent** — add a fifth agent that reviews the coordinator's draft before it's finalised
-- **Memory across deals** — coordinator remembers past wins and re-uses the right ones
-- **Synthetic MCP for past wins** — wire up a fake CRM to the pricing specialist
-
-## Two-minute demo
-
-Two-monitor setup:
-- **Monitor 1:** the events stream from the coordinator session, scrolling. You'll see `session.thread_created` × 4, parallel `running`, then `agent.thread_message_received` flowing back. The visible parallelism IS the demo.
-- **Monitor 2:** open `outputs/proposal-response.docx`. Real document, branded, ready to send.
-
-Narrate the events stream while it runs. The room will get it.
-
-## What's in this folder
-
-```
-03-specialist-swarm/
-├── README.md
-├── scenario-cards.md
-├── stretch-goals.md
-├── requirements.txt
-├── create_specialists.py          (creates the sub-agents)
-├── create_coordinator.py          (creates the coordinator)
-├── upload_skills.py               (uploads custom skills via Skills API)
-├── run_deal_desk.py               (runs the full swarm against an RFP)
-├── stretch_critic_subagent.py     (stretch: critic agent)
-├── skills/                        (custom skills, one per specialist)
-│   ├── pricing-playbook/SKILL.md
-│   ├── legal-checklist/SKILL.md
-│   └── competitive-intel/SKILL.md
-└── synthetic-data/
-    ├── rfp-acme-corp.md           (the RFP that triggers the swarm)
-    ├── past-wins.json             (used by pricing specialist)
-    └── product-overview.md        (used by technical specialist)
-```
+- Work on a branch and open a pull request; don't push to `main`. The run command only pushes run pages to the `gh-pages` branch.
+- Never commit keys or per-person agent ID files (all git-ignored). Each of us provisions our own agents with our own Basecamp key.
+- New collector: follow "Adding a collector" in `BUILD_PLAN.md` section 8.

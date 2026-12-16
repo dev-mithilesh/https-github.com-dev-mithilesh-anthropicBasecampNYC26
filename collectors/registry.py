@@ -25,6 +25,10 @@ Every collector accepts one task message with these lines:
   WINDOW_START=<UTC ISO time, e.g. 2026-12-15T19:49:40Z>
   WINDOW_END=<UTC ISO time>
   OUTPUT_PATH=/mnt/session/outputs/<collector>.json
+  GUIDANCE=<optional free text from the user, on one line; omit the line when there is none>
+GUIDANCE steers what a collector looks for and how it weighs relevance (extra searches, topics to
+favor). It never overrides the collector's rules: the window, the full pass, the 5-item limit and
+any lane minimums or caps.
 It writes its JSON to OUTPUT_PATH (the coordinator shares the same filesystem) and replies with
 'Wrote <OUTPUT_PATH>' plus the same JSON in one json code block. The JSON always has: collector,
 window, collector_summary, candidates_considered, items (at most 5, each with story_key, title,
