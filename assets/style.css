@@ -61,6 +61,8 @@ table.checks{width:100%;border-collapse:collapse;background:var(--panel);border-
 .checks td.ok{color:var(--ok)}.checks td.bad{color:var(--bad)}.dups{color:var(--muted)}
 .empty{color:var(--muted)}footer{margin-top:40px;color:var(--muted)}
 @media(max-width:860px){.sidebar{position:static;width:auto;border-right:0;border-bottom:1px solid var(--line)}main{margin-left:0;padding:16px}}
+.cite{font-size:13px;color:var(--muted);margin-top:8px}.cite a{color:var(--a2)}
+.panel h4{margin:22px 0 8px;color:#d6d9ff}.settings td:first-child{width:230px;color:var(--muted)}
 .tab.dim{opacity:.62}.count.off{background:rgba(154,160,199,.14);color:var(--muted)}
 .arch-btn{display:block;width:100%;margin:0 0 20px;padding:9px 12px;border-radius:10px;cursor:pointer;color:var(--text);
 font-size:13.5px;border:1px solid rgba(139,92,246,.6);background:linear-gradient(90deg,rgba(139,92,246,.22),rgba(34,211,238,.12))}
