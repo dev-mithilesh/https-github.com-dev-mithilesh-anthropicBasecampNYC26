@@ -1,0 +1,176 @@
+[
+  {
+    "name": "Anthropic",
+    "channel_id": "UCrDwWp7EBBv4NwvScIpBDOA",
+    "subscribers_snapshot": 884000,
+    "snapshot_date": "2026-12-16"
+  },
+  {
+    "name": "OpenAI",
+    "channel_id": "UCXZCJLdBC09xxGZ6gcdrc6A",
+    "subscribers_snapshot": 2190000,
+    "snapshot_date": "2026-12-16"
+  },
+  {
+    "name": "Google DeepMind",
+    "channel_id": "UCP7jMXSY2xbc3KCAE0MHQ-A",
+    "subscribers_snapshot": 958000,
+    "snapshot_date": "2026-12-16"
+  },
+  {
+    "name": "Microsoft Research",
+    "channel_id": "UCCb9_Kn8F_Opb3UCGm-lILQ",
+    "subscribers_snapshot": 360000,
+    "snapshot_date": "2026-12-16"
+  },
+  {
+    "name": "AI Explained",
+    "channel_id": "UCNJ1Ymd5yFuUPtn21xtRbbw",
+    "subscribers_snapshot": 463000,
+    "snapshot_date": "2026-12-16"
+  },
+  {
+    "name": "TheAIGRID",
+    "channel_id": "UCbY9xX3_jW5c2fjlZVBI4cg",
+    "subscribers_snapshot": 428000,
+    "snapshot_date": "2026-12-16"
+  },
+  {
+    "name": "MattVidPro",
+    "channel_id": "UC5Wz4fFacYuON6IKbhSa7Zw",
+    "subscribers_snapshot": 305000,
+    "snapshot_date": "2026-12-16"
+  },
+  {
+    "name": "Matt Wolfe",
+    "channel_id": "UChpleBmo18P08aKCIgti38g",
+    "subscribers_snapshot": 1040000,
+    "snapshot_date": "2026-12-16"
+  },
+  {
+    "name": "Wes Roth",
+    "channel_id": "UCqcbQf6yw5KzRoDDcZ_wBSw",
+    "subscribers_snapshot": 339000,
+    "snapshot_date": "2026-12-16"
+  },
+  {
+    "name": "Matthew Berman",
+    "channel_id": "UCawZsQWqfGSbCI5yjkdVkTA",
+    "subscribers_snapshot": 653000,
+    "snapshot_date": "2026-12-16"
+  },
+  {
+    "name": "bycloud",
+    "channel_id": "UCgfe2ooZD3VJPB6aJAnuQng",
+    "subscribers_snapshot": 240000,
+    "snapshot_date": "2026-12-16"
+  },
+  {
+    "name": "AI Revolution",
+    "channel_id": "UC5l7RouTQ60oUjLjt1Nh-UQ",
+    "subscribers_snapshot": 587000,
+    "snapshot_date": "2026-12-16"
+  },
+  {
+    "name": "AI Search",
+    "channel_id": "UCIgnGlGkVRhd4qNFcEwLL4A",
+    "subscribers_snapshot": 781000,
+    "snapshot_date": "2026-12-16"
+  },
+  {
+    "name": "The AI Advantage",
+    "channel_id": "UCHhYXsLBEVVnbvsq57n1MTQ",
+    "subscribers_snapshot": 515000,
+    "snapshot_date": "2026-12-16"
+  },
+  {
+    "name": "All About AI",
+    "channel_id": "UCR9j1jqqB5Rse69wjUnbYwA",
+    "subscribers_snapshot": 227000,
+    "snapshot_date": "2026-12-16"
+  },
+  {
+    "name": "AI News & Strategy Daily | Nate B Jones",
+    "channel_id": "UC0C-17n9iuUQPylguM1d-lQ",
+    "subscribers_snapshot": 332000,
+    "snapshot_date": "2026-12-16"
+  },
+  {
+    "name": "The Rundown AI",
+    "channel_id": "UC8LUzR34nNX8KH3Edd0un1g",
+    "subscribers_snapshot": 204000,
+    "snapshot_date": "2026-12-16"
+  },
+  {
+    "name": "AICodeKing",
+    "channel_id": "UC0m81bQuthaQZmFbXEY9QSw",
+    "subscribers_snapshot": 135000,
+    "snapshot_date": "2026-12-16"
+  },
+  {
+    "name": "Cole Medin",
+    "channel_id": "UCMwVTLZIRRUyyVrkjDpn4pA",
+    "subscribers_snapshot": 235000,
+    "snapshot_date": "2026-12-16"
+  },
+  {
+    "name": "Sam Witteveen",
+    "channel_id": "UC55ODQSvARtgSyc8ThfiepQ",
+    "subscribers_snapshot": 148000,
+    "snapshot_date": "2026-12-16"
+  },
+  {
+    "name": "AI Jason",
+    "channel_id": "UCrXSVX9a1mj8l0CMLwKgMVw",
+    "subscribers_snapshot": 236000,
+    "snapshot_date": "2026-12-16"
+  },
+  {
+    "name": "IndyDevDan",
+    "channel_id": "UC_x36zCEGilGpB1m-V4gmjg",
+    "subscribers_snapshot": 157000,
+    "snapshot_date": "2026-12-16"
+  },
+  {
+    "name": "Two Minute Papers",
+    "channel_id": "UCbfYPyITQ-7l4upoX8nvctg",
+    "subscribers_snapshot": 1850000,
+    "snapshot_date": "2026-12-16"
+  },
+  {
+    "name": "Yannic Kilcher",
+    "channel_id": "UCZHmQk67mSJgfCCTn7xBfew",
+    "subscribers_snapshot": 334000,
+    "snapshot_date": "2026-12-16"
+  },
+  {
+    "name": "Computerphile",
+    "channel_id": "UC9-y-6csu5WGm29I7JiwpnA",
+    "subscribers_snapshot": 2650000,
+    "snapshot_date": "2026-12-16"
+  },
+  {
+    "name": "Andrej Karpathy",
+    "channel_id": "UCXUPKJO5MZQN11PqgIvyuvQ",
+    "subscribers_snapshot": 1810000,
+    "snapshot_date": "2026-12-16"
+  },
+  {
+    "name": "Machine Learning Street Talk",
+    "channel_id": "UCMLtBahI5DMrt0NPvDSoIRQ",
+    "subscribers_snapshot": 222000,
+    "snapshot_date": "2026-12-16"
+  },
+  {
+    "name": "Dwarkesh Patel",
+    "channel_id": "UCXl4i9dYBrFOabk0xGmbkRA",
+    "subscribers_snapshot": 1490000,
+    "snapshot_date": "2026-12-16"
+  },
+  {
+    "name": "AI Engineer",
+    "channel_id": "UCLKPca3kwwd-B59HNr-_lvA",
+    "subscribers_snapshot": 1100000,
+    "snapshot_date": "2026-12-16"
+  }
+]

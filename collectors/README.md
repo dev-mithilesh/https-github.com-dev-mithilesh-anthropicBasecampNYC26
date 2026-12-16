@@ -68,3 +68,12 @@ We are not using the template's RFP intake (Deal Desk) scenario. Our goal is our
 |---|---|---|---|---|
 | `social_media` | Gio | Haiku 5.5, medium, reasoning | Hacker News, Lobsters, Anthropic News, Claude Blog, Claude Platform release notes, Claude Code releases, web search for X / Reddit / LinkedIn chatter | Prototype (beta), test runs passing; Anthropic capped at 2 of 5 |
 | `gpu_pricing` | Gio | Haiku 5.5, medium, reasoning | Retail cards with 16 to 32 GB of VRAM (web search plus retailer pages, optional Best Buy API) and cloud GPU rentals (AWS price files and What's New, SkyPilot catalog, Vast.ai); at least 2 of 5 items retail | Planned: scaffold and plan in `collectors/plans/gpu_pricing.md` |
+| `video` | Kevin | Haiku 5.5, medium, reasoning | 29 vetted AI YouTube channels via RSS (independent news, research explainers, tool reviewers, official labs); descriptions; subscriber counts from channel pages | Beta, live test run passing; one item per channel; lengths unverified in the cloud sandbox (YouTube blocks watch pages there) |
+
+### Video collector notes
+
+- One item per channel by design, so the top 5 is a mix of sources.
+- Shorts are detected from the feed's `/shorts/` link and dropped as `short_video`.
+- In the cloud sandbox YouTube returns a bot check for watch pages, so durations are unverified (`duration_verified: false`) and livestreams are caught by title and description wording.
+- Off-topic videos are dropped as `not_ai_related`.
+- Extra item fields beyond the team contract: `topic`, `channel`, `subscribers`, `subscribers_verified`, `views`, `duration_seconds`, `duration_verified`, plus top-level `dropped` and `dropped_counts` (out-of-window videos are only counted).

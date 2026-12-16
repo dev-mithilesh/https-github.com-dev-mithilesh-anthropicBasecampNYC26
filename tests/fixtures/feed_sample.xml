@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
+ <link rel="self" href="http://www.youtube.com/feeds/videos.xml?channel_id=UC2Xd-TjJByJyK2w1zNwY0zQ"/>
+ <id>yt:channel:2Xd-TjJByJyK2w1zNwY0zQ</id>
+ <yt:channelId>2Xd-TjJByJyK2w1zNwY0zQ</yt:channelId>
+ <title>Beyond Fireship</title>
+ <link rel="alternate" href="https://www.youtube.com/channel/UC2Xd-TjJByJyK2w1zNwY0zQ"/>
+ <author>
+  <name>Beyond Fireship</name>
+  <uri>https://www.youtube.com/channel/UC2Xd-TjJByJyK2w1zNwY0zQ</uri>
+ </author>
+ <published>2022-09-04T16:09:13+00:00</published>
+ <entry>
+  <id>yt:video:clJCDHml2cA</id>
+  <yt:videoId>clJCDHml2cA</yt:videoId>
+  <yt:channelId>UC2Xd-TjJByJyK2w1zNwY0zQ</yt:channelId>
+  <title>I built a DeepSeek R1 powered VS Code extension…</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=clJCDHml2cA"/>
+  <author>
+   <name>Beyond Fireship</name>
+   <uri>https://www.youtube.com/channel/UC2Xd-TjJByJyK2w1zNwY0zQ</uri>
+  </author>
+  <published>2025-01-28T20:57:56+00:00</published>
+  <updated>2026-09-30T09:34:09+00:00</updated>
+  <media:group>
+   <media:title>I built a DeepSeek R1 powered VS Code extension…</media:title>
+   <media:content url="https://www.youtube.com/v/clJCDHml2cA?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i4.ytimg.com/vi/clJCDHml2cA/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Sample description.</media:description>
+   <media:community>
+    <media:starRating count="33158" average="5.00" min="1" max="5"/>
+    <media:statistics views="667027"/>
+   </media:community>
+  </media:group>
+ </entry>
+<entry>
+  <id>yt:video:xWkozeculPo</id>
+  <yt:videoId>xWkozeculPo</yt:videoId>
+  <yt:channelId>UC2Xd-TjJByJyK2w1zNwY0zQ</yt:channelId>
+  <title>Is Next.js 15 any good? &quot;use cache&quot; API first look</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=xWkozeculPo"/>
+  <author>
+   <name>Beyond Fireship</name>
+   <uri>https://www.youtube.com/channel/UC2Xd-TjJByJyK2w1zNwY0zQ</uri>
+  </author>
+  <published>2024-11-27T20:03:01+00:00</published>
+  <updated>2026-10-01T04:43:01+00:00</updated>
+  <media:group>
+   <media:title>Is Next.js 15 any good? &quot;use cache&quot; API first look</media:title>
+   <media:content url="https://www.youtube.com/v/xWkozeculPo?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i1.ytimg.com/vi/xWkozeculPo/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Sample description.</media:description>
+   <media:community>
+    <media:starRating count="6408" average="5.00" min="1" max="5"/>
+    <media:statistics views="168793"/>
+   </media:community>
+  </media:group>
+ </entry>
+<entry>
+  <id>yt:video:_pWA4rbzvIg</id>
+  <yt:videoId>_pWA4rbzvIg</yt:videoId>
+  <yt:channelId>UC2Xd-TjJByJyK2w1zNwY0zQ</yt:channelId>
+  <title>JavaScript performance is weird... Write scientifically faster code with benchmarking</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=_pWA4rbzvIg"/>
+  <author>
+   <name>Beyond Fireship</name>
+   <uri>https://www.youtube.com/channel/UC2Xd-TjJByJyK2w1zNwY0zQ</uri>
+  </author>
+  <updated>2026-11-29T12:03:48+00:00</updated>
+  <media:group>
+   <media:title>JavaScript performance is weird... Write scientifically faster code with benchmarking</media:title>
+   <media:content url="https://www.youtube.com/v/_pWA4rbzvIg?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i4.ytimg.com/vi/_pWA4rbzvIg/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Sample description.</media:description>
+   <media:community>
+    <media:starRating count="11150" average="5.00" min="1" max="5"/>
+    <media:statistics views="256746"/>
+   </media:community>
+  </media:group>
+ </entry>
+<entry>
+  <id>yt:video:8IHhvkaVqVE</id>
+  <yt:videoId>8IHhvkaVqVE</yt:videoId>
+  <yt:channelId>UC2Xd-TjJByJyK2w1zNwY0zQ</yt:channelId>
+  <title>Does Deno 2 really uncomplicate JavaScript?</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=8IHhvkaVqVE"/>
+  <author>
+   <name>Beyond Fireship</name>
+   <uri>https://www.youtube.com/channel/UC2Xd-TjJByJyK2w1zNwY0zQ</uri>
+  </author>
+  <published>2024-10-14T16:38:52</published>
+  <updated>2026-10-02T10:03:38+00:00</updated>
+  <media:group>
+   <media:title>Does Deno 2 really uncomplicate JavaScript?</media:title>
+   <media:content url="https://www.youtube.com/v/8IHhvkaVqVE?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i1.ytimg.com/vi/8IHhvkaVqVE/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Sample description.</media:description>
+   <media:community>
+    <media:starRating count="20477" average="5.00" min="1" max="5"/>
+    <media:statistics views="525347"/>
+   </media:community>
+  </media:group>
+ </entry>
+</feed>
