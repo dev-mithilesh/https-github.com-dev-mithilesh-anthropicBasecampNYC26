@@ -1,0 +1,426 @@
+{
+  "collector": "video",
+  "window": {
+    "start": "2026-12-15T20:24:22Z",
+    "end": "2026-12-16T20:24:22Z"
+  },
+  "window_defaulted": false,
+  "collector_summary": "The vetted channels covered DeepSeek's V4.1 Flash release, a Google DeepMind Gemini-assisted quantum memory result, an OpenAI Daybreak security-review customer story, ChatGPT's Skydive feature, and AI-driven hacking reaching government servers. Video lengths could not be verified from the sandbox, so duration_seconds is null for all items.",
+  "candidates_considered": 435,
+  "items": [
+    {
+      "story_key": "deepseek-v4-1-flash-release",
+      "topic": "DeepSeek V4.1 Flash release",
+      "title": "DeepSeek’s New AI: This Is Where It Gets Insane",
+      "summary": "Two Minute Papers covers DeepSeek's new V4.1 Flash 1214 model and links DeepSeek's API news post; the video has 161,909 views.",
+      "url": "https://www.youtube.com/watch?v=WsdgTvE8N4A",
+      "source": "YouTube",
+      "channel": "Two Minute Papers",
+      "subscribers": 1850000,
+      "subscribers_verified": true,
+      "views": 161909,
+      "duration_seconds": null,
+      "duration_verified": false,
+      "published_at": "2026-12-16T10:26:22Z",
+      "date_precision": "time",
+      "why_it_matters": "A new DeepSeek model release is a model-launch story for readers tracking open model progress.",
+      "score": 77,
+      "score_breakdown": {
+        "traction": 40,
+        "authority": 25,
+        "freshness": 12
+      },
+      "also_seen_at": [
+        "https://www.youtube.com/watch?v=RsK_2eLVZH8"
+      ]
+    },
+    {
+      "story_key": "google-deepmind-quantum-memory-gemini",
+      "topic": "Gemini-assisted quantum memory proof",
+      "title": "Proving passive 3D quantum memory with Gemini 4 and Lean",
+      "summary": "Google DeepMind's video describes Stanford physicist Patrick Hayden using Gemini models in Google Antigravity to finish a passive quantum memory proof in six weeks; it has 149,011 views.",
+      "url": "https://www.youtube.com/watch?v=gDcIGyv1BKI",
+      "source": "YouTube",
+      "channel": "Google DeepMind",
+      "subscribers": 958000,
+      "subscribers_verified": true,
+      "views": 149011,
+      "duration_seconds": null,
+      "duration_verified": false,
+      "published_at": "2026-12-16T10:28:33Z",
+      "date_precision": "time",
+      "why_it_matters": "Shows AI models being used as research tools for a hard physics problem, according to the video description.",
+      "score": 72,
+      "score_breakdown": {
+        "traction": 40,
+        "authority": 20,
+        "freshness": 12
+      },
+      "also_seen_at": []
+    },
+    {
+      "story_key": "openai-daybreak-brex-security-reviews",
+      "topic": "OpenAI Daybreak at Brex",
+      "title": "How Brex is testing OpenAI Daybreak to speed up security reviews",
+      "summary": "OpenAI's customer story video has Brex's Head of Trust explain testing OpenAI Daybreak to speed up application security reviews, with fewer false alarms; engineers still decide which findings need a fix. It has 5,259 views.",
+      "url": "https://www.youtube.com/watch?v=QVjQIHkpx1I",
+      "source": "YouTube",
+      "channel": "OpenAI",
+      "subscribers": 2190000,
+      "subscribers_verified": true,
+      "views": 5259,
+      "duration_seconds": null,
+      "duration_verified": false,
+      "published_at": "2026-12-16T16:37:59Z",
+      "date_precision": "time",
+      "why_it_matters": "Gives a concrete enterprise example of an AI tool used inside a security review workflow.",
+      "score": 67,
+      "score_breakdown": {
+        "traction": 20,
+        "authority": 30,
+        "freshness": 17
+      },
+      "also_seen_at": []
+    },
+    {
+      "story_key": "openai-skydive-launch",
+      "topic": "ChatGPT Skydive",
+      "title": "ChatGPT Just Changed How I Use My Computer",
+      "summary": "Matt Wolfe says ChatGPT has changed how he uses his computer and that Skydive blew him away; the description links the Skydive announcement. It has 1,511 views.",
+      "url": "https://www.youtube.com/watch?v=LMPo_oh-T1U",
+      "source": "YouTube",
+      "channel": "Matt Wolfe",
+      "subscribers": 1040000,
+      "subscribers_verified": true,
+      "views": 1511,
+      "duration_seconds": null,
+      "duration_verified": false,
+      "published_at": "2026-12-16T19:58:28Z",
+      "date_precision": "time",
+      "why_it_matters": "A hands-on reaction to Skydive, a ChatGPT feature the description links to an official announcement.",
+      "score": 65,
+      "score_breakdown": {
+        "traction": 20,
+        "authority": 25,
+        "freshness": 20
+      },
+      "also_seen_at": []
+    },
+    {
+      "story_key": "ai-hacking-second-wave-government-servers",
+      "topic": "AI hacking second wave",
+      "title": "AI Keeps Getting Better At Hacking. Amazon May Have Found A Fix.",
+      "summary": "Nate B Jones discusses a second wave of AI cyberattacks, saying AI hacking reached 81 US government servers in under 13 hours and that Reuters reports it reached NASA; he argues formal verification may help. It has 14,365 views.",
+      "url": "https://www.youtube.com/watch?v=YJRg0mnzS8k",
+      "source": "YouTube",
+      "channel": "AI News & Strategy Daily | Nate B Jones",
+      "subscribers": 332000,
+      "subscribers_verified": true,
+      "views": 14365,
+      "duration_seconds": null,
+      "duration_verified": false,
+      "published_at": "2026-12-16T15:00:10Z",
+      "date_precision": "time",
+      "why_it_matters": "Covers AI-driven cyberattacks and what they mean for software users depend on but do not control.",
+      "score": 60,
+      "score_breakdown": {
+        "traction": 30,
+        "authority": 15,
+        "freshness": 15
+      },
+      "also_seen_at": []
+    }
+  ],
+  "dropped": [
+    {
+      "title": "What could AI help us discover?",
+      "url": "https://www.youtube.com/shorts/1I5ty4lQl2c",
+      "reason": "short_video"
+    },
+    {
+      "title": "How Brex is testing OpenAI Daybreak for security reviews",
+      "url": "https://www.youtube.com/shorts/qGPcbMvx6ew",
+      "reason": "short_video"
+    },
+    {
+      "title": "OpenAI's Skydive Just Changed AI Forever OpenAI's Skydive Just Changed AI Forever",
+      "url": "https://www.youtube.com/watch?v=uvo91vHjwg4",
+      "reason": "livestream"
+    },
+    {
+      "title": "Let's See What AI Can Do Today",
+      "url": "https://www.youtube.com/watch?v=QOscc5DLlRQ",
+      "reason": "livestream"
+    },
+    {
+      "title": "Why the Flamingo Disappears When You Pause This Video",
+      "url": "https://www.youtube.com/shorts/VSCq90fHqTw",
+      "reason": "short_video"
+    },
+    {
+      "title": "How Baku Lets AI Agents Use Blender Without a Screen",
+      "url": "https://www.youtube.com/shorts/3RYwYFE9U_I",
+      "reason": "short_video"
+    },
+    {
+      "title": "You NEED to Stop Using One LLM for All Your AI Coding",
+      "url": "https://www.youtube.com/shorts/iUk8zzzqHkU",
+      "reason": "short_video"
+    },
+    {
+      "title": "Why Distributed Systems Crash Under Load (The Microsoft Bug) - Computerphile",
+      "url": "https://www.youtube.com/watch?v=ePvpdsQUFqQ",
+      "reason": "not_ai_related"
+    },
+    {
+      "title": "Breaking down language barriers | Deutsche Telekom’s Julia Blankenheim",
+      "url": "https://www.youtube.com/watch?v=dh-zHx-YEYU",
+      "reason": "channel_cap"
+    },
+    {
+      "title": "Bringing intelligence into the network | Deutsche Telekom’s Kartik Sheth",
+      "url": "https://www.youtube.com/watch?v=M3dDhUOHmF4",
+      "reason": "channel_cap"
+    },
+    {
+      "title": "Making real-time translation feel natural | Deutsche Telekom’s Jakub Hermanek",
+      "url": "https://www.youtube.com/watch?v=8wvDmeVVdVY",
+      "reason": "channel_cap"
+    },
+    {
+      "title": "From ideas to working prototypes in hours | Deutsche Telekom’s Khaoula Ben Chabaane",
+      "url": "https://www.youtube.com/watch?v=JGBJpRMZ7iQ",
+      "reason": "channel_cap"
+    },
+    {
+      "title": "Build a track with audio & edit lyrics | How to with Lyria 4 (Ep. 1)",
+      "url": "https://www.youtube.com/watch?v=kqsnjxIbCTg",
+      "reason": "channel_cap"
+    },
+    {
+      "title": "How Deutsche Telekom is transforming telecommunications with OpenAI",
+      "url": "https://www.youtube.com/watch?v=AcJdHN6pkE8",
+      "reason": "channel_cap"
+    },
+    {
+      "title": "Edit stems & extend tracks | How to with Lyria 4 (Ep. 2)",
+      "url": "https://www.youtube.com/watch?v=a22ukUDFHgY",
+      "reason": "channel_cap"
+    },
+    {
+      "title": "Hands-on Gitar: An AI Code Verification Agent for Your CI — Taylor Luttrell-Williams, Sonar",
+      "url": "https://www.youtube.com/watch?v=d9EXwn1Eshs",
+      "reason": "channel_cap"
+    },
+    {
+      "title": "Open Source AI Just Got Scary Good",
+      "url": "https://www.youtube.com/watch?v=RsK_2eLVZH8",
+      "reason": "duplicate_topic"
+    },
+    {
+      "title": "Build Your First Kiro Crew App — Arundeep Nagaraj & Dan Kiuna, AWS",
+      "url": "https://www.youtube.com/watch?v=5jxA7FRxFso",
+      "reason": "below_top_5"
+    },
+    {
+      "title": "Everything AI Insiders Expect In 2027... It Will SHOCK The World",
+      "url": "https://www.youtube.com/watch?v=pFzJwXIfMDI",
+      "reason": "below_top_5"
+    },
+    {
+      "title": "Claude Code's Product Lead just open-sourced his Factory setup!",
+      "url": "https://www.youtube.com/watch?v=ZI-ptTg3tDE",
+      "reason": "below_top_5"
+    },
+    {
+      "title": "Why AI Agents Break in Production (And How to Make Them Unbreakable)",
+      "url": "https://www.youtube.com/watch?v=doT2Ngir3KA",
+      "reason": "below_top_5"
+    }
+  ],
+  "dropped_counts": {
+    "outside_window": 409,
+    "short_video": 5,
+    "livestream": 2,
+    "not_ai_related": 1,
+    "channel_cap": 8,
+    "duplicate_topic": 1,
+    "below_top_5": 4
+  },
+  "sources_checked": [
+    {
+      "source": "Anthropic",
+      "status": "ok",
+      "items_in_window": 1,
+      "note": ""
+    },
+    {
+      "source": "OpenAI",
+      "status": "ok",
+      "items_in_window": 7,
+      "note": ""
+    },
+    {
+      "source": "Google DeepMind",
+      "status": "ok",
+      "items_in_window": 3,
+      "note": ""
+    },
+    {
+      "source": "Microsoft Research",
+      "status": "empty",
+      "items_in_window": 0,
+      "note": "no videos in window"
+    },
+    {
+      "source": "AI Explained",
+      "status": "empty",
+      "items_in_window": 0,
+      "note": "no videos in window"
+    },
+    {
+      "source": "TheAIGRID",
+      "status": "ok",
+      "items_in_window": 1,
+      "note": ""
+    },
+    {
+      "source": "MattVidPro",
+      "status": "empty",
+      "items_in_window": 0,
+      "note": "no videos in window"
+    },
+    {
+      "source": "Matt Wolfe",
+      "status": "ok",
+      "items_in_window": 2,
+      "note": ""
+    },
+    {
+      "source": "Wes Roth",
+      "status": "empty",
+      "items_in_window": 0,
+      "note": "no videos in window"
+    },
+    {
+      "source": "Matthew Berman",
+      "status": "ok",
+      "items_in_window": 3,
+      "note": ""
+    },
+    {
+      "source": "bycloud",
+      "status": "empty",
+      "items_in_window": 0,
+      "note": "no videos in window"
+    },
+    {
+      "source": "AI Revolution",
+      "status": "ok",
+      "items_in_window": 1,
+      "note": ""
+    },
+    {
+      "source": "AI Search",
+      "status": "empty",
+      "items_in_window": 0,
+      "note": "no videos in window"
+    },
+    {
+      "source": "The AI Advantage",
+      "status": "empty",
+      "items_in_window": 0,
+      "note": "no videos in window"
+    },
+    {
+      "source": "All About AI",
+      "status": "empty",
+      "items_in_window": 0,
+      "note": "no videos in window"
+    },
+    {
+      "source": "AI News & Strategy Daily | Nate B Jones",
+      "status": "ok",
+      "items_in_window": 1,
+      "note": ""
+    },
+    {
+      "source": "The Rundown AI",
+      "status": "empty",
+      "items_in_window": 0,
+      "note": "no videos in window"
+    },
+    {
+      "source": "AICodeKing",
+      "status": "ok",
+      "items_in_window": 1,
+      "note": ""
+    },
+    {
+      "source": "Cole Medin",
+      "status": "ok",
+      "items_in_window": 2,
+      "note": ""
+    },
+    {
+      "source": "Sam Witteveen",
+      "status": "empty",
+      "items_in_window": 0,
+      "note": "no videos in window"
+    },
+    {
+      "source": "AI Jason",
+      "status": "empty",
+      "items_in_window": 0,
+      "note": "no videos in window"
+    },
+    {
+      "source": "IndyDevDan",
+      "status": "empty",
+      "items_in_window": 0,
+      "note": "no videos in window"
+    },
+    {
+      "source": "Two Minute Papers",
+      "status": "ok",
+      "items_in_window": 1,
+      "note": ""
+    },
+    {
+      "source": "Yannic Kilcher",
+      "status": "empty",
+      "items_in_window": 0,
+      "note": "no videos in window"
+    },
+    {
+      "source": "Computerphile",
+      "status": "ok",
+      "items_in_window": 1,
+      "note": ""
+    },
+    {
+      "source": "Andrej Karpathy",
+      "status": "empty",
+      "items_in_window": 0,
+      "note": "no videos in window"
+    },
+    {
+      "source": "Machine Learning Street Talk",
+      "status": "empty",
+      "items_in_window": 0,
+      "note": "no videos in window"
+    },
+    {
+      "source": "Dwarkesh Patel",
+      "status": "empty",
+      "items_in_window": 0,
+      "note": "no videos in window"
+    },
+    {
+      "source": "AI Engineer",
+      "status": "ok",
+      "items_in_window": 2,
+      "note": ""
+    }
+  ]
+}

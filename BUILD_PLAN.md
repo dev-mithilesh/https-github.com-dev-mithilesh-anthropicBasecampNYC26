@@ -164,6 +164,7 @@ Every collector follows the same method. The Social Media Collector is the **fir
 | Social Media (`social_media`) | Gio | Beta: prototype and reference | Haiku 5.5, medium, reasoning | Hacker News, Lobsters, Anthropic News, Claude Blog, Claude Platform release notes, Claude Code releases, web search for X, Reddit and LinkedIn chatter | At most 2 Anthropic items; the best official Anthropic item keeps a reserved slot |
 | GPU Pricing (`gpu_pricing`) | Gio | Planned (`collectors/plans/gpu_pricing.md`) | Haiku 5.5, medium, reasoning | Retail cards with 16 to 32 GB of VRAM via web search and retailer pages (optional Best Buy API); cloud GPU prices from AWS price files and What's New, the SkyPilot catalog and Vast.ai | At least 2 of 5 items retail |
 | Stocks (`stocks`) | Mithilesh | Skill in progress (`skills/stocks-collector/`); needs a `collectors/stocks.py` spec and a `registry.py` entry to join the roster | | | |
+| Video (`video`) | Kevin | Beta: live run and coordinator test passing | Haiku 5.5, medium, reasoning | 29 vetted AI YouTube channels via RSS (independent news, research explainers, tool reviewers, 4 official labs), with descriptions; subscriber counts from channel pages | At most 1 item per channel; Shorts, livestreams and off-topic videos dropped; lengths unverified in the cloud sandbox (YouTube bot check) |
 | News | open | Not started | | | |
 | AI announcements | open | Not started | | | |
 | Swarmmaster | Gio | Beta: scaffold running | Opus 5.5, medium | Collectors only | Checks at most 5 items per collector |
