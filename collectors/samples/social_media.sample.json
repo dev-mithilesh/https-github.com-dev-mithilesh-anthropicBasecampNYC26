@@ -1,0 +1,92 @@
+{
+  "collector": "social_media",
+  "window": {"start": "2026-12-15T19:42:18Z", "end": "2026-12-16T19:42:18Z"},
+  "collector_summary": "The AI community spent this window on Google's Gemini Titanium cyber-defense post, Gemini Decision 2, a US states lawsuit against OpenAI, Anthropic and Google, and a Google FTC settlement over AI Mode. Anthropic published its 'Claude's Constitution' page, a December Economic Index report, a Model Hardware Standard expansion with Arm, and Claude Code v2.1.349 in the window.",
+  "candidates_considered": 25,
+  "items": [
+    {
+      "title": "Claude's Constitution",
+      "summary": "Anthropic published its 'Claude's Constitution' page, which drew discussion on Hacker News.",
+      "url": "https://www.anthropic.com/constitution",
+      "source": "Hacker News",
+      "published_at": "2026-12-16T18:42:37Z",
+      "date_precision": "time",
+      "engagement": {"points": 17, "comments": 16},
+      "anthropic": true,
+      "status": "Confirmed",
+      "why_it_matters": "It is a primary Anthropic document describing how Claude is meant to behave.",
+      "score": 91,
+      "score_breakdown": {"relevance": 30, "authority": 25, "discussion": 6, "breaking": 20, "anthropic": 10},
+      "also_seen_at": ["https://news.ycombinator.com/item?id=50923923"]
+    },
+    {
+      "title": "Anthropic Economic Index report: Undercurrents",
+      "summary": "Anthropic published its December 2026 Economic Index report, titled Undercurrents.",
+      "url": "https://www.anthropic.com/research/economic-index-december-2026-report",
+      "source": "Hacker News",
+      "published_at": "2026-12-16T18:13:35Z",
+      "date_precision": "time",
+      "engagement": {"points": 14, "comments": 13},
+      "anthropic": true,
+      "status": "Confirmed",
+      "why_it_matters": "It is new Anthropic research on how AI is affecting the economy.",
+      "score": 91,
+      "score_breakdown": {"relevance": 30, "authority": 25, "discussion": 6, "breaking": 20, "anthropic": 10},
+      "also_seen_at": ["https://news.ycombinator.com/item?id=50923471"]
+    },
+    {
+      "title": "Advancing the Model Hardware Standard with Arm",
+      "summary": "Anthropic says it is working with Arm and HHMI Janelia to expand the physical devices AI agents can operate through the Model Hardware Standard.",
+      "url": "https://www.anthropic.com/news/model-hardware-standard-arm",
+      "source": "Anthropic News",
+      "published_at": "2026-12-16T16:00:13Z",
+      "date_precision": "time",
+      "engagement": {"points": 8, "comments": 2},
+      "anthropic": true,
+      "status": "Confirmed",
+      "why_it_matters": "It widens the range of hardware that AI agents can control through a shared standard.",
+      "score": 87,
+      "score_breakdown": {"relevance": 30, "authority": 25, "discussion": 2, "breaking": 20, "anthropic": 10},
+      "also_seen_at": ["https://news.ycombinator.com/item?id=50921499"]
+    },
+    {
+      "title": "Claude Code v2.1.349 release",
+      "summary": "Claude Code v2.1.349 adds opt-in MCP server event subscriptions, a built-in Claude Platform docs plugin, and a CLAUDE_CODE_WEB_SEARCH_MODEL setting, along with several fixes.",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.349",
+      "source": "Claude Code Releases",
+      "published_at": "2026-12-16T18:15:07Z",
+      "date_precision": "time",
+      "engagement": null,
+      "anthropic": true,
+      "status": "Confirmed",
+      "why_it_matters": "Developers using Claude Code get new MCP and docs-search features in this release.",
+      "score": 85,
+      "score_breakdown": {"relevance": 30, "authority": 25, "discussion": 0, "breaking": 20, "anthropic": 10},
+      "also_seen_at": []
+    },
+    {
+      "title": "Google's Gemini Titanium frontier cyber-defense post",
+      "summary": "Google published a blog post on Gemini Titanium for frontier cyber defense, which drew about 489 Hacker News points and 230 comments.",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+      "source": "Hacker News",
+      "published_at": "2026-12-16T16:03:28Z",
+      "date_precision": "time",
+      "engagement": {"points": 489, "comments": 230},
+      "anthropic": false,
+      "status": "Confirmed",
+      "why_it_matters": "It is a major frontier model launch aimed at cyber defense, and it is the biggest AI discussion in the window.",
+      "score": 80,
+      "score_breakdown": {"relevance": 30, "authority": 20, "discussion": 10, "breaking": 20, "anthropic": 0},
+      "also_seen_at": ["https://news.ycombinator.com/item?id=50921547"]
+    }
+  ],
+  "sources_checked": [
+    {"source": "Hacker News", "status": "ok", "items_in_window": null, "note": "Algolia search_by_date with a created_at window, 7 queries (AI, LLM, OpenAI, AI agents, AI model, Gemini, Claude) plus Anthropic from an earlier run, merged by objectID. Count not tallied; many hits were not about AI. Reddit, X and FT links appear as HN items and were not scraped."},
+    {"source": "Lobsters", "status": "ok", "items_in_window": 4, "note": "Four AI-tagged items fell in the window, all with low scores (1 to 10), none in the top 5."},
+    {"source": "Anthropic News", "status": "ok", "items_in_window": 3, "note": "Read via curl because web_fetch refused the URL. Dec 16 Arm item plus Dec 15 items on a Russia recruitment operation report and policy principles for embedded evaluators. Dates are day-level except where HN gave a time."},
+    {"source": "Claude Blog", "status": "ok", "items_in_window": 7, "note": "Read via curl because web_fetch refused the URL. Five Dec 16 posts and two Dec 15 posts. Dates are day-level. None were scored above the top 5 cutoff, so they are not in items."},
+    {"source": "Claude Platform Release Notes", "status": "failed", "items_in_window": 0, "note": "Read via curl because web_fetch refused the URL. Dated headings for Dec 16 and Dec 15, 2026 appeared, but the entry text was not retrieved, so any API changes in the window are unchecked."},
+    {"source": "Claude Code Releases", "status": "ok", "items_in_window": 2, "note": "v2.1.348 (2026-12-15T20:07:02Z) and v2.1.349 (2026-12-16T18:15:07Z). v2.1.349 is in items; v2.1.348 scored below the cutoff."},
+    {"source": "Web search", "status": "empty", "items_in_window": 0, "note": "Two queries (AI news today, Anthropic Claude announcement). Results were undated, outside the window (e.g. a Cloudflare deal announced Dec 14), or pages whose dates could not be confirmed inside the window. Nothing kept. X, Reddit and LinkedIn were not scraped."}
+  ]
+}
