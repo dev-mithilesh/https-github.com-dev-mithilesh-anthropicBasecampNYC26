@@ -21,6 +21,7 @@ import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urlparse
 
 TITLE = "AI News Swarm"
 
@@ -90,6 +91,26 @@ def anchor(collector: str, story_key: str) -> str:
     return f"{collector}--{story_key}" if story_key else ""
 
 
+def domain(u) -> str:
+    host = urlparse((u or "").strip()).netloc.lower()
+    return host[4:] if host.startswith("www.") else host
+
+
+def citation(it: dict) -> str:
+    """Source citation for every item: who published it, a link to it, and who else reported the story."""
+    url = (it.get("url") or "").strip()
+    if not url.lower().startswith(("http://", "https://")):
+        return '<p class="cite">Source: <span class="muted">no link was given for this item</span></p>'
+    name = it.get("source") or domain(url)
+    cite = (f'<p class="cite">Source: <a href="{safe_url(url)}" target="_blank" rel="noopener noreferrer">{esc(name)}</a>'
+            f' <span class="mono small muted">{esc(domain(url))}</span>')
+    others = [u for u in (it.get("also_seen_at") or []) if str(u).lower().startswith(("http://", "https://"))]
+    if others:
+        cite += "; also reported by " + ", ".join(
+            f'<a href="{safe_url(u)}" target="_blank" rel="noopener noreferrer">{esc(domain(u))}</a>' for u in others)
+    return cite + "</p>"
+
+
 def item_card(it: dict, collector: str, idp: str = "") -> str:
     """idp prefixes the card id; demo.html holds every run in one page, so ids need the run id."""
     chips = []
@@ -113,11 +134,7 @@ def item_card(it: dict, collector: str, idp: str = "") -> str:
         old = f'{esc(it.get("old_price"))} &rarr; ' if it.get("old_price") is not None else ""
         pct = f' ({esc(it.get("change_pct"))}%)' if it.get("change_pct") is not None else ""
         price = f'<p class="price mono">{old}{esc(it.get("new_price"))} {esc(it.get("currency") or "")}{pct}</p>'
-    also = it.get("also_seen_at") or []
-    also_html = ""
-    if also:
-        links = " ".join(f'<a href="{safe_url(u)}" target="_blank" rel="noopener noreferrer">[{i}]</a>' for i, u in enumerate(also, 1))
-        also_html = f'<p class="also">Also seen at {links}</p>'
+    also_html = citation(it)
     score = it.get("score")
     return f"""
 <article class="card" id="{esc(idp + anchor(collector, it.get('story_key') or ''))}">
@@ -131,6 +148,73 @@ def item_card(it: dict, collector: str, idp: str = "") -> str:
   <div class="chips">{''.join(chips)}<span class="chip mono key">{esc(it.get('story_key'))}</span></div>
   {also_html}
 </article>"""
+
+
+# What every run is checked against (BUILD_PLAN section 7). Shown on each run's Checks tab.
+CHECKS_EXPLAINED = [
+    ("At most 5 items per collector", "Swarmmaster and run_swarm.py",
+     "The Swarmmaster asks a collector once to cut a longer list, then truncates; run_swarm.py re-counts every file and report section."),
+    ("Full pass of every source", "run_swarm.py (from each collector's spec)",
+     "Every required source must appear in the collector's sources_checked list as ok, empty or failed."),
+    ("No duplicate stories", "run_swarm.py and the Swarmmaster",
+     "Inside a collector, two items may not share a story_key or a link. Across collectors, the Swarmmaster removes a story two collectors both found. Similar titles only warn."),
+    ("Every item usable and in the window", "run_swarm.py",
+     "Each item needs a link, a story_key and a published date that is not before the window start."),
+    ("Lane rules", "run_swarm.py (from each collector's spec)",
+     "Social Media: at most 2 Anthropic items. GPU Pricing: at least 2 retail-card items."),
+    ("Summary present", "run_swarm.py", "Each collector returns its own short summary."),
+    ("Report present", "run_swarm.py", "No report.json from the Swarmmaster means nothing is published and the window stays put."),
+    ("Window only moves on success", "run_swarm.py",
+     "The next run starts where the last fully passing run ended, so a failed run's window is retried, never skipped."),
+    ("Nothing invented, nothing worked around", "Every collector's skill",
+     "Every item cites the source it was read from in that run; sites that block automated requests are skipped and reported, never bypassed."),
+]
+
+
+def hours_between(a: str, b: str):
+    try:
+        t0 = datetime.fromisoformat(a.replace("Z", "+00:00"))
+        t1 = datetime.fromisoformat(b.replace("Z", "+00:00"))
+        return round((t1 - t0).total_seconds() / 3600, 1)
+    except Exception:
+        return None
+
+
+def run_settings(run: dict, window: dict, guidance: str) -> str:
+    """The parameters this run used. Runs saved before params existed show what can be derived."""
+    p = run.get("params") or {}
+    hrs = hours_between(window.get("start", ""), window.get("end", ""))
+    mode = p.get("window_mode") or ("since the last successful run; the first run and manual runs cover the last 24 hours"
+                                    if hrs else "")
+    rows = [("Window", f'{nice_time(window.get("start", ""))} to {nice_time(window.get("end", ""))}'
+                       + (f" ({hrs:g} hours)" if hrs is not None else "")),
+            ("How the window was chosen", mode),
+            ("Guidance", guidance or "none: general AI news"),
+            ("Run by", p.get("run_by") or "hand (python swarm/run_swarm.py); there is no schedule")]
+    if p.get("swarmmaster_model"):
+        m = p["swarmmaster_model"]
+        rows.append(("Swarmmaster", f'{m.get("id")}, {m.get("effort")} effort; calls every collector in parallel with the same window'))
+    for key, c in (p.get("collectors") or {}).items():
+        m = c.get("model") or {}
+        bits = [f'{m.get("id")}, {m.get("effort")} effort']
+        if c.get("required_sources"):
+            bits.append("full pass of " + ", ".join(c["required_sources"]))
+        if c.get("max_anthropic_items") is not None:
+            bits.append(f'at most {c["max_anthropic_items"]} Anthropic items')
+        for field, rule in (c.get("min_items_where") or {}).items():
+            bits.append(f"at least {rule[2]} {field} items")
+        rows.append((label(key, c.get("name")), "; ".join(bits)))
+    if not p:
+        rows.append(("Collectors", "Haiku 5.5, medium effort, each returning at most 5 items (per-collector details are saved with newer runs)"))
+    rows.append(("Published to", "the gh-pages branch of the repo (GitHub Pages); every run is kept"))
+    body = "".join(f"<tr><td>{esc(k)}</td><td>{esc(v)}</td></tr>" for k, v in rows if v)
+    return f'<h4>Run settings</h4><table class="checks settings"><tbody>{body}</tbody></table>'
+
+
+def checks_explained(run: dict) -> str:
+    body = "".join(f"<tr><td>{esc(n)}</td><td>{esc(w)}</td><td>{esc(d)}</td></tr>" for n, w, d in CHECKS_EXPLAINED)
+    return (f'<h4>Checks every run goes through</h4><table class="checks"><thead><tr><th>Check</th><th>Where</th>'
+            f'<th>What it means</th></tr></thead><tbody>{body}</tbody></table>')
 
 
 def run_body(run: dict, idp: str = "") -> str:
@@ -184,9 +268,11 @@ def run_body(run: dict, idp: str = "") -> str:
     dup_html = "".join(f'<li><span class="mono">{esc(d.get("story_key"))}</span>: kept in {esc(label(d.get("kept_in", "")))}, '
                        f'removed from {esc(label(d.get("removed_from", "")))}</li>' for d in dups)
     tabs.append('<button class="tab" data-tab="checks">Checks</button>')
-    panels.append(f'<section class="panel" data-panel="checks"><table class="checks"><thead><tr><th>Collector</th>'
+    panels.append(f'<section class="panel" data-panel="checks">'
+                  f'<h4>Results for this run</h4><table class="checks"><thead><tr><th>Collector</th>'
                   f'<th>Items received</th><th>Within 5</th><th>Action</th></tr></thead><tbody>{"".join(rows)}</tbody></table>'
                   f'<h4>Duplicates removed across collectors</h4><ul class="dups">{dup_html or "<li>None</li>"}</ul>'
+                  f'{run_settings(run, window, guidance)}{checks_explained(run)}'
                   f'<p class="mono small">Session {esc(run.get("session_id"))}</p></section>')
 
     guide = f'<span class="guidance">Guidance: {esc(guidance)}</span>' if guidance else '<span class="guidance muted">No guidance: general AI news</span>'
@@ -307,6 +393,8 @@ table.checks{width:100%;border-collapse:collapse;background:var(--panel);border-
 .checks td.ok{color:var(--ok)}.checks td.bad{color:var(--bad)}.dups{color:var(--muted)}
 .empty{color:var(--muted)}footer{margin-top:40px;color:var(--muted)}
 @media(max-width:860px){.sidebar{position:static;width:auto;border-right:0;border-bottom:1px solid var(--line)}main{margin-left:0;padding:16px}}
+.cite{font-size:13px;color:var(--muted);margin-top:8px}.cite a{color:var(--a2)}
+.panel h4{margin:22px 0 8px;color:#d6d9ff}.settings td:first-child{width:230px;color:var(--muted)}
 .tab.dim{opacity:.62}.count.off{background:rgba(154,160,199,.14);color:var(--muted)}
 .arch-btn{display:block;width:100%;margin:0 0 20px;padding:9px 12px;border-radius:10px;cursor:pointer;color:var(--text);
 font-size:13.5px;border:1px solid rgba(139,92,246,.6);background:linear-gradient(90deg,rgba(139,92,246,.22),rgba(34,211,238,.12))}

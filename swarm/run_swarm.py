@@ -210,10 +210,13 @@ def main() -> None:
     last = all_state.get("_swarmmaster", {}).get("last_window_end")
     if args.hours is not None:
         start = end - timedelta(hours=args.hours)
+        window_mode = f"manual: the last {args.hours:g} hours (--hours)"
     elif last:
         start = datetime.fromisoformat(last.replace("Z", "+00:00"))
+        window_mode = f"since the last successful run, which ended {last}"
     else:
         start = end - timedelta(hours=24)
+        window_mode = "first run: the last 24 hours"
     run_id = end.strftime("%Y%m%dT%H%MZ")
     print(f"\nRun {run_id}: window {rc.iso_z(start)} to {rc.iso_z(end)}; guidance: {guidance or '(none)'}")
 
@@ -242,7 +245,15 @@ def main() -> None:
               "client_checks": checks,
               # Every registered collector, so the site can show a tab for ones not in this run.
               "roster": {k: {"name": s["name"], "status": s.get("status", ""), "in_run": k in collectors}
-                         for k, s in registry.load_specs().items()}}
+                         for k, s in registry.load_specs().items()},
+              # The settings this run used, shown on the site's Checks tab.
+              "params": {"window_mode": window_mode, "run_by": "hand (python swarm/run_swarm.py); there is no schedule",
+                         "swarmmaster_model": swarmmaster.SPEC["model"],
+                         "collectors": {k: {"name": c["spec"]["name"], "model": c["spec"]["model"],
+                                            "required_sources": c["spec"].get("required_sources", []),
+                                            "max_anthropic_items": c["spec"].get("max_anthropic_items"),
+                                            "min_items_where": c["spec"].get("min_items_where") or {}}
+                                        for k, c in collectors.items()}}}
     (out_dir / "run.json").write_text(json.dumps(record, indent=2))
 
     if all(c["passed"] for c in checks.values()):
