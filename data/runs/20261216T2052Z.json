@@ -1,0 +1,1417 @@
+{
+  "run_id": "20261216T2052Z",
+  "created_at": "2026-12-16T20:52:53Z",
+  "window": {
+    "start": "2026-12-15T20:52:53Z",
+    "end": "2026-12-16T20:52:53Z"
+  },
+  "guidance": "",
+  "session_id": "sesn_01Fxgm3XyZzgUmXWRhiZBsM2",
+  "report": {
+    "window": {
+      "start": "2026-12-15T20:52:53Z",
+      "end": "2026-12-16T20:52:53Z"
+    },
+    "guidance": "",
+    "headline_summary": "Google dominated the window with Gemini Titanium, a frontier cyber-defense model limited to vetted partners, plus the Gemini Decision 2 launch and a reported $1B FTC settlement over AI Mode in schools. Legal and policy pressure rose, with US states reportedly suing OpenAI, Anthropic and Google over 'ultrahazardous' AI and Anthropic publishing principles for embedding independent evaluators in frontier labs. In markets, Jabil jumped 20.3% on AI-driven results, Cerebras rose 18.0% on a Susquehanna initiation, and memory stocks rallied despite falling NAND spot prices. Video coverage centered on DeepSeek V4.1 Flash 1214, OpenAI's Skydive computer agent and DeepMind's Gemini-assisted quantum memory proof.",
+    "top_stories": [
+      {
+        "story_key": "google-gemini-titanium-frontier-cyber-defense",
+        "title": "Google introduces Gemini Titanium for frontier cyber defense",
+        "summary": "Google published an announcement introducing Gemini Titanium, aimed at frontier cyber defense, and it drew 546 points on Hacker News.",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+        "collector": "social_media",
+        "score": 85,
+        "why_it_matters": "A frontier cyber-defense model gated to vetted partners, the most discussed launch of the window and also reported by the News Collector."
+      },
+      {
+        "story_key": "jabil-q1-beat-raise",
+        "title": "Jabil jumps 20.3% after Q1 beat and raised FY2027 outlook",
+        "summary": "Jabil (JBL) closed at 285.82 USD on 2026-12-16, up 20.3% on the day, after beating fiscal Q1 estimates and raising its FY2027 revenue outlook to about $50.4B. Reports say AI revenue rose sharply and now makes up more than half of sales. Premarket reports had the stock up roughly 12-19% before the open.",
+        "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64225618/jabil-stock-jumps-on-q1-earnings-beat-raised-guidance",
+        "collector": "stocks",
+        "score": 88,
+        "why_it_matters": "The largest AI-linked stock move of the window, driven by AI server revenue now over half of sales."
+      },
+      {
+        "story_key": "google-ftc-ai-mode-settlement",
+        "title": "Google to pay $1B and let schools opt out of AI Mode in FTC settlement",
+        "summary": "Reuters reports Google agreed to a settlement with the FTC that includes a $1 billion payment and lets schools opt out of AI Mode.",
+        "url": "https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/",
+        "collector": "social_media",
+        "score": 85,
+        "why_it_matters": "A major regulatory settlement over an AI product; the collector marks it unverified because the Reuters source could not be read."
+      },
+      {
+        "story_key": "deepseek-v4-1-flash-1214-release",
+        "title": "DeepSeek V4.1 Flash 1214 release (Two Minute Papers)",
+        "summary": "Two Minute Papers covers DeepSeek's new V4.1 Flash 1214 model, and its description links DeepSeek's API news post and several X posts about the release. Matthew Berman's video on the same release is also listed in also_seen_at.",
+        "url": "https://www.youtube.com/watch?v=WsdgTvE8N4A",
+        "collector": "video",
+        "score": 76,
+        "why_it_matters": "The most watched AI video topic of the window; note the News Collector dates the release itself to before the window start."
+      },
+      {
+        "story_key": "google-gemini-decision-2",
+        "title": "Google launches Gemini Decision 2, a frontier decision model",
+        "summary": "Google published its Gemini Decision 2 announcement, describing it as a frontier decision model.",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+        "collector": "social_media",
+        "score": 75,
+        "why_it_matters": "A second Google frontier model launch in the same window, widely discussed."
+      }
+    ],
+    "sections": [
+      {
+        "collector": "social_media",
+        "name": "Social Media Collector",
+        "status": "ok",
+        "collector_summary": "The AI community's main talk in this window was Google's Gemini news: Gemini Decision 2 and Gemini Titanium for frontier cyber defense, plus a reported $1B Google settlement with the FTC over AI Mode. Also drawing attention were a lawsuit by US states against OpenAI, Anthropic and Google. Anthropic's official in-window announcements were the Model Hardware Standard work with Arm (Dec 16), a policy paper on embedding independent evaluators (Dec 15) and a report on Claude used in a Russian recruitment operation (Dec 15); the Arm item is the one kept. The Anthropic Economic Index report was excluded because its page metadata dates it to Dec 15 00:00Z, before the window starts.",
+        "items": [
+          {
+            "story_key": "google-gemini-titanium-frontier-cyber-defense",
+            "title": "Google introduces Gemini Titanium for frontier cyber defense",
+            "summary": "Google published an announcement introducing Gemini Titanium, aimed at frontier cyber defense, and it drew 546 points on Hacker News.",
+            "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+            "source": "Hacker News",
+            "published_at": "2026-12-16T16:00:00Z",
+            "date_precision": "time",
+            "engagement": {
+              "points": 546,
+              "comments": 253
+            },
+            "anthropic": false,
+            "status": "Confirmed",
+            "why_it_matters": "A major lab is positioning a new Gemini model around security defense, a topic with direct policy and industry consequences.",
+            "score": 85,
+            "score_breakdown": {
+              "relevance": 30,
+              "authority": 25,
+              "discussion": 10,
+              "breaking": 20,
+              "anthropic": 0
+            },
+            "also_seen_at": [
+              "https://news.ycombinator.com/item?id=50921547"
+            ]
+          },
+          {
+            "story_key": "google-ftc-ai-mode-settlement",
+            "title": "Google to pay $1B and let schools opt out of AI Mode in FTC settlement",
+            "summary": "Reuters reports Google agreed to a settlement with the FTC that includes a $1 billion payment and lets schools opt out of AI Mode.",
+            "url": "https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/",
+            "source": "Hacker News",
+            "published_at": "2026-12-16T15:54:59Z",
+            "date_precision": "time",
+            "engagement": {
+              "points": 451,
+              "comments": 180
+            },
+            "anthropic": false,
+            "status": "Unverified",
+            "why_it_matters": "A regulatory settlement covering a major AI search feature sets a concrete precedent for how AI products are regulated.",
+            "score": 85,
+            "score_breakdown": {
+              "relevance": 30,
+              "authority": 25,
+              "discussion": 10,
+              "breaking": 20,
+              "anthropic": 0
+            },
+            "also_seen_at": [
+              "https://news.ycombinator.com/item?id=50921426"
+            ]
+          },
+          {
+            "story_key": "google-gemini-decision-2",
+            "title": "Google launches Gemini Decision 2, a frontier decision model",
+            "summary": "Google published its Gemini Decision 2 announcement, describing it as a frontier decision model.",
+            "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+            "source": "Hacker News",
+            "published_at": "2026-12-15T21:00:00Z",
+            "date_precision": "time",
+            "engagement": {
+              "points": 600,
+              "comments": 175
+            },
+            "anthropic": false,
+            "status": "Confirmed",
+            "why_it_matters": "A new frontier model release from a major lab is the kind of launch AI-focused readers track closely.",
+            "score": 75,
+            "score_breakdown": {
+              "relevance": 30,
+              "authority": 25,
+              "discussion": 10,
+              "breaking": 10,
+              "anthropic": 0
+            },
+            "also_seen_at": [
+              "https://news.ycombinator.com/item?id=50911482"
+            ]
+          },
+          {
+            "story_key": "anthropic-arm-model-hardware-standard",
+            "title": "Anthropic advances the Model Hardware Standard with Arm",
+            "summary": "Anthropic said it is working with Arm and HHMI Janelia to expand the physical devices AI agents can operate through the Model Hardware Standard.",
+            "url": "https://www.anthropic.com/news/model-hardware-standard-arm",
+            "source": "Anthropic News",
+            "published_at": "2026-12-16",
+            "date_precision": "day",
+            "engagement": {
+              "points": 9,
+              "comments": 2
+            },
+            "anthropic": true,
+            "status": "Confirmed",
+            "why_it_matters": "It extends agent control from software to physical hardware, with a partner that makes chip architecture.",
+            "score": 72,
+            "score_breakdown": {
+              "relevance": 30,
+              "authority": 25,
+              "discussion": 2,
+              "breaking": 5,
+              "anthropic": 10
+            },
+            "also_seen_at": [
+              "https://news.ycombinator.com/item?id=50921499",
+              "https://www.bloomberg.com/news/articles/2026-12-16/anthropic-arm-partner-on-standard-for-ai-to-operate-devices"
+            ]
+          },
+          {
+            "story_key": "us-states-sue-openai-anthropic-google-ai-models",
+            "title": "US states sue OpenAI, Anthropic and Google to stop 'ultrahazardous' AI",
+            "summary": "BBC reports that US states have sued OpenAI, Anthropic and Google, seeking to stop what they call ultrahazardous AI models.",
+            "url": "https://www.bbc.com/news/articles/c3pw4glkp202o",
+            "source": "Hacker News",
+            "published_at": "2026-12-16T12:49:56Z",
+            "date_precision": "time",
+            "engagement": {
+              "points": 7,
+              "comments": 1
+            },
+            "anthropic": false,
+            "status": "Unverified",
+            "why_it_matters": "A state-level legal challenge to frontier AI developers could shape how new models are released.",
+            "score": 72,
+            "score_breakdown": {
+              "relevance": 30,
+              "authority": 25,
+              "discussion": 2,
+              "breaking": 15,
+              "anthropic": 0
+            },
+            "also_seen_at": [
+              "https://www.axios.com/2026/12/16/state-lawsuit-openai-anthropic-ai",
+              "https://www.cnn.com/2026/12/16/business/states-sue-ai-companies",
+              "https://news.ycombinator.com/item?id=50922597"
+            ]
+          }
+        ],
+        "notes": "Two items are marked Unverified by the collector (FTC settlement and US states lawsuit; Reuters, BBC and Axios returned 403)."
+      },
+      {
+        "collector": "video",
+        "name": "Video Collector",
+        "status": "ok",
+        "collector_summary": "The vetted channels covered DeepSeek's V4.1 Flash 1214 release, OpenAI's Skydive computer agent, a second wave of AI-driven hacking against government servers, Google DeepMind's use of Gemini in quantum memory research, and AI Revolution's roundup of 2027 predictions. Video lengths could not be verified from the sandbox, so duration_seconds is null for all items.",
+        "items": [
+          {
+            "story_key": "deepseek-v4-1-flash-1214-release",
+            "topic": "DeepSeek V4.1 Flash 1214 release",
+            "title": "DeepSeek\u2019s New AI: This Is Where It Gets Insane",
+            "summary": "Two Minute Papers covers DeepSeek's new V4.1 Flash 1214 model, and its description links DeepSeek's API news post and several X posts about the release. Matthew Berman's video on the same release is also listed in also_seen_at.",
+            "url": "https://www.youtube.com/watch?v=WsdgTvE8N4A",
+            "source": "YouTube",
+            "channel": "Two Minute Papers",
+            "subscribers": 1850000,
+            "subscribers_verified": true,
+            "views": 167852,
+            "duration_seconds": null,
+            "duration_verified": false,
+            "published_at": "2026-12-16T10:26:22Z",
+            "date_precision": "time",
+            "why_it_matters": "A new DeepSeek model release is relevant to readers tracking open model progress and how the coverage compares it with other models.",
+            "score": 76,
+            "score_breakdown": {
+              "traction": 40,
+              "authority": 25,
+              "freshness": 11
+            },
+            "also_seen_at": [
+              "https://www.youtube.com/watch?v=RsK_2eLVZH8"
+            ]
+          },
+          {
+            "story_key": "deepmind-passive-quantum-memory-gemini",
+            "topic": "Passive quantum memory proof with Gemini",
+            "title": "Proving passive 3D quantum memory with Gemini 4 and Lean",
+            "summary": "Google DeepMind's video describes a passive quantum memory that can store fragile qubits, which its description calls a long-standing goal in the field. It says Stanford physicist Patrick Hayden used Gemini models in Google Antigravity to finish the final piece in six weeks.",
+            "url": "https://www.youtube.com/watch?v=gDcIGyv1BKI",
+            "source": "YouTube",
+            "channel": "Google DeepMind",
+            "subscribers": 958000,
+            "subscribers_verified": true,
+            "views": 150576,
+            "duration_seconds": null,
+            "duration_verified": false,
+            "published_at": "2026-12-16T10:28:33Z",
+            "date_precision": "time",
+            "why_it_matters": "It is an example of AI models being used in a research workflow for quantum computing, a field where error correction is a central problem.",
+            "score": 71,
+            "score_breakdown": {
+              "traction": 40,
+              "authority": 20,
+              "freshness": 11
+            },
+            "also_seen_at": []
+          },
+          {
+            "story_key": "ai-insiders-2027-predictions",
+            "topic": "AI insiders' 2027 predictions",
+            "title": "Everything AI Insiders Expect In 2027... It Will SHOCK The World",
+            "summary": "AI Revolution ranks 12 things AI insiders expect in 2027 and cites forecasts that AI could beat top human AI researchers that year. Its description gives examples such as OpenAI's Skydive, a driverless IKEA truck in Texas, and Dario Amodei saying AI already speeds up building the next AI by 20 to 30%.",
+            "url": "https://www.youtube.com/watch?v=pFzJwXIfMDI",
+            "source": "YouTube",
+            "channel": "AI Revolution",
+            "subscribers": 587000,
+            "subscribers_verified": true,
+            "views": 113772,
+            "duration_seconds": null,
+            "duration_verified": false,
+            "published_at": "2026-12-16T00:19:32Z",
+            "date_precision": "time",
+            "why_it_matters": "It gathers several recent AI claims and forecasts in one overview, useful for trend tracking although it is a roundup rather than a single announcement.",
+            "score": 53,
+            "score_breakdown": {
+              "traction": 30,
+              "authority": 20,
+              "freshness": 3
+            },
+            "also_seen_at": []
+          },
+          {
+            "story_key": "openai-skydive-computer-agent",
+            "topic": "OpenAI Skydive computer agent",
+            "title": "ChatGPT Just Changed How I Use My Computer",
+            "summary": "Matt Wolfe says OpenAI's Skydive impressed him and links the Skydive announcement in his description. TheAIGRID's video on the same launch describes Skydive as an agent that controls the computer, based on OpenAI's launch film and livestream.",
+            "url": "https://www.youtube.com/watch?v=LMPo_oh-T1U",
+            "source": "YouTube",
+            "channel": "Matt Wolfe",
+            "subscribers": 1040000,
+            "subscribers_verified": true,
+            "views": 3041,
+            "duration_seconds": null,
+            "duration_verified": false,
+            "published_at": "2026-12-16T19:58:28Z",
+            "date_precision": "time",
+            "why_it_matters": "It is a new OpenAI agent product aimed at everyday computer use, which bears directly on how people will interact with AI tools.",
+            "score": 74,
+            "score_breakdown": {
+              "traction": 30,
+              "authority": 25,
+              "freshness": 19
+            },
+            "also_seen_at": [
+              "https://www.youtube.com/watch?v=uvo91vHjwg4"
+            ]
+          },
+          {
+            "story_key": "ai-hacking-second-wave-government-servers",
+            "topic": "AI hacking wave and software defense",
+            "title": "AI Keeps Getting Better At Hacking. Amazon May Have Found A Fix.",
+            "summary": "Nate B Jones covers a second wave of AI-driven cyber attacks, citing 81 US government servers reached in under 13 hours and a Reuters report that the same wave reached NASA. The video discusses what this means for software users do not control and whether formal verification could help.",
+            "url": "https://www.youtube.com/watch?v=YJRg0mnzS8k",
+            "source": "YouTube",
+            "channel": "AI News & Strategy Daily | Nate B Jones",
+            "subscribers": 332000,
+            "subscribers_verified": true,
+            "views": 15577,
+            "duration_seconds": null,
+            "duration_verified": false,
+            "published_at": "2026-12-16T15:00:10Z",
+            "date_precision": "time",
+            "why_it_matters": "AI-enabled attacks on government systems raise security risks for anyone relying on third-party software.",
+            "score": 60,
+            "score_breakdown": {
+              "traction": 30,
+              "authority": 15,
+              "freshness": 15
+            },
+            "also_seen_at": []
+          }
+        ],
+        "notes": "duration_seconds is null for all items; video lengths could not be verified."
+      },
+      {
+        "collector": "stocks",
+        "name": "Stocks Collector",
+        "status": "ok",
+        "collector_summary": "The window's biggest AI-stock move was Jabil's +20.3% one-day jump on a Q1 beat and raised FY2027 outlook. Cerebras (+18.0%) rose on a Susquehanna initiation with a Positive rating. Memory pricing showed a split: NAND spot prices fell sharply over one to two weeks while DRAM contract prices kept rising, even as memory stocks rallied on Dec 16 with no clear catalyst found. Price data covers 99 listed names; no full market coverage is implied.",
+        "items": [
+          {
+            "story_key": "jabil-q1-beat-raise",
+            "title": "Jabil jumps 20.3% after Q1 beat and raised FY2027 outlook",
+            "summary": "Jabil (JBL) closed at 285.82 USD on 2026-12-16, up 20.3% on the day, after beating fiscal Q1 estimates and raising its FY2027 revenue outlook to about $50.4B. Reports say AI revenue rose sharply and now makes up more than half of sales. Premarket reports had the stock up roughly 12-19% before the open.",
+            "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64225618/jabil-stock-jumps-on-q1-earnings-beat-raised-guidance",
+            "source": "Benzinga (also Yahoo Finance, The Motley Fool, MLQ.ai)",
+            "published_at": "2026-12-16",
+            "date_precision": "day",
+            "score": 88,
+            "why_it_matters": "A large, earnings-driven move in an electronics manufacturer that builds AI servers. It is a read-through for the servers/ODM layer and for the AI-infrastructure demand that ODMs are seeing.",
+            "ticker": "JBL",
+            "new_price": 285.82,
+            "currency": "USD",
+            "change_pct": 20.3
+          },
+          {
+            "story_key": "memory-nand-spot-dram-contract-divergence",
+            "title": "NAND spot prices fall as DRAM contract prices keep rising; memory stocks rally",
+            "summary": "Reports from Dec 16 say NAND spot prices fell about 20% in a week and about 30% over two weeks, while DRAM contract prices (DDR5, HBM) kept rising. JPMorgan forecasts traditional DRAM ASPs up 38% in 2027, HBM up 96%, and NAND up 24%, with memory prices peaking in the first half of 2027. On Dec 16 memory names rallied (MU +8.8%, SNDK +11.7%, WDC +11.1%, STX +11.0%), but no clear catalyst was found for that rally. Some reports say the rally may be peaking.",
+            "url": "https://www.vlsi.kr/en/nand-spot-collapse-20pct-en/",
+            "source": "vlsi.kr (also TokenPost on JPMorgan, BigGo Finance)",
+            "published_at": "2026-12-16",
+            "date_precision": "day",
+            "score": 74,
+            "why_it_matters": "The spot-versus-contract split shows where memory pricing power is strongest. It touches Micron, SK hynix, Samsung, Sandisk, Kioxia, WDC and Seagate, and the NAND weakness is a leading signal to watch. Spot-price reports are secondary sources and are not confirmed by vendors.",
+            "ticker": "MU",
+            "new_price": 808.39,
+            "currency": "USD",
+            "change_pct": 8.8
+          },
+          {
+            "story_key": "cerebras-susquehanna-initiation",
+            "title": "Cerebras jumps 18.0% on Susquehanna initiation with Positive rating and $150 target",
+            "summary": "Cerebras (CBRS) closed at 128.59 USD on 2026-12-16, up 18.0% on the day. Susquehanna began coverage with a Positive rating and a $150 price target, citing low-latency demand for its fast AI chips. Intraday reports cited gains of about 8-12% in the session, so the close is larger than those intraday figures.",
+            "url": "https://www.fool.com/investing/2026/12/16/why-cerebras-stock-is-soaring-today/",
+            "source": "The Motley Fool (also Benzinga, Investing.com, Yahoo Finance)",
+            "published_at": "2026-12-16",
+            "date_precision": "day",
+            "score": 66,
+            "why_it_matters": "An analyst initiation drove a large move in a recent AI-chip listing. It is a single broker's view, so it is a sentiment catalyst and not a fundamental one.",
+            "ticker": "CBRS",
+            "new_price": 128.59,
+            "currency": "USD",
+            "change_pct": 18
+          },
+          {
+            "story_key": "google-tpu-v10-emib-cowos",
+            "title": "Report: Google TPU v10 may use hybrid TSMC CoWoS and Intel EMIB packaging via MediaTek",
+            "summary": "Digitimes reported on Dec 15 that MediaTek plans to use a hybrid packaging approach for Google's next-generation TPU v10, combining TSMC CoWoS with Intel's EMIB. Digitimes says TPU v10 may be the first pilot, with MediaTek's TPU v9 expected in mass production in Q1 2028. This would give Google a second packaging source. This is a press report and is not confirmed by the companies.",
+            "url": "https://wccftech.com/google-tpu-v10-hybrid-packaging-tech-mediatek-combines-intel-emib-tsmc-cowos/",
+            "source": "Wccftech (citing Digitimes)",
+            "published_at": "2026-12-15",
+            "date_precision": "day",
+            "score": 61,
+            "why_it_matters": "If confirmed, it touches the packaging bottleneck. It would be a second-source win for Intel's foundry and packaging business and a demand signal for TSMC CoWoS, Google and MediaTek. It is unconfirmed.",
+            "ticker": null,
+            "new_price": null,
+            "currency": null,
+            "change_pct": null
+          },
+          {
+            "story_key": "openai-credit-line-banks-balk",
+            "title": "Banks reportedly balk at expanding OpenAI's $5.2B credit line ahead of IPO",
+            "summary": "A ZeroHedge report says banks are reluctant to expand OpenAI's $5.2B credit line ahead of its planned IPO. The report says the earlier funding round was pitched in October at about $30B and a $1.4T valuation. This is a single-source report and is unconfirmed.",
+            "url": "https://www.zerohedge.com/markets/funding-channels-are-closing-banks-balk-expanding-openais-52-billion-credit-line-ahead-its",
+            "source": "ZeroHedge",
+            "published_at": "2026-12-16",
+            "date_precision": "day",
+            "score": 58,
+            "why_it_matters": "If accurate, financing for frontier labs is getting harder to raise. That matters for the compute buyers that the chip, neocloud and data-center layers depend on. It is unconfirmed.",
+            "ticker": null,
+            "new_price": null,
+            "currency": null,
+            "change_pct": null
+          }
+        ],
+        "notes": "TPU v10 packaging and OpenAI credit line items are single-source, unconfirmed reports. News and moves only, not investment advice."
+      },
+      {
+        "collector": "news",
+        "name": "News Collector",
+        "status": "ok",
+        "collector_summary": "Google announced Gemini Titanium, a frontier cybersecurity model, on 16 Dec 2026 (16:00 UTC per Google's blog), with access limited to vetted partners rather than general release. Anthropic published seven policy principles for laws embedding independent evaluators in frontier AI labs and a report on a Russia-linked recruitment operation; both primary pages carry 15 Dec dates, so their timing relative to the window is not fully confirmed. Several other releases (DeepSeek V4.1 Flash 1214, Nvidia Nemotron 3.5 Decision, Gemini agent, GPT-6.3 Astra, Cloudflare deal) fall before the window start and were excluded.",
+        "items": [
+          {
+            "story_key": "anthropic-embedded-evaluator-policy-principles",
+            "title": "Anthropic publishes seven principles for laws embedding independent evaluators in frontier AI companies",
+            "summary": "Anthropic set out seven policy principles for laws that would place independent evaluators inside frontier AI companies, covering access, independence, public reporting and government action. It urges policymakers to pass such laws in 2027 and says embedded evaluation should be required across the industry. Secondary coverage cites a 10^25 FLOP model threshold in the proposal; this was not verified on the primary page text.",
+            "url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators",
+            "source": "Anthropic",
+            "published_at": "2026-12-15T00:00:00Z",
+            "date_precision": "day",
+            "score": 58,
+            "why_it_matters": "Proposed legal requirements for embedded third-party evaluators could affect how frontier labs grant access for safety testing and what public reporting teams may need to produce.",
+            "status": "announced (policy proposal; no law passed)",
+            "area": "Industry: products, infrastructure, and policy",
+            "caveats": "The page metadata gives published_time 2026-12-15T00:00Z (a date-only value) and modified_time 2026-12-15T21:35Z. The first publication time is not confirmed to fall after the window start (20:52Z on 15 Dec), so inclusion is provisional. This is a policy proposal by one company, not enacted regulation."
+          },
+          {
+            "story_key": "anthropic-openai-meta-russia-recruitment-disruption",
+            "title": "Anthropic, OpenAI and Meta report disrupting a Russia-linked AI-enabled recruitment operation",
+            "summary": "Anthropic published a report on disrupting a deceptive recruitment operation that used Claude to recruit foreign nationals for Russia's war against Ukraine. OpenAI and Meta reported parallel disruptions of the same network, which Anthropic describes as part of an effort across their services. Secondary coverage describes a Moscow-based network of at least 52 operators (MLQ.ai) and names Skala Technologies; these details are not verified on the primary pages.",
+            "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+            "source": "Anthropic (joint disclosure with OpenAI and Meta)",
+            "published_at": "2026-12-15T00:00:00Z",
+            "date_precision": "day",
+            "score": 50,
+            "why_it_matters": "A concrete case of AI tools used in influence and recruitment operations, with providers sharing detection findings; relevant to trust-and-safety and abuse-monitoring practice.",
+            "status": "announced (threat report; disruption of accounts)",
+            "area": "Industry: products, infrastructure, and policy",
+            "caveats": "Primary page metadata gives published_time 2026-12-15T00:00Z (date only) and modified_time 2026-12-16T16:34Z. Secondary outlets variously date the disclosure to 15 or 16 Dec, so the exact publication time is unconfirmed. The OpenAI and Meta primary reports were not read; their claims are attributed to those companies only via secondary reporting."
+          },
+          {
+            "story_key": "anthropic-sign-in-with-claude-beta",
+            "title": "Anthropic launches Sign in with Claude beta for plugins, apps and websites",
+            "summary": "Anthropic launched a beta that lets developers add Claude as a sign-in and sign-up option for plugins, apps and websites. Anthropic named 22 plugins at launch (including Airtable, Vercel, Zapier and WordPress.com), with HubSpot and Plaud listed as coming soon. The beta covers Free, Pro, Max, Ultra and Team plans and handles account creation and login only, with no Claude credits or plan usage shared.",
+            "url": "https://claude.com/resources/articles/connect-plugins-with-claude-account",
+            "source": "Anthropic (Claude developer resources); secondary: 9to5Mac, Unite.AI, TheNextWeb",
+            "published_at": "2026-12-16T00:00:00Z",
+            "date_precision": "day",
+            "score": 42,
+            "why_it_matters": "Developers building plugins or apps on Claude gain a native authentication path; the beta limits what plan data is shared, which affects how integrations gate features.",
+            "status": "beta",
+            "area": "Industry: products, infrastructure, and policy",
+            "caveats": "Launch is dated 16 Dec 2026 by secondary sources and by the Claude resource page ('available today in beta'), but no exact time is given, so it may fall before or after the window end (20:52Z). The list of 22 plugins is as Anthropic named it per secondary reporting; the full Anthropic changelog was not read."
+          }
+        ],
+        "notes": "Collector returned 4 items. Gemini Titanium removed as a duplicate of the higher-scoring social_media item, leaving 3. Anthropic policy principles and Russia recruitment report have day-precision 15 Dec dates, so in-window timing is provisional per the collector; Sign in with Claude beta is day precision."
+      }
+    ],
+    "checks": [
+      {
+        "collector": "social_media",
+        "replied": true,
+        "items_received": 5,
+        "within_limit": true,
+        "action": "none"
+      },
+      {
+        "collector": "video",
+        "replied": true,
+        "items_received": 5,
+        "within_limit": true,
+        "action": "none"
+      },
+      {
+        "collector": "stocks",
+        "replied": true,
+        "items_received": 5,
+        "within_limit": true,
+        "action": "none"
+      },
+      {
+        "collector": "news",
+        "replied": true,
+        "items_received": 4,
+        "within_limit": true,
+        "action": "none"
+      }
+    ],
+    "duplicates_removed": [
+      {
+        "story_key": "google-gemini-titanium-frontier-cyber-defense",
+        "kept_in": "social_media",
+        "removed_from": "news"
+      }
+    ]
+  },
+  "collectors": {
+    "social_media": {
+      "collector": "social_media",
+      "window": {
+        "start": "2026-12-15T20:52:53Z",
+        "end": "2026-12-16T20:52:53Z"
+      },
+      "window_defaulted": false,
+      "guidance": "",
+      "collector_summary": "The AI community's main talk in this window was Google's Gemini news: Gemini Decision 2 and Gemini Titanium for frontier cyber defense, plus a reported $1B Google settlement with the FTC over AI Mode. Also drawing attention were a lawsuit by US states against OpenAI, Anthropic and Google. Anthropic's official in-window announcements were the Model Hardware Standard work with Arm (Dec 16), a policy paper on embedding independent evaluators (Dec 15) and a report on Claude used in a Russian recruitment operation (Dec 15); the Arm item is the one kept. The Anthropic Economic Index report was excluded because its page metadata dates it to Dec 15 00:00Z, before the window starts.",
+      "candidates_considered": 222,
+      "items": [
+        {
+          "story_key": "google-gemini-titanium-frontier-cyber-defense",
+          "title": "Google introduces Gemini Titanium for frontier cyber defense",
+          "summary": "Google published an announcement introducing Gemini Titanium, aimed at frontier cyber defense, and it drew 546 points on Hacker News.",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+          "source": "Hacker News",
+          "published_at": "2026-12-16T16:00:00Z",
+          "date_precision": "time",
+          "engagement": {
+            "points": 546,
+            "comments": 253
+          },
+          "anthropic": false,
+          "status": "Confirmed",
+          "why_it_matters": "A major lab is positioning a new Gemini model around security defense, a topic with direct policy and industry consequences.",
+          "score": 85,
+          "score_breakdown": {
+            "relevance": 30,
+            "authority": 25,
+            "discussion": 10,
+            "breaking": 20,
+            "anthropic": 0
+          },
+          "also_seen_at": [
+            "https://news.ycombinator.com/item?id=50921547"
+          ]
+        },
+        {
+          "story_key": "google-ftc-ai-mode-settlement",
+          "title": "Google to pay $1B and let schools opt out of AI Mode in FTC settlement",
+          "summary": "Reuters reports Google agreed to a settlement with the FTC that includes a $1 billion payment and lets schools opt out of AI Mode.",
+          "url": "https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/",
+          "source": "Hacker News",
+          "published_at": "2026-12-16T15:54:59Z",
+          "date_precision": "time",
+          "engagement": {
+            "points": 451,
+            "comments": 180
+          },
+          "anthropic": false,
+          "status": "Unverified",
+          "why_it_matters": "A regulatory settlement covering a major AI search feature sets a concrete precedent for how AI products are regulated.",
+          "score": 85,
+          "score_breakdown": {
+            "relevance": 30,
+            "authority": 25,
+            "discussion": 10,
+            "breaking": 20,
+            "anthropic": 0
+          },
+          "also_seen_at": [
+            "https://news.ycombinator.com/item?id=50921426"
+          ]
+        },
+        {
+          "story_key": "google-gemini-decision-2",
+          "title": "Google launches Gemini Decision 2, a frontier decision model",
+          "summary": "Google published its Gemini Decision 2 announcement, describing it as a frontier decision model.",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+          "source": "Hacker News",
+          "published_at": "2026-12-15T21:00:00Z",
+          "date_precision": "time",
+          "engagement": {
+            "points": 600,
+            "comments": 175
+          },
+          "anthropic": false,
+          "status": "Confirmed",
+          "why_it_matters": "A new frontier model release from a major lab is the kind of launch AI-focused readers track closely.",
+          "score": 75,
+          "score_breakdown": {
+            "relevance": 30,
+            "authority": 25,
+            "discussion": 10,
+            "breaking": 10,
+            "anthropic": 0
+          },
+          "also_seen_at": [
+            "https://news.ycombinator.com/item?id=50911482"
+          ]
+        },
+        {
+          "story_key": "anthropic-arm-model-hardware-standard",
+          "title": "Anthropic advances the Model Hardware Standard with Arm",
+          "summary": "Anthropic said it is working with Arm and HHMI Janelia to expand the physical devices AI agents can operate through the Model Hardware Standard.",
+          "url": "https://www.anthropic.com/news/model-hardware-standard-arm",
+          "source": "Anthropic News",
+          "published_at": "2026-12-16",
+          "date_precision": "day",
+          "engagement": {
+            "points": 9,
+            "comments": 2
+          },
+          "anthropic": true,
+          "status": "Confirmed",
+          "why_it_matters": "It extends agent control from software to physical hardware, with a partner that makes chip architecture.",
+          "score": 72,
+          "score_breakdown": {
+            "relevance": 30,
+            "authority": 25,
+            "discussion": 2,
+            "breaking": 5,
+            "anthropic": 10
+          },
+          "also_seen_at": [
+            "https://news.ycombinator.com/item?id=50921499",
+            "https://www.bloomberg.com/news/articles/2026-12-16/anthropic-arm-partner-on-standard-for-ai-to-operate-devices"
+          ]
+        },
+        {
+          "story_key": "us-states-sue-openai-anthropic-google-ai-models",
+          "title": "US states sue OpenAI, Anthropic and Google to stop 'ultrahazardous' AI",
+          "summary": "BBC reports that US states have sued OpenAI, Anthropic and Google, seeking to stop what they call ultrahazardous AI models.",
+          "url": "https://www.bbc.com/news/articles/c3pw4glkp202o",
+          "source": "Hacker News",
+          "published_at": "2026-12-16T12:49:56Z",
+          "date_precision": "time",
+          "engagement": {
+            "points": 7,
+            "comments": 1
+          },
+          "anthropic": false,
+          "status": "Unverified",
+          "why_it_matters": "A state-level legal challenge to frontier AI developers could shape how new models are released.",
+          "score": 72,
+          "score_breakdown": {
+            "relevance": 30,
+            "authority": 25,
+            "discussion": 2,
+            "breaking": 15,
+            "anthropic": 0
+          },
+          "also_seen_at": [
+            "https://www.axios.com/2026/12/16/state-lawsuit-openai-anthropic-ai",
+            "https://www.cnn.com/2026/12/16/business/states-sue-ai-companies",
+            "https://news.ycombinator.com/item?id=50922597"
+          ]
+        }
+      ],
+      "sources_checked": [
+        {
+          "source": "Hacker News",
+          "status": "ok",
+          "items_in_window": 210,
+          "note": "8 Algolia queries (AI, LLM, Anthropic, Claude, OpenAI, Gemini, AI agents, AI model), merged by objectID and filtered to the window; includes non-AI stories. The first run returned 400 because of URL encoding; re-run with --data-urlencode succeeded. Open-weight open-source AI Congress appeal (HN 1138 points) was dropped because its page metadata dates it 2026-12-12."
+        },
+        {
+          "source": "Lobsters",
+          "status": "ok",
+          "items_in_window": 4,
+          "note": "Four in-window items, none clearly core AI news; all low score."
+        },
+        {
+          "source": "Anthropic News",
+          "status": "ok",
+          "items_in_window": 3,
+          "note": "In window: Model Hardware Standard with Arm (Dec 16, kept), policy principles for embedding independent evaluators (Dec 15, score 72, not kept as Anthropic slot already filled and general-news focus), Russia recruitment misuse report (Dec 15, score 70). Economic Index report excluded: metadata dated Dec 15 00:00Z, before window start."
+        },
+        {
+          "source": "Claude Blog",
+          "status": "ok",
+          "items_in_window": 1,
+          "note": "Rethinking Claude Code best practices, dated Dec 16 (day precision); not scored into the top 5."
+        },
+        {
+          "source": "Claude Platform Release Notes",
+          "status": "ok",
+          "items_in_window": 2,
+          "note": "Dec 15 and Dec 16 release-note sections, day precision; the Dec 16 sign-in with Claude beta is minor relative to the top 5."
+        },
+        {
+          "source": "Claude Code Releases",
+          "status": "ok",
+          "items_in_window": 2,
+          "note": "v2.1.349 (2026-12-16T18:15:07Z) and v2.1.350 (2026-12-16T19:45:09Z). v2.1.348 at 2026-12-15T20:07:02Z is before window start and excluded."
+        },
+        {
+          "source": "Web search",
+          "status": "ok",
+          "items_in_window": 0,
+          "note": "Three queries run (Anthropic announcement, AI news today, new AI model release). None of their results were kept in the top 5; the kept items came from Hacker News and the Anthropic News page. Reuters, BBC and Axios returned 403 to curl and web_fetch refused them, so those items remain Unverified."
+        }
+      ]
+    },
+    "video": {
+      "collector": "video",
+      "window": {
+        "start": "2026-12-15T20:52:53Z",
+        "end": "2026-12-16T20:52:53Z"
+      },
+      "window_defaulted": false,
+      "collector_summary": "The vetted channels covered DeepSeek's V4.1 Flash 1214 release, OpenAI's Skydive computer agent, a second wave of AI-driven hacking against government servers, Google DeepMind's use of Gemini in quantum memory research, and AI Revolution's roundup of 2027 predictions. Video lengths could not be verified from the sandbox, so duration_seconds is null for all items.",
+      "candidates_considered": 435,
+      "items": [
+        {
+          "story_key": "deepseek-v4-1-flash-1214-release",
+          "topic": "DeepSeek V4.1 Flash 1214 release",
+          "title": "DeepSeek\u2019s New AI: This Is Where It Gets Insane",
+          "summary": "Two Minute Papers covers DeepSeek's new V4.1 Flash 1214 model, and its description links DeepSeek's API news post and several X posts about the release. Matthew Berman's video on the same release is also listed in also_seen_at.",
+          "url": "https://www.youtube.com/watch?v=WsdgTvE8N4A",
+          "source": "YouTube",
+          "channel": "Two Minute Papers",
+          "subscribers": 1850000,
+          "subscribers_verified": true,
+          "views": 167852,
+          "duration_seconds": null,
+          "duration_verified": false,
+          "published_at": "2026-12-16T10:26:22Z",
+          "date_precision": "time",
+          "why_it_matters": "A new DeepSeek model release is relevant to readers tracking open model progress and how the coverage compares it with other models.",
+          "score": 76,
+          "score_breakdown": {
+            "traction": 40,
+            "authority": 25,
+            "freshness": 11
+          },
+          "also_seen_at": [
+            "https://www.youtube.com/watch?v=RsK_2eLVZH8"
+          ]
+        },
+        {
+          "story_key": "deepmind-passive-quantum-memory-gemini",
+          "topic": "Passive quantum memory proof with Gemini",
+          "title": "Proving passive 3D quantum memory with Gemini 4 and Lean",
+          "summary": "Google DeepMind's video describes a passive quantum memory that can store fragile qubits, which its description calls a long-standing goal in the field. It says Stanford physicist Patrick Hayden used Gemini models in Google Antigravity to finish the final piece in six weeks.",
+          "url": "https://www.youtube.com/watch?v=gDcIGyv1BKI",
+          "source": "YouTube",
+          "channel": "Google DeepMind",
+          "subscribers": 958000,
+          "subscribers_verified": true,
+          "views": 150576,
+          "duration_seconds": null,
+          "duration_verified": false,
+          "published_at": "2026-12-16T10:28:33Z",
+          "date_precision": "time",
+          "why_it_matters": "It is an example of AI models being used in a research workflow for quantum computing, a field where error correction is a central problem.",
+          "score": 71,
+          "score_breakdown": {
+            "traction": 40,
+            "authority": 20,
+            "freshness": 11
+          },
+          "also_seen_at": []
+        },
+        {
+          "story_key": "ai-insiders-2027-predictions",
+          "topic": "AI insiders' 2027 predictions",
+          "title": "Everything AI Insiders Expect In 2027... It Will SHOCK The World",
+          "summary": "AI Revolution ranks 12 things AI insiders expect in 2027 and cites forecasts that AI could beat top human AI researchers that year. Its description gives examples such as OpenAI's Skydive, a driverless IKEA truck in Texas, and Dario Amodei saying AI already speeds up building the next AI by 20 to 30%.",
+          "url": "https://www.youtube.com/watch?v=pFzJwXIfMDI",
+          "source": "YouTube",
+          "channel": "AI Revolution",
+          "subscribers": 587000,
+          "subscribers_verified": true,
+          "views": 113772,
+          "duration_seconds": null,
+          "duration_verified": false,
+          "published_at": "2026-12-16T00:19:32Z",
+          "date_precision": "time",
+          "why_it_matters": "It gathers several recent AI claims and forecasts in one overview, useful for trend tracking although it is a roundup rather than a single announcement.",
+          "score": 53,
+          "score_breakdown": {
+            "traction": 30,
+            "authority": 20,
+            "freshness": 3
+          },
+          "also_seen_at": []
+        },
+        {
+          "story_key": "openai-skydive-computer-agent",
+          "topic": "OpenAI Skydive computer agent",
+          "title": "ChatGPT Just Changed How I Use My Computer",
+          "summary": "Matt Wolfe says OpenAI's Skydive impressed him and links the Skydive announcement in his description. TheAIGRID's video on the same launch describes Skydive as an agent that controls the computer, based on OpenAI's launch film and livestream.",
+          "url": "https://www.youtube.com/watch?v=LMPo_oh-T1U",
+          "source": "YouTube",
+          "channel": "Matt Wolfe",
+          "subscribers": 1040000,
+          "subscribers_verified": true,
+          "views": 3041,
+          "duration_seconds": null,
+          "duration_verified": false,
+          "published_at": "2026-12-16T19:58:28Z",
+          "date_precision": "time",
+          "why_it_matters": "It is a new OpenAI agent product aimed at everyday computer use, which bears directly on how people will interact with AI tools.",
+          "score": 74,
+          "score_breakdown": {
+            "traction": 30,
+            "authority": 25,
+            "freshness": 19
+          },
+          "also_seen_at": [
+            "https://www.youtube.com/watch?v=uvo91vHjwg4"
+          ]
+        },
+        {
+          "story_key": "ai-hacking-second-wave-government-servers",
+          "topic": "AI hacking wave and software defense",
+          "title": "AI Keeps Getting Better At Hacking. Amazon May Have Found A Fix.",
+          "summary": "Nate B Jones covers a second wave of AI-driven cyber attacks, citing 81 US government servers reached in under 13 hours and a Reuters report that the same wave reached NASA. The video discusses what this means for software users do not control and whether formal verification could help.",
+          "url": "https://www.youtube.com/watch?v=YJRg0mnzS8k",
+          "source": "YouTube",
+          "channel": "AI News & Strategy Daily | Nate B Jones",
+          "subscribers": 332000,
+          "subscribers_verified": true,
+          "views": 15577,
+          "duration_seconds": null,
+          "duration_verified": false,
+          "published_at": "2026-12-16T15:00:10Z",
+          "date_precision": "time",
+          "why_it_matters": "AI-enabled attacks on government systems raise security risks for anyone relying on third-party software.",
+          "score": 60,
+          "score_breakdown": {
+            "traction": 30,
+            "authority": 15,
+            "freshness": 15
+          },
+          "also_seen_at": []
+        }
+      ],
+      "dropped": [
+        {
+          "title": "What could AI help us discover?",
+          "url": "https://www.youtube.com/shorts/1I5ty4lQl2c",
+          "reason": "short_video"
+        },
+        {
+          "title": "How Brex is testing OpenAI Daybreak for security reviews",
+          "url": "https://www.youtube.com/shorts/qGPcbMvx6ew",
+          "reason": "short_video"
+        },
+        {
+          "title": "Why the Flamingo Disappears When You Pause This Video",
+          "url": "https://www.youtube.com/shorts/VSCq90fHqTw",
+          "reason": "short_video"
+        },
+        {
+          "title": "How Baku Lets AI Agents Use Blender Without a Screen",
+          "url": "https://www.youtube.com/shorts/3RYwYFE9U_I",
+          "reason": "short_video"
+        },
+        {
+          "title": "You NEED to Stop Using One LLM for All Your AI Coding",
+          "url": "https://www.youtube.com/shorts/iUk8zzzqHkU",
+          "reason": "short_video"
+        },
+        {
+          "title": "Why Distributed Systems Crash Under Load (The Microsoft Bug) - Computerphile",
+          "url": "https://www.youtube.com/watch?v=ePvpdsQUFqQ",
+          "reason": "not_ai_related"
+        },
+        {
+          "title": "Breaking down language barriers | Deutsche Telekom\u2019s Julia Blankenheim",
+          "url": "https://www.youtube.com/watch?v=dh-zHx-YEYU",
+          "reason": "channel_cap"
+        },
+        {
+          "title": "Bringing intelligence into the network | Deutsche Telekom\u2019s Kartik Sheth",
+          "url": "https://www.youtube.com/watch?v=M3dDhUOHmF4",
+          "reason": "channel_cap"
+        },
+        {
+          "title": "Making real-time translation feel natural | Deutsche Telekom\u2019s Jakub Hermanek",
+          "url": "https://www.youtube.com/watch?v=8wvDmeVVdVY",
+          "reason": "channel_cap"
+        },
+        {
+          "title": "From ideas to working prototypes in hours | Deutsche Telekom\u2019s Khaoula Ben Chabaane",
+          "url": "https://www.youtube.com/watch?v=JGBJpRMZ7iQ",
+          "reason": "channel_cap"
+        },
+        {
+          "title": "Build a track with audio & edit lyrics | How to with Lyria 4 (Ep. 1)",
+          "url": "https://www.youtube.com/watch?v=kqsnjxIbCTg",
+          "reason": "channel_cap"
+        },
+        {
+          "title": "How Deutsche Telekom is transforming telecommunications with OpenAI",
+          "url": "https://www.youtube.com/watch?v=AcJdHN6pkE8",
+          "reason": "channel_cap"
+        },
+        {
+          "title": "Edit stems & extend tracks | How to with Lyria 4 (Ep. 2)",
+          "url": "https://www.youtube.com/watch?v=a22ukUDFHgY",
+          "reason": "channel_cap"
+        },
+        {
+          "title": "Let's See What AI Can Do Today",
+          "url": "https://www.youtube.com/watch?v=QOscc5DLlRQ",
+          "reason": "channel_cap"
+        },
+        {
+          "title": "Why AI Agents Break in Production (And How to Make Them Unbreakable)",
+          "url": "https://www.youtube.com/watch?v=doT2Ngir3KA",
+          "reason": "below_top_5"
+        },
+        {
+          "title": "Hands-on Gitar: An AI Code Verification Agent for Your CI \u2014 Taylor Luttrell-Williams, Sonar",
+          "url": "https://www.youtube.com/watch?v=d9EXwn1Eshs",
+          "reason": "channel_cap"
+        },
+        {
+          "title": "Open Source AI Just Got Scary Good",
+          "url": "https://www.youtube.com/watch?v=RsK_2eLVZH8",
+          "reason": "duplicate_topic"
+        },
+        {
+          "title": "OpenAI's Skydive Just Changed AI Forever OpenAI's Skydive Just Changed AI Forever",
+          "url": "https://www.youtube.com/watch?v=uvo91vHjwg4",
+          "reason": "duplicate_topic"
+        },
+        {
+          "title": "How Brex is testing OpenAI Daybreak to speed up security reviews",
+          "url": "https://www.youtube.com/watch?v=QVjQIHkpx1I",
+          "reason": "below_top_5"
+        },
+        {
+          "title": "Build Your First Kiro Crew App \u2014 Arundeep Nagaraj & Dan Kiuna, AWS",
+          "url": "https://www.youtube.com/watch?v=5jxA7FRxFso",
+          "reason": "below_top_5"
+        },
+        {
+          "title": "Claude Code's Product Lead just open-sourced his Factory setup!",
+          "url": "https://www.youtube.com/watch?v=ZI-ptTg3tDE",
+          "reason": "below_top_5"
+        }
+      ],
+      "dropped_counts": {
+        "outside_window": 409,
+        "short_video": 5,
+        "not_ai_related": 1,
+        "channel_cap": 9,
+        "below_top_5": 4,
+        "duplicate_topic": 2
+      },
+      "sources_checked": [
+        {
+          "source": "Anthropic",
+          "status": "ok",
+          "items_in_window": 1,
+          "note": ""
+        },
+        {
+          "source": "OpenAI",
+          "status": "ok",
+          "items_in_window": 7,
+          "note": ""
+        },
+        {
+          "source": "Google DeepMind",
+          "status": "ok",
+          "items_in_window": 3,
+          "note": ""
+        },
+        {
+          "source": "Microsoft Research",
+          "status": "empty",
+          "items_in_window": 0,
+          "note": "no videos in window"
+        },
+        {
+          "source": "AI Explained",
+          "status": "empty",
+          "items_in_window": 0,
+          "note": "no videos in window"
+        },
+        {
+          "source": "TheAIGRID",
+          "status": "ok",
+          "items_in_window": 1,
+          "note": ""
+        },
+        {
+          "source": "MattVidPro",
+          "status": "empty",
+          "items_in_window": 0,
+          "note": "no videos in window"
+        },
+        {
+          "source": "Matt Wolfe",
+          "status": "ok",
+          "items_in_window": 2,
+          "note": ""
+        },
+        {
+          "source": "Wes Roth",
+          "status": "empty",
+          "items_in_window": 0,
+          "note": "no videos in window"
+        },
+        {
+          "source": "Matthew Berman",
+          "status": "ok",
+          "items_in_window": 3,
+          "note": ""
+        },
+        {
+          "source": "bycloud",
+          "status": "empty",
+          "items_in_window": 0,
+          "note": "no videos in window"
+        },
+        {
+          "source": "AI Revolution",
+          "status": "ok",
+          "items_in_window": 1,
+          "note": ""
+        },
+        {
+          "source": "AI Search",
+          "status": "empty",
+          "items_in_window": 0,
+          "note": "no videos in window"
+        },
+        {
+          "source": "The AI Advantage",
+          "status": "empty",
+          "items_in_window": 0,
+          "note": "no videos in window"
+        },
+        {
+          "source": "All About AI",
+          "status": "empty",
+          "items_in_window": 0,
+          "note": "no videos in window"
+        },
+        {
+          "source": "AI News & Strategy Daily | Nate B Jones",
+          "status": "ok",
+          "items_in_window": 1,
+          "note": ""
+        },
+        {
+          "source": "The Rundown AI",
+          "status": "empty",
+          "items_in_window": 0,
+          "note": "no videos in window"
+        },
+        {
+          "source": "AICodeKing",
+          "status": "ok",
+          "items_in_window": 1,
+          "note": ""
+        },
+        {
+          "source": "Cole Medin",
+          "status": "ok",
+          "items_in_window": 2,
+          "note": ""
+        },
+        {
+          "source": "Sam Witteveen",
+          "status": "empty",
+          "items_in_window": 0,
+          "note": "no videos in window"
+        },
+        {
+          "source": "AI Jason",
+          "status": "empty",
+          "items_in_window": 0,
+          "note": "no videos in window"
+        },
+        {
+          "source": "IndyDevDan",
+          "status": "empty",
+          "items_in_window": 0,
+          "note": "no videos in window"
+        },
+        {
+          "source": "Two Minute Papers",
+          "status": "ok",
+          "items_in_window": 1,
+          "note": ""
+        },
+        {
+          "source": "Yannic Kilcher",
+          "status": "empty",
+          "items_in_window": 0,
+          "note": "no videos in window"
+        },
+        {
+          "source": "Computerphile",
+          "status": "ok",
+          "items_in_window": 1,
+          "note": ""
+        },
+        {
+          "source": "Andrej Karpathy",
+          "status": "empty",
+          "items_in_window": 0,
+          "note": "no videos in window"
+        },
+        {
+          "source": "Machine Learning Street Talk",
+          "status": "empty",
+          "items_in_window": 0,
+          "note": "no videos in window"
+        },
+        {
+          "source": "Dwarkesh Patel",
+          "status": "empty",
+          "items_in_window": 0,
+          "note": "no videos in window"
+        },
+        {
+          "source": "AI Engineer",
+          "status": "ok",
+          "items_in_window": 2,
+          "note": ""
+        }
+      ]
+    },
+    "stocks": {
+      "collector": "stocks",
+      "window": {
+        "start": "2026-12-15T20:52:53Z",
+        "end": "2026-12-16T20:52:53Z"
+      },
+      "collector_summary": "The window's biggest AI-stock move was Jabil's +20.3% one-day jump on a Q1 beat and raised FY2027 outlook. Cerebras (+18.0%) rose on a Susquehanna initiation with a Positive rating. Memory pricing showed a split: NAND spot prices fell sharply over one to two weeks while DRAM contract prices kept rising, even as memory stocks rallied on Dec 16 with no clear catalyst found. Price data covers 99 listed names; no full market coverage is implied.",
+      "candidates_considered": 12,
+      "items": [
+        {
+          "story_key": "jabil-q1-beat-raise",
+          "title": "Jabil jumps 20.3% after Q1 beat and raised FY2027 outlook",
+          "summary": "Jabil (JBL) closed at 285.82 USD on 2026-12-16, up 20.3% on the day, after beating fiscal Q1 estimates and raising its FY2027 revenue outlook to about $50.4B. Reports say AI revenue rose sharply and now makes up more than half of sales. Premarket reports had the stock up roughly 12-19% before the open.",
+          "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64225618/jabil-stock-jumps-on-q1-earnings-beat-raised-guidance",
+          "source": "Benzinga (also Yahoo Finance, The Motley Fool, MLQ.ai)",
+          "published_at": "2026-12-16",
+          "date_precision": "day",
+          "score": 88,
+          "why_it_matters": "A large, earnings-driven move in an electronics manufacturer that builds AI servers. It is a read-through for the servers/ODM layer and for the AI-infrastructure demand that ODMs are seeing.",
+          "ticker": "JBL",
+          "new_price": 285.82,
+          "currency": "USD",
+          "change_pct": 20.3
+        },
+        {
+          "story_key": "memory-nand-spot-dram-contract-divergence",
+          "title": "NAND spot prices fall as DRAM contract prices keep rising; memory stocks rally",
+          "summary": "Reports from Dec 16 say NAND spot prices fell about 20% in a week and about 30% over two weeks, while DRAM contract prices (DDR5, HBM) kept rising. JPMorgan forecasts traditional DRAM ASPs up 38% in 2027, HBM up 96%, and NAND up 24%, with memory prices peaking in the first half of 2027. On Dec 16 memory names rallied (MU +8.8%, SNDK +11.7%, WDC +11.1%, STX +11.0%), but no clear catalyst was found for that rally. Some reports say the rally may be peaking.",
+          "url": "https://www.vlsi.kr/en/nand-spot-collapse-20pct-en/",
+          "source": "vlsi.kr (also TokenPost on JPMorgan, BigGo Finance)",
+          "published_at": "2026-12-16",
+          "date_precision": "day",
+          "score": 74,
+          "why_it_matters": "The spot-versus-contract split shows where memory pricing power is strongest. It touches Micron, SK hynix, Samsung, Sandisk, Kioxia, WDC and Seagate, and the NAND weakness is a leading signal to watch. Spot-price reports are secondary sources and are not confirmed by vendors.",
+          "ticker": "MU",
+          "new_price": 808.39,
+          "currency": "USD",
+          "change_pct": 8.8
+        },
+        {
+          "story_key": "cerebras-susquehanna-initiation",
+          "title": "Cerebras jumps 18.0% on Susquehanna initiation with Positive rating and $150 target",
+          "summary": "Cerebras (CBRS) closed at 128.59 USD on 2026-12-16, up 18.0% on the day. Susquehanna began coverage with a Positive rating and a $150 price target, citing low-latency demand for its fast AI chips. Intraday reports cited gains of about 8-12% in the session, so the close is larger than those intraday figures.",
+          "url": "https://www.fool.com/investing/2026/12/16/why-cerebras-stock-is-soaring-today/",
+          "source": "The Motley Fool (also Benzinga, Investing.com, Yahoo Finance)",
+          "published_at": "2026-12-16",
+          "date_precision": "day",
+          "score": 66,
+          "why_it_matters": "An analyst initiation drove a large move in a recent AI-chip listing. It is a single broker's view, so it is a sentiment catalyst and not a fundamental one.",
+          "ticker": "CBRS",
+          "new_price": 128.59,
+          "currency": "USD",
+          "change_pct": 18
+        },
+        {
+          "story_key": "google-tpu-v10-emib-cowos",
+          "title": "Report: Google TPU v10 may use hybrid TSMC CoWoS and Intel EMIB packaging via MediaTek",
+          "summary": "Digitimes reported on Dec 15 that MediaTek plans to use a hybrid packaging approach for Google's next-generation TPU v10, combining TSMC CoWoS with Intel's EMIB. Digitimes says TPU v10 may be the first pilot, with MediaTek's TPU v9 expected in mass production in Q1 2028. This would give Google a second packaging source. This is a press report and is not confirmed by the companies.",
+          "url": "https://wccftech.com/google-tpu-v10-hybrid-packaging-tech-mediatek-combines-intel-emib-tsmc-cowos/",
+          "source": "Wccftech (citing Digitimes)",
+          "published_at": "2026-12-15",
+          "date_precision": "day",
+          "score": 61,
+          "why_it_matters": "If confirmed, it touches the packaging bottleneck. It would be a second-source win for Intel's foundry and packaging business and a demand signal for TSMC CoWoS, Google and MediaTek. It is unconfirmed.",
+          "ticker": null,
+          "new_price": null,
+          "currency": null,
+          "change_pct": null
+        },
+        {
+          "story_key": "openai-credit-line-banks-balk",
+          "title": "Banks reportedly balk at expanding OpenAI's $5.2B credit line ahead of IPO",
+          "summary": "A ZeroHedge report says banks are reluctant to expand OpenAI's $5.2B credit line ahead of its planned IPO. The report says the earlier funding round was pitched in October at about $30B and a $1.4T valuation. This is a single-source report and is unconfirmed.",
+          "url": "https://www.zerohedge.com/markets/funding-channels-are-closing-banks-balk-expanding-openais-52-billion-credit-line-ahead-its",
+          "source": "ZeroHedge",
+          "published_at": "2026-12-16",
+          "date_precision": "day",
+          "score": 58,
+          "why_it_matters": "If accurate, financing for frontier labs is getting harder to raise. That matters for the compute buyers that the chip, neocloud and data-center layers depend on. It is unconfirmed.",
+          "ticker": null,
+          "new_price": null,
+          "currency": null,
+          "change_pct": null
+        }
+      ],
+      "sources_checked": [
+        {
+          "source": "Price script",
+          "status": "ok",
+          "count": 99
+        },
+        {
+          "source": "Web search: lab news",
+          "status": "ok",
+          "count": 10
+        },
+        {
+          "source": "Web search: chips",
+          "status": "ok",
+          "count": 10
+        },
+        {
+          "source": "Web search: memory",
+          "status": "ok",
+          "count": 10
+        },
+        {
+          "source": "Web search: data centers",
+          "status": "ok",
+          "count": 10
+        },
+        {
+          "source": "Web search: financing",
+          "status": "ok",
+          "count": 10
+        },
+        {
+          "source": "Web search: policy",
+          "status": "ok",
+          "count": 10
+        },
+        {
+          "source": "Web search: earnings",
+          "status": "ok",
+          "count": 7
+        },
+        {
+          "source": "Web search: price moves",
+          "status": "ok",
+          "count": 10
+        },
+        {
+          "source": "Web search: price move causes",
+          "status": "ok",
+          "count": 12
+        }
+      ]
+    },
+    "news": {
+      "collector": "news",
+      "window": {
+        "start": "2026-12-15T20:52:53Z",
+        "end": "2026-12-16T20:52:53Z"
+      },
+      "collector_summary": "Google announced Gemini Titanium, a frontier cybersecurity model, on 16 Dec 2026 (16:00 UTC per Google's blog), with access limited to vetted partners rather than general release. Anthropic published seven policy principles for laws embedding independent evaluators in frontier AI labs and a report on a Russia-linked recruitment operation; both primary pages carry 15 Dec dates, so their timing relative to the window is not fully confirmed. Several other releases (DeepSeek V4.1 Flash 1214, Nvidia Nemotron 3.5 Decision, Gemini agent, GPT-6.3 Astra, Cloudflare deal) fall before the window start and were excluded.",
+      "candidates_considered": 27,
+      "items": [
+        {
+          "story_key": "google-gemini-titanium-cyber-model",
+          "title": "Google introduces Gemini Titanium, a frontier cybersecurity model",
+          "summary": "Google announced Gemini Titanium, its frontier cybersecurity model for vulnerability discovery, patching and red teaming. Per Google's blog, it is for defensive security work; Google's X post says it is rolling out to selected partners. Secondary reporting (VentureBeat, CNBC) says Google has no plans for general public release and that a partner channel runs through Wiz; one VentureBeat report credits the model with finding more than 100 critical vulnerabilities in 48 hours during tester use (that figure is reported, not independently verified).",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+          "source": "Google (Google blog; Google AI on X)",
+          "published_at": "2026-12-16T16:00:00Z",
+          "date_precision": "minute",
+          "score": 84,
+          "why_it_matters": "A frontier model aimed at cyber defense that is gated to vetted partners signals how labs are restricting dual-use capabilities; teams in security should watch access terms rather than assume availability.",
+          "status": "announced; limited rollout to selected/vetted partners (not generally available)",
+          "area": "Model releases",
+          "caveats": "Access, pricing and performance claims come from Google; the 100+ vulnerabilities figure is from VentureBeat's reporting of tester results and is not independently confirmed. Benchmarks were not checked."
+        },
+        {
+          "story_key": "anthropic-embedded-evaluator-policy-principles",
+          "title": "Anthropic publishes seven principles for laws embedding independent evaluators in frontier AI companies",
+          "summary": "Anthropic set out seven policy principles for laws that would place independent evaluators inside frontier AI companies, covering access, independence, public reporting and government action. It urges policymakers to pass such laws in 2027 and says embedded evaluation should be required across the industry. Secondary coverage cites a 10^25 FLOP model threshold in the proposal; this was not verified on the primary page text.",
+          "url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators",
+          "source": "Anthropic",
+          "published_at": "2026-12-15T00:00:00Z",
+          "date_precision": "day",
+          "score": 58,
+          "why_it_matters": "Proposed legal requirements for embedded third-party evaluators could affect how frontier labs grant access for safety testing and what public reporting teams may need to produce.",
+          "status": "announced (policy proposal; no law passed)",
+          "area": "Industry: products, infrastructure, and policy",
+          "caveats": "The page metadata gives published_time 2026-12-15T00:00Z (a date-only value) and modified_time 2026-12-15T21:35Z. The first publication time is not confirmed to fall after the window start (20:52Z on 15 Dec), so inclusion is provisional. This is a policy proposal by one company, not enacted regulation."
+        },
+        {
+          "story_key": "anthropic-openai-meta-russia-recruitment-disruption",
+          "title": "Anthropic, OpenAI and Meta report disrupting a Russia-linked AI-enabled recruitment operation",
+          "summary": "Anthropic published a report on disrupting a deceptive recruitment operation that used Claude to recruit foreign nationals for Russia's war against Ukraine. OpenAI and Meta reported parallel disruptions of the same network, which Anthropic describes as part of an effort across their services. Secondary coverage describes a Moscow-based network of at least 52 operators (MLQ.ai) and names Skala Technologies; these details are not verified on the primary pages.",
+          "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+          "source": "Anthropic (joint disclosure with OpenAI and Meta)",
+          "published_at": "2026-12-15T00:00:00Z",
+          "date_precision": "day",
+          "score": 50,
+          "why_it_matters": "A concrete case of AI tools used in influence and recruitment operations, with providers sharing detection findings; relevant to trust-and-safety and abuse-monitoring practice.",
+          "status": "announced (threat report; disruption of accounts)",
+          "area": "Industry: products, infrastructure, and policy",
+          "caveats": "Primary page metadata gives published_time 2026-12-15T00:00Z (date only) and modified_time 2026-12-16T16:34Z. Secondary outlets variously date the disclosure to 15 or 16 Dec, so the exact publication time is unconfirmed. The OpenAI and Meta primary reports were not read; their claims are attributed to those companies only via secondary reporting."
+        },
+        {
+          "story_key": "anthropic-sign-in-with-claude-beta",
+          "title": "Anthropic launches Sign in with Claude beta for plugins, apps and websites",
+          "summary": "Anthropic launched a beta that lets developers add Claude as a sign-in and sign-up option for plugins, apps and websites. Anthropic named 22 plugins at launch (including Airtable, Vercel, Zapier and WordPress.com), with HubSpot and Plaud listed as coming soon. The beta covers Free, Pro, Max, Ultra and Team plans and handles account creation and login only, with no Claude credits or plan usage shared.",
+          "url": "https://claude.com/resources/articles/connect-plugins-with-claude-account",
+          "source": "Anthropic (Claude developer resources); secondary: 9to5Mac, Unite.AI, TheNextWeb",
+          "published_at": "2026-12-16T00:00:00Z",
+          "date_precision": "day",
+          "score": 42,
+          "why_it_matters": "Developers building plugins or apps on Claude gain a native authentication path; the beta limits what plan data is shared, which affects how integrations gate features.",
+          "status": "beta",
+          "area": "Industry: products, infrastructure, and policy",
+          "caveats": "Launch is dated 16 Dec 2026 by secondary sources and by the Claude resource page ('available today in beta'), but no exact time is given, so it may fall before or after the window end (20:52Z). The list of 22 plugins is as Anthropic named it per secondary reporting; the full Anthropic changelog was not read."
+        }
+      ],
+      "sources_checked": [
+        {
+          "source": "Google blog; Anthropic newsroom; OpenAI, Microsoft, NVIDIA and other vendor announcements; aggregators (llm-stats, LLM Gateway, BenchLM, AI Flash Report) used for discovery only",
+          "status": "searched and read primaries for items in and near window; aggregator release lists not treated as evidence",
+          "count": 1
+        },
+        {
+          "source": "Research papers and benchmarks",
+          "status": "searched arXiv cs.AI new listings (announced Wed 16 Dec 2026, 453 entries) and benchmark-paper pages; individual papers were not read in full and none was confirmed in window as a notable item",
+          "count": 0
+        },
+        {
+          "source": "Open-source models and tools",
+          "status": "searched; NVIDIA Nemotron 3.5 Decision (open 8B, NVIDIA technical blog dated 2026-12-15T16:00Z) is before window start and excluded; Qwen-Image-2.1 and other open releases have no in-window date confirmed",
+          "count": 0
+        },
+        {
+          "source": "Industry: products, infrastructure, and policy",
+          "status": "searched; Anthropic policy principles and Russia-recruitment report carry 15 Dec dates (provisional), Sign in with Claude beta dated 16 Dec (day precision); Cloudflare $8.6B deal (8 Dec), Microsoft AI safety white paper (8 Dec), Gemini agent (14 Dec) and OpenAI GPT-6.3 Astra (11 Dec) are outside window and excluded; OpenAI Beal's conjecture manuscript dated 14-15 Dec by secondary sources with no primary read, excluded",
+          "count": 3
+        }
+      ]
+    }
+  },
+  "client_checks": {
+    "social_media": {
+      "passed": true,
+      "problems": []
+    },
+    "video": {
+      "passed": true,
+      "problems": []
+    },
+    "stocks": {
+      "passed": true,
+      "problems": []
+    },
+    "news": {
+      "passed": false,
+      "problems": [
+        "sources not checked (full pass required): Model releases"
+      ]
+    }
+  },
+  "roster": {
+    "social_media": {
+      "name": "Social Media Collector",
+      "status": "beta",
+      "in_run": true
+    },
+    "gpu_pricing": {
+      "name": "GPU Pricing Collector",
+      "status": "planned",
+      "in_run": false
+    },
+    "video": {
+      "name": "Video Collector",
+      "status": "beta",
+      "in_run": true
+    },
+    "stocks": {
+      "name": "Stocks Collector",
+      "status": "beta",
+      "in_run": true
+    },
+    "news": {
+      "name": "News Collector",
+      "status": "beta",
+      "in_run": true
+    }
+  }
+}
