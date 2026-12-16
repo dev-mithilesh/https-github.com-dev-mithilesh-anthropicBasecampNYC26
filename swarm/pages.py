@@ -14,6 +14,7 @@ and the search script builds results with textContent, never innerHTML.
 Usage: python swarm/pages.py <site_dir>
 """
 
+import hashlib
 import html
 import json
 import re
@@ -22,6 +23,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 TITLE = "AI News Swarm"
+
+# Content hashes for the asset links (?v=...); set by build_site before any page is written.
+ASSET_VERSIONS = {"css": "0", "js": "0", "search": "0"}
 
 # Our own diagram from docs/ (trusted, not run data). Inlined so it also works inside demo.html.
 ARCH_SVG = Path(__file__).resolve().parent.parent / "docs" / "architecture.svg"
@@ -213,7 +217,7 @@ def page(title: str, body: str, runs: list, current: str, prefix: str) -> str:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
-<link rel="stylesheet" href="{prefix}assets/style.css">
+<link rel="stylesheet" href="{prefix}assets/style.css?v={ASSET_VERSIONS['css']}">
 </head>
 <body>
 <div class="bg-grid"></div>
@@ -234,8 +238,8 @@ def page(title: str, body: str, runs: list, current: str, prefix: str) -> str:
 </main>
 {arch_dialog}
 <script>window.SWARM_PREFIX = {json.dumps(prefix)};</script>
-<script src="{prefix}data/search.js"></script>
-<script src="{prefix}assets/app.js"></script>
+<script src="{prefix}data/search.js?v={ASSET_VERSIONS['search']}"></script>
+<script src="{prefix}assets/app.js?v={ASSET_VERSIONS['js']}"></script>
 </body>
 </html>"""
 
@@ -446,10 +450,18 @@ def demo_page(runs: list, index: list) -> str:
 </html>"""
 
 
+def content_version(text: str) -> str:
+    """Short hash of a file's content, added to its link (?v=...) so a changed file is never served from an
+    old browser cache. GitHub Pages lets browsers keep each file for 10 minutes, so without this a new page
+    can run next to an old cached app.js (e.g. a new button with no script behind it)."""
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:10]
+
+
 def build_site(site: Path) -> list:
     runs = load_runs(site)
     (site / "assets").mkdir(parents=True, exist_ok=True)
     (site / "runs").mkdir(parents=True, exist_ok=True)
+    (site / "data").mkdir(exist_ok=True)
     (site / "assets" / "style.css").write_text(CSS)
     (site / "assets" / "app.js").write_text(JS)
     (site / ".nojekyll").write_text("")
@@ -463,9 +475,13 @@ def build_site(site: Path) -> list:
                 index.append({"run_id": rid, "run_label": rl, "collector": label(s.get("collector", ""), s.get("name")),
                               "anchor": anchor(s.get("collector", ""), it.get("story_key") or ""), "title": it.get("title") or "", "source": it.get("source") or "",
                               "score": it.get("score"), "text": (text + " " + rl + " " + s.get("collector", "")).lower()})
+    search_js = "window.SWARM_INDEX = " + json.dumps(index, ensure_ascii=True) + ";\n"
+    (site / "data" / "search.js").write_text(search_js)
+    ASSET_VERSIONS.update(css=content_version(CSS), js=content_version(JS), search=content_version(search_js))
+    for r in runs:
+        rid = r.get("run_id", "")
+        rl = nice_time(r.get("created_at", ""))
         (site / "runs" / f"{rid}.html").write_text(page(f"{TITLE}: {rl}", run_body(r), runs, rid, "../"))
-    (site / "data").mkdir(exist_ok=True)
-    (site / "data" / "search.js").write_text("window.SWARM_INDEX = " + json.dumps(index, ensure_ascii=True) + ";\n")
     if runs:
         body = run_body(runs[0])
         current = runs[0].get("run_id", "")
