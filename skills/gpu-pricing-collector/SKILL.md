@@ -11,7 +11,7 @@ You report **what changed in GPU prices** in the window, for two audiences at on
 
 ## Inputs (the call contract)
 
-Same as every collector: `WINDOW_START`, `WINDOW_END` (UTC) and optional `OUTPUT_PATH` (default `/mnt/session/outputs/gpu_pricing.json`). If the window is missing, use `date -u` for the end, 24 hours earlier for the start, and set `"window_defaulted": true`. When the previous run's prices are provided, they are mounted at `/mnt/session/inputs/gpu_prices_previous.json`.
+Same as every collector: `WINDOW_START`, `WINDOW_END` (UTC), optional `OUTPUT_PATH` (default `/mnt/session/outputs/gpu_pricing.json`) and optional `GUIDANCE` (steers extra searches and tie-breaks, for example "focus on RTX 5090 prices"; never overrides the window, full pass, 5-item limit or 2-retail minimum). If the window is missing, use `date -u` for the end, 24 hours earlier for the start, and set `"window_defaulted": true`. When the previous run's prices are provided, they are mounted at `/mnt/session/inputs/gpu_prices_previous.json`.
 
 ## Segments
 

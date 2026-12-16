@@ -146,11 +146,13 @@ def pick_window(state: dict, hours: float | None) -> tuple[datetime, datetime, s
     return end - timedelta(hours=24), end, "first run: last 24 hours"
 
 
-def call_message(spec: dict, start: datetime, end: datetime) -> str:
+def call_message(spec: dict, start: datetime, end: datetime, guidance: str = "") -> str:
     """The call contract every collector accepts; the coordinator sends the same shape."""
-    return (f"Collect for this window and follow your skill: a full pass of every source, then only your top 5.\n"
-            f"WINDOW_START={iso_z(start)}\nWINDOW_END={iso_z(end)}\n"
-            f"OUTPUT_PATH=/mnt/session/outputs/{spec['output_file']}")
+    msg = (f"Collect for this window and follow your skill: a full pass of every source, then only your top 5.\n"
+           f"WINDOW_START={iso_z(start)}\nWINDOW_END={iso_z(end)}\n"
+           f"OUTPUT_PATH=/mnt/session/outputs/{spec['output_file']}")
+    guidance = " ".join((guidance or "").split())
+    return msg + (f"\nGUIDANCE={guidance}" if guidance else "")
 
 
 def run_session(client: Anthropic, spec: dict, agent, environment_id: str,
