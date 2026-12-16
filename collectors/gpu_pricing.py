@@ -1,8 +1,8 @@
 """GPU Pricing Collector: agent definition (owner: Gio / thegiomancer).
 
-Status: PLANNED (scaffold only, not provisioned). run_collector.py refuses to run it until
-status changes to "beta". The build plan is collectors/plans/gpu_pricing.md; it follows the same
-method as the Social Media Collector prototype with a different subject and intake parameters.
+Status: beta. Built from collectors/plans/gpu_pricing.md with the same method as the Social Media
+Collector prototype, with a different subject and intake parameters. Comparing against the previous
+run's prices (plan step G2) is not wired yet, so current prices are reported as baseline items.
 
 Two segments: cloud GPU rental prices (enterprise and data-center GPUs, AWS included) and retail
 graphics cards in the 16 to 32 GB VRAM range (consumer NVIDIA cards first). At least 2 of the 5
@@ -11,7 +11,7 @@ items returned must be retail.
 
 SPEC = {
     "key": "gpu_pricing",
-    "status": "planned",
+    "status": "beta",
     "name": "GPU Pricing Collector",
     "description": (
         "Collects the top 5 GPU pricing news items for a given UTC window across two segments: "

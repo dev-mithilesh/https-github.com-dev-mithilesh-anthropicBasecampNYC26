@@ -44,7 +44,7 @@ person --(one input: optional guidance)--> swarm/run_swarm.py
         +---------------+---------------+---------------+---------------+---------------+
         v               v               v               v               v               v
   Social Media        Video           Stocks           News        GPU Pricing    (more collectors)
-     (beta)           (beta)      (beta, wrapper)  (beta, wrapper)  (planned)
+     (beta)           (beta)      (beta, wrapper)  (beta, wrapper)    (beta)
         +---------- each writes /mnt/session/outputs/<key>.json -----------+
                                               |  Swarmmaster checks, de-duplicates, writes report.json
                                               v
@@ -165,7 +165,7 @@ Every collector follows the same method. The Social Media Collector is the **fir
 | Collector | Owner | Status | Model | Sources | Lane rules |
 |---|---|---|---|---|---|
 | Social Media (`social_media`) | Gio | Beta: prototype and reference | Haiku 5.5, medium, reasoning | Hacker News, Lobsters, Anthropic News, Claude Blog, Claude Platform release notes, Claude Code releases, web search for X, Reddit and LinkedIn chatter | At most 2 Anthropic items; the best official Anthropic item keeps a reserved slot |
-| GPU Pricing (`gpu_pricing`) | Gio | Planned (`collectors/plans/gpu_pricing.md`) | Haiku 5.5, medium, reasoning | Retail cards with 16 to 32 GB of VRAM via web search and retailer pages (optional Best Buy API); cloud GPU prices from AWS price files and What's New, the SkyPilot catalog and Vast.ai | At least 2 of 5 items retail |
+| GPU Pricing (`gpu_pricing`) | Gio | Beta: skill finished, live test passing; price history (plan step G2) not wired yet, so current prices are baseline items (`collectors/plans/gpu_pricing.md`) | Haiku 5.5, medium, reasoning | Retail cards with 16 to 32 GB of VRAM via web search and retailer pages (optional Best Buy API); cloud GPU prices from AWS price files and What's New, the SkyPilot catalog and Vast.ai | At least 2 of 5 items retail |
 | Stocks (`stocks`) | Mithilesh (skill); spec by Gio | Beta wrapper: `collectors/stocks.py` uses `skills/stocks-collector/` unchanged and replies in the call contract | Haiku 5.5, medium, reasoning | The skill's price script (whole universe) plus its themed web searches (labs, chips, memory, data centers, financing, policy, earnings) | News and moves only, no buy, sell or growth picks; every number from the script or a source read in the session |
 | Video (`video`) | Kevin | Beta: live run and coordinator test passing | Haiku 5.5, medium, reasoning | 29 vetted AI YouTube channels via RSS (independent news, research explainers, tool reviewers, 4 official labs), with descriptions; subscriber counts from channel pages | At most 1 item per channel; Shorts, livestreams and off-topic videos dropped; lengths unverified in the cloud sandbox (YouTube bot check) |
 | News (`news`) | `pavan4awsus-debug` (skill); spec by Gio | Beta wrapper: `collectors/news.py` uses `skills/news-collector/` (PR #5) unchanged and replies in the call contract | Haiku 5.5, medium, reasoning | Model releases, research papers and benchmarks, open-source models and tools, industry, infrastructure and policy; original sources as the record | Only items inside the window; secondary-only reports labeled |
