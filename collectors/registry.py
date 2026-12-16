@@ -29,8 +29,10 @@ It writes its JSON to OUTPUT_PATH (the coordinator shares the same filesystem) a
 'Wrote <OUTPUT_PATH>' plus the same JSON in one json code block. The JSON always has: collector,
 window, collector_summary, candidates_considered, items (at most 5, each with story_key, title,
 summary, url, source, published_at, score, why_it_matters), sources_checked.
-Send every collector the SAME window. Use story_key and URLs to remove the same story reported by
-two collectors."""
+Send every collector the SAME window. Every collector does a full pass of all its sources on every
+call, so never ask a collector to shorten, sample or skip sources. Each collector returns only its
+top 5 weighted items plus its own short summary. Use story_key and URLs to remove the same story
+reported by two collectors."""
 
 
 def load_specs() -> dict:

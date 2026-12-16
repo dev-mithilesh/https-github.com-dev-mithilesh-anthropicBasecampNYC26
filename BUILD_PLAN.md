@@ -26,7 +26,7 @@ These are the examples mentioned at the table. We can merge, split or drop any o
 | Stocks | Market moves for AI-related companies | `stocks-collector` | Which tickers? What counts as a notable move? |
 | Social media | What people are saying about AI | `social-collector` | Which platforms? Can we get access in the time we have? |
 | AI announcements | General info and announcements around AI (launches, model releases, company news) | `ai-announcements-collector` | How is this different from News? Official blogs and changelogs only? |
-| GPU pricing | Pricing of GPUs from Amazon | `gpu-pricing-collector` | AWS GPU instance pricing (EC2), or GPUs sold on Amazon.com? |
+| GPU pricing | Pricing of GPUs from Amazon. *Update 2026-12-16: broadened to retail cards with 16 to 32 GB of VRAM plus cloud GPU rentals (AWS and others); at least 2 of 5 items retail* | `gpu-pricing-collector` | Watch list, AMD or not, used prices or not (see the GPU plan) |
 
 ## How it maps onto the starter code
 
@@ -52,6 +52,7 @@ The starter in this repo is wired for the Deal Desk card. Rough mapping of what 
 Collector method, as built in the prototype:
 
 - **Minimal agent, knowledge in the skill:** a short system prompt and the team's collector model, **Claude Haiku 5.5 at medium effort with reasoning** (`{"id": "claude-haiku-5-5", "effort": "medium"}`; Managed Agents runs reasoning by default). Sonnet 5.5 only if a collector really needs more judgment.
+- **Full pass every time:** each collector checks every one of its sources on every run, whoever calls it; its output lists every source it checked, and the run fails the check if one is missing.
 - **Weighted, at most 5 items:** each collector scores every candidate with its own weighting (relevance, source authority and reach, discussion, breaking news, plus lane-specific parts) and returns only the best 5. Fewer is fine; never pad.
 - **Its own summary:** each collector writes a 2 to 3 sentence `collector_summary`.
 - **Window:** from the end of the last successful run to now; the first run (manual or queued) covers the last 24 hours. The coordinator should own the window later and pass the same one to every collector.
@@ -59,7 +60,7 @@ Collector method, as built in the prototype:
 - **Checked:** `collectors/run_collector.py` checks each output (item cap, URL and in-window date on every item, summary present, any lane-specific cap) and only a passing run moves the window forward.
 - **One item per story:** collectors de-duplicate by story, not by link, and tag each item with a `story_key` so the coordinator can also drop a story two collectors both report.
 - **Ready for the coordinator:** every collector takes the same call contract (`WINDOW_START`, `WINDOW_END`, `OUTPUT_PATH`), has a `description` the coordinator reads to pick it, and is listed in `collectors/registry.py`, which builds the coordinator's roster. `collectors/test_coordinator_call.py` proves a collector answers a coordinator's call correctly.
-- **Next collector:** the Amazon GPU Pricing Collector is planned in `collectors/plans/gpu_pricing.md` (scaffolded, not yet built).
+- **Next collector:** the GPU Pricing Collector is planned in `collectors/plans/gpu_pricing.md` (scaffolded, not yet built). It covers retail graphics cards with 16 to 32 GB of VRAM (consumer NVIDIA cards first) and cloud GPU rental prices, not only Amazon, and at least 2 of its 5 items must be retail.
 
 ## Proposed report shape
 
@@ -97,7 +98,7 @@ Correction (2026-12-16): this template has no `acceptance.txt` checker; that exi
 | Stocks collector | _open_ |
 | Social media collector | Gio (prototype, beta) |
 | AI announcements collector | _open_ |
-| GPU pricing collector | Gio (planned; scaffold in `collectors/plans/gpu_pricing.md`) |
+| GPU pricing collector (retail 16 to 32 GB cards plus cloud) | Gio (planned; scaffold in `collectors/plans/gpu_pricing.md`) |
 | Demo and acceptance check | _open_ |
 
 ## Housekeeping

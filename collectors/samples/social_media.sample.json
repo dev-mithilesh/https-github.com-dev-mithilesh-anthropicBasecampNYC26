@@ -1,28 +1,28 @@
 {
   "collector": "social_media",
   "window": {
-    "start": "2026-12-15T19:59:28Z",
-    "end": "2026-12-16T19:59:28Z"
+    "start": "2026-12-15T20:13:24Z",
+    "end": "2026-12-16T20:13:24Z"
   },
   "window_defaulted": false,
-  "collector_summary": "The AI community spent the window on Google's Gemini launches (Gemini Titanium for frontier cyber defense and Gemini Decision 2) and Google's reported $1B FTC settlement over AI Mode in schools. Anthropic announced work with Arm on the Model Hardware Standard for AI agents on physical devices, and shipped Claude Code releases v2.1.349 and v2.1.350; its Dec 15 posts on a disrupted Russia-linked Claude recruitment operation and on policy principles for independent evaluators also fell in the window but scored lower.",
-  "candidates_considered": 222,
+  "collector_summary": "The community's biggest AI threads in this window were Google's Gemini model launches (Gemini Titanium and Gemini Decision 2), the $1B Google FTC settlement over AI Mode, and a Hacker News call (1135 points) urging Congress to protect open-source and open-weight AI. Anthropic's in-window official posts were a Model Hardware Standard partnership with Arm (Dec 16), plus Dec 15 posts on a Russia-linked Claude misuse disruption, policy principles for independent evaluators, and an Economic Index report; Claude Code shipped v2.1.349 and v2.1.350 on Dec 16.",
+  "candidates_considered": 228,
   "items": [
     {
-      "story_key": "google-gemini-titanium-frontier-cyber-defense",
-      "title": "Google introduces Gemini Titanium for frontier cyber defense",
-      "summary": "Google announced Gemini Titanium, a model aimed at frontier cyber defense work.",
+      "story_key": "google-gemini-titanium-cyber-defense",
+      "title": "Google unveils Gemini Titanium for frontier cyber defense",
+      "summary": "Google published a Gemini Titanium announcement focused on frontier cyber defense, which drew 524 points and 241 comments on Hacker News.",
       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
       "source": "Hacker News",
-      "published_at": "2026-12-16T16:00:00Z",
+      "published_at": "2026-12-16T16:03:28Z",
       "date_precision": "time",
       "engagement": {
-        "points": 510,
-        "comments": 235
+        "points": 524,
+        "comments": 241
       },
       "anthropic": false,
       "status": "Confirmed",
-      "why_it_matters": "A new frontier model aimed at security work signals where the major labs are putting their next capabilities.",
+      "why_it_matters": "A new frontier model aimed at security work signals where Google is pushing its top models next.",
       "score": 85,
       "score_breakdown": {
         "relevance": 30,
@@ -38,18 +38,18 @@
     {
       "story_key": "google-ftc-ai-mode-settlement",
       "title": "Google to pay $1B and let schools opt out of AI Mode in FTC settlement",
-      "summary": "Google agreed to pay $1 billion and let schools opt out of AI Mode under an FTC settlement, per the Reuters headline.",
+      "summary": "Google agreed to pay $1 billion in an FTC settlement that lets schools opt out of AI Mode, per Reuters.",
       "url": "https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/",
       "source": "Hacker News",
       "published_at": "2026-12-16T15:54:59Z",
       "date_precision": "time",
       "engagement": {
-        "points": 408,
-        "comments": 162
+        "points": 422,
+        "comments": 168
       },
       "anthropic": false,
-      "status": "Unverified",
-      "why_it_matters": "A regulator-driven settlement over AI search features could shape how AI products are offered to schools and other users.",
+      "status": "Confirmed",
+      "why_it_matters": "A regulator-imposed opt-out for AI features in schools sets a concrete precedent for AI product rules.",
       "score": 85,
       "score_breakdown": {
         "relevance": 30,
@@ -60,25 +60,24 @@
       },
       "also_seen_at": [
         "https://news.ycombinator.com/item?id=50921426",
-        "https://www.nytimes.com/2026/12/16/technology/google-search-ai-schools.html",
-        "https://news.ycombinator.com/item?id=50922659"
+        "https://www.nytimes.com/2026/12/16/technology/google-search-ai-schools.html"
       ]
     },
     {
-      "story_key": "google-gemini-decision-2-model",
-      "title": "Gemini Decision 2: A frontier decision model",
-      "summary": "Google published Gemini Decision 2, which it describes as a frontier decision model.",
+      "story_key": "google-gemini-decision-2",
+      "title": "Google announces Gemini Decision 2",
+      "summary": "Google published a Gemini model post titled Gemini Decision 2, which drew 600 points and 175 comments on Hacker News.",
       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
       "source": "Hacker News",
-      "published_at": "2026-12-15T21:00:00Z",
+      "published_at": "2026-12-15T22:07:20Z",
       "date_precision": "time",
       "engagement": {
-        "points": 598,
+        "points": 600,
         "comments": 175
       },
       "anthropic": false,
       "status": "Confirmed",
-      "why_it_matters": "A new Google model release drew the most community attention of the window.",
+      "why_it_matters": "A new Gemini model release keeps the frontier-model race between Google and its rivals moving.",
       "score": 75,
       "score_breakdown": {
         "relevance": 30,
@@ -92,20 +91,47 @@
       ]
     },
     {
+      "story_key": "open-weight-ai-congress-letter",
+      "title": "Call for Congress to protect open-source and open-weight AI",
+      "summary": "A group called on Congress to protect open-source and open-weight AI, which became the top Hacker News story of the window with 1135 points and 382 comments.",
+      "url": "https://openintelligence.foundation/protect-open-models/",
+      "source": "Hacker News",
+      "published_at": "2026-12-16T00:36:57Z",
+      "date_precision": "time",
+      "engagement": {
+        "points": 1135,
+        "comments": 382
+      },
+      "anthropic": false,
+      "status": "Confirmed",
+      "why_it_matters": "A policy push on open-weight models could shape the rules for who can publish and run frontier AI.",
+      "score": 75,
+      "score_breakdown": {
+        "relevance": 30,
+        "authority": 20,
+        "discussion": 15,
+        "breaking": 10,
+        "anthropic": 0
+      },
+      "also_seen_at": [
+        "https://news.ycombinator.com/item?id=50913048"
+      ]
+    },
+    {
       "story_key": "anthropic-model-hardware-standard-arm",
-      "title": "Advancing the Model Hardware Standard with Arm",
-      "summary": "Anthropic said it is working with Arm and HHMI Janelia to expand the range of physical devices AI agents can operate through the Model Hardware Standard.",
+      "title": "Anthropic advances the Model Hardware Standard with Arm",
+      "summary": "Anthropic announced a partnership with Arm and HHMI Janelia to expand the Model Hardware Standard.",
       "url": "https://www.anthropic.com/news/model-hardware-standard-arm",
       "source": "Anthropic News",
-      "published_at": "2026-12-16T00:00:00Z",
+      "published_at": "2026-12-16",
       "date_precision": "day",
       "engagement": {
-        "points": 8,
+        "points": 9,
         "comments": 2
       },
       "anthropic": true,
       "status": "Confirmed",
-      "why_it_matters": "It extends agent tooling from software into physical hardware, with a chip architecture partner involved.",
+      "why_it_matters": "Anthropic is working with chip designers on hardware standards for AI models, a sign of deeper infrastructure work.",
       "score": 72,
       "score_breakdown": {
         "relevance": 30,
@@ -117,30 +143,6 @@
       "also_seen_at": [
         "https://news.ycombinator.com/item?id=50921499"
       ]
-    },
-    {
-      "story_key": "anthropic-claude-code-v2-1-350-release",
-      "title": "Claude Code v2.1.350 released",
-      "summary": "Anthropic published Claude Code release v2.1.350 on GitHub; v2.1.349 had shipped earlier the same day.",
-      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.350",
-      "source": "Claude Code Releases",
-      "published_at": "2026-12-16T19:45:09Z",
-      "date_precision": "time",
-      "engagement": null,
-      "anthropic": true,
-      "status": "Confirmed",
-      "why_it_matters": "An ongoing update to Anthropic's coding agent, the product most developers in this community use Claude through.",
-      "score": 70,
-      "score_breakdown": {
-        "relevance": 15,
-        "authority": 25,
-        "discussion": 0,
-        "breaking": 20,
-        "anthropic": 10
-      },
-      "also_seen_at": [
-        "https://github.com/anthropics/claude-code/releases/tag/v2.1.349"
-      ]
     }
   ],
   "sources_checked": [
@@ -148,55 +150,43 @@
       "source": "Hacker News",
       "status": "ok",
       "items_in_window": 209,
-      "note": "Algolia search_by_date for 8 queries, merged by objectID. The first attempt returned HTTP 400 from an unencoded numericFilters value; the re-run with URL encoding succeeded. Stories are not all AI-related; the filter above is applied only at ranking time."
+      "note": "8 Algolia search_by_date queries (AI, LLM, Anthropic, Claude, OpenAI, Gemini, AI agents, AI model), merged by objectID; all created inside the window. Most are not AI or are low-signal; top AI stories scored."
     },
     {
       "source": "Lobsters",
       "status": "ok",
       "items_in_window": 4,
-      "note": "Tag ai feed has 25 items; 4 fall in the window and all score 10 or lower, mostly non-AI."
+      "note": "Only 4 items in window, all low score (1 to 10); none in the top 5."
     },
     {
       "source": "Anthropic News",
       "status": "ok",
-      "items_in_window": 3,
-      "note": "Found in window: Advancing the Model Hardware Standard with Arm (Dec 16), Disrupting the use of Claude in a deceptive recruitment operation for Russia's war in Ukraine (Dec 15), Policy principles for embedding independent evaluators in frontier AI companies (Dec 15). Those last two are day-level dates and were not scored into the top 5. Anthropic Economic Index report: Undercurrents has page datePublished 2026-12-15T00:00:00Z, before window start, so it is excluded. Claude's Constitution page shows no publish date and is excluded."
+      "items_in_window": 4,
+      "note": "Dec 16: Model Hardware Standard with Arm. Dec 15: Russia recruitment disruption (Security), policy principles for independent evaluators (Policy), Economic Index Undercurrents report. Only the Arm item made the top 5 (reserved Anthropic slot)."
     },
     {
       "source": "Claude Blog",
-      "status": "empty",
-      "items_in_window": 0,
-      "note": "Page fetched, but no dated post entries could be parsed from the HTML; the newest dated text found was November 20, 2026."
+      "status": "ok",
+      "items_in_window": 7,
+      "note": "Day-level dates Dec 15 and Dec 16 only (product and how-to posts); none scored in the top 5."
     },
     {
       "source": "Claude Platform Release Notes",
       "status": "ok",
-      "items_in_window": 3,
-      "note": "Dec 16: OpenTelemetry export out of beta. Dec 15: Claude API restrictions in limited Managed Agents sandboxes; API tracing on Claude Models on Google Cloud. Not in top 5."
+      "items_in_window": 2,
+      "note": "Dec 16 OpenTelemetry export out of beta; Dec 15 API rejecting calls from Managed Agents sandboxes. Developer notes, not top 5."
     },
     {
       "source": "Claude Code Releases",
       "status": "ok",
-      "items_in_window": 3,
-      "note": "v2.1.348 (2026-12-15T20:07:02Z), v2.1.349 (2026-12-16T18:15:07Z), v2.1.350 (2026-12-16T19:45:09Z). Only v2.1.350 is in the top 5."
+      "items_in_window": 2,
+      "note": "v2.1.349 (2026-12-16T18:15:07Z) and v2.1.350 (2026-12-16T19:45:09Z). v2.1.348 at 20:07Z Dec 15 is before window start. Not in top 5."
     },
     {
       "source": "Web search",
       "status": "ok",
       "items_in_window": 0,
-      "note": "3 queries (AI news today; Anthropic Claude announcement; new AI model release). No result showed an exact publish time inside the window. A snippet from the Anthropic newsroom listed Claude Fable 5.2 and Claude Mythos 5.2 launches, but I could not confirm that item on the Anthropic news page I fetched, so it is not reported."
-    },
-    {
-      "source": "Reuters (FTC settlement link)",
-      "status": "failed",
-      "items_in_window": null,
-      "note": "curl returned 403 and web_fetch refused the URL as not shown in context. The item is kept as Unverified using its Hacker News submission time."
-    },
-    {
-      "source": "X, Reddit, LinkedIn",
-      "status": "failed",
-      "items_in_window": null,
-      "note": "Not scraped: these sites block unauthenticated reads, as the skill specifies."
+      "note": "3 queries (AI news today, Anthropic Claude announcement, new AI model release). Results gave only relative ages (e.g. '1 day ago') and no page showed an in-window date, so no items were kept. No pages opened with web_fetch."
     }
   ]
 }

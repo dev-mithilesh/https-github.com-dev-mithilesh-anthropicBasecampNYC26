@@ -26,6 +26,9 @@ SPEC = {
     "skill_dir": "skills/social-media-collector",
     "output_file": "social_media.json",
     "max_anthropic_items": 2,  # checked by run_collector.py; keeps the focus on AI general news
+    # Full pass every run: the check fails unless sources_checked names every one of these.
+    "required_sources": ["Hacker News", "Lobsters", "Anthropic News", "Claude Blog",
+                         "Claude Platform Release Notes", "Claude Code Releases", "Web search"],
     "system": (
         "You are the Social Media Collector in an AI news swarm. You gather what the AI "
         "community is discussing, plus Anthropic's own announcements, inside the time window "

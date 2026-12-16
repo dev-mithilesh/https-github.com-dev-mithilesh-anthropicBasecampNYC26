@@ -148,7 +148,7 @@ def pick_window(state: dict, hours: float | None) -> tuple[datetime, datetime, s
 
 def call_message(spec: dict, start: datetime, end: datetime) -> str:
     """The call contract every collector accepts; the coordinator sends the same shape."""
-    return (f"Collect for this window and follow your skill.\n"
+    return (f"Collect for this window and follow your skill: a full pass of every source, then only your top 5.\n"
             f"WINDOW_START={iso_z(start)}\nWINDOW_END={iso_z(end)}\n"
             f"OUTPUT_PATH=/mnt/session/outputs/{spec['output_file']}")
 
@@ -237,12 +237,20 @@ def duplicate_problems(items: list) -> list:
             if u in seen_urls and seen_urls[u] != i:
                 problems.append(f"items {seen_urls[u]} and {i} share the link {u}")
             seen_urls.setdefault(u, i)
+    return problems
+
+
+def similar_title_warnings(items: list) -> list:
+    """Advisory only: titles that share most of their words. A shared story_key or link is a hard
+    failure above; similar titles alone are not, because two different launches from one company
+    ("Google publishes Gemini Titanium post" / "... Gemini Decision 2 post") read alike."""
+    warnings = []
     for a in range(len(items)):
         for b in range(a + 1, len(items)):
             wa, wb = title_words(items[a].get("title")), title_words(items[b].get("title"))
             if wa and wb and len(wa & wb) / len(wa | wb) >= 0.5:
-                problems.append(f"items {a + 1} and {b + 1} look like the same story (similar titles)")
-    return problems
+                warnings.append(f"items {a + 1} and {b + 1} have similar titles; confirm they are different stories")
+    return warnings
 
 
 def validate_output(spec: dict, data: dict) -> list:
@@ -274,6 +282,16 @@ def validate_output(spec: dict, data: dict) -> list:
             problems.append(f"item {i} has no published_at")
     if not data.get("collector_summary"):
         problems.append("no collector_summary")
+    # Full pass: every required source must appear in sources_checked (ok, empty or failed).
+    checked = " | ".join(str(s.get("source", "")).lower() for s in data.get("sources_checked", []))
+    missing = [s for s in spec.get("required_sources", []) if s.lower() not in checked]
+    if missing:
+        problems.append("sources not checked (full pass required): " + ", ".join(missing))
+    # Lane-specific minimums, e.g. the GPU collector's retail items.
+    for field, (key, value, minimum) in (spec.get("min_items_where") or {}).items():
+        n = sum(1 for it in items if str(it.get(key, "")).lower() == value)
+        if n < minimum:
+            problems.append(f"{n} {field} items, at least {minimum} required")
     return problems
 
 
@@ -285,6 +303,8 @@ def check_output(spec: dict, out_dir: Path) -> bool:
     data = json.loads(path.read_text())
     problems = validate_output(spec, data)
     print(f"CHECK: {len(data.get('items', []))} items, {data.get('candidates_considered', '?')} candidates scored")
+    for w in similar_title_warnings(data.get("items", [])):
+        print(f"CHECK WARNING: {w}")
     print("CHECK: " + ("passed" if not problems else "FAILED: " + "; ".join(problems)))
     return not problems
 

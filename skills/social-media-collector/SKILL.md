@@ -18,7 +18,9 @@ You are called either by the swarm coordinator or by `collectors/run_collector.p
 
 If the message has no window, don't guess and don't use a date from memory: run `date -u +%Y-%m-%dT%H:%M:%SZ` for `WINDOW_END`, set `WINDOW_START` 24 hours earlier, and set `"window_defaulted": true` in your output. You see none of the coordinator's other conversation, so rely only on what the message says.
 
-## Sources, in order
+## Sources, in order: a full pass every time
+
+**Check every source below on every run**, whoever calls you and however the task is worded. Never skip a source because earlier ones already gave enough candidates, and never shorten the pass to save time; the scoring only works when every source had its chance. Record each source in `sources_checked` under the exact name shown in its heading (`Hacker News`, `Lobsters`, `Anthropic News`, `Claude Blog`, `Claude Platform Release Notes`, `Claude Code Releases`, `Web search`), with `ok`, `empty` or `failed`. The run's check fails if any of these names is missing.
 
 All sources below answer without a login. Use `bash` with `curl` for every source listed here, HTML pages included. Do not use `web_fetch` for them: it only opens URLs that appeared earlier in the conversation, so it refuses URLs that are only written in this skill. Keep `web_fetch` for opening pages that a web search returned.
 
@@ -45,12 +47,12 @@ Keep items whose `created_at` is inside the window. Use `score` and `comment_cou
 
 ### 3. Anthropic official (always check; always report what is in the window)
 
-| Page | How |
-|---|---|
-| https://www.anthropic.com/news | `curl -sL`; find each item's title, link and day-level date in the HTML |
-| https://claude.com/blog | `curl -sL`; same, day-level dates |
-| https://platform.claude.com/docs/en/release-notes/overview | `curl -sL`; dated release-note headings and the text under each |
-| https://github.com/anthropics/claude-code/releases.atom | `curl -sL`; use each entry's `<updated>` time |
+| Source name | Page | How |
+|---|---|---|
+| Anthropic News | https://www.anthropic.com/news | `curl -sL`; find each item's title, link and day-level date in the HTML |
+| Claude Blog | https://claude.com/blog | `curl -sL`; same, day-level dates |
+| Claude Platform Release Notes | https://platform.claude.com/docs/en/release-notes/overview | `curl -sL`; dated release-note headings and the text under each |
+| Claude Code Releases | https://github.com/anthropics/claude-code/releases.atom | `curl -sL`; use each entry's `<updated>` time |
 
 For the HTML pages, save the page to a file and search it with `grep` or a short `python3` script rather than reading the whole page. If a page's structure doesn't yield titles and dates, record the source as `failed` with the reason.
 
@@ -58,7 +60,7 @@ Pages that show only a date (no time): include an item if its date is on or afte
 
 ### 4. Wider social chatter (X, Reddit, LinkedIn): search only
 
-These sites block unauthenticated reads (Reddit returns 403; X and LinkedIn need a login), so do not try to scrape them. Run at most 3 `web_search` queries for the biggest AI discussions of the window (for example `AI news today`, `Anthropic Claude announcement`, `new AI model release`). Keep a result only if the page shows a date inside the window. Mark these items `"status": "Unverified"` unless you opened the page with `web_fetch` and saw the date and content yourself.
+These sites block unauthenticated reads (Reddit returns 403; X and LinkedIn need a login), so do not try to scrape them. Run exactly 3 `web_search` queries (always; this is part of the full pass) for the biggest AI discussions of the window (for example `AI news today`, `Anthropic Claude announcement`, `new AI model release`). Keep a result only if the page shows a date inside the window. Mark these items `"status": "Unverified"` unless you opened the page with `web_fetch` and saw the date and content yourself.
 
 ## De-duplicate by story, not by link
 
@@ -69,6 +71,7 @@ Sources overlap heavily: one announcement shows up as the company's own post, se
 3. **Merge the signals.** Score the story using the strongest engagement among its links (for example, the HN points of its discussion thread), not the sum.
 4. **Give each story a `story_key`**: a short lowercase slug naming the organization and the event, for example `google-ftc-ai-mode-settlement` or `anthropic-arm-model-hardware-standard`. The coordinator uses `story_key` to remove the same story when two collectors report it, so keep it stable and specific.
 5. **Final check before writing:** no two kept items may share a `story_key`, a URL (including `also_seen_at`), or describe the same event in different words. If they do, merge them and refill the freed slot from the next best story.
+6. **Specific titles:** a title names the product or organization and what happened ("Google launches Gemini Titanium for frontier cyber defense"), never a generic "Google publishes post". Specific titles keep different stories from looking like duplicates to the coordinator.
 
 ## Weighting: score every candidate, keep the best 5
 
