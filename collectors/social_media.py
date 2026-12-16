@@ -10,7 +10,16 @@ How to collect lives in skills/social-media-collector/SKILL.md, not here.
 
 SPEC = {
     "key": "social_media",
+    "status": "beta",  # prototype; see collectors/README.md
     "name": "Social Media Collector",
+    # The coordinator picks roster members by name and description, so say what to hand it.
+    "description": (
+        "Collects the top 5 AI general news stories people are discussing (Hacker News, Lobsters, "
+        "web search for X/Reddit/LinkedIn chatter) plus Anthropic's official announcements, for a "
+        "given UTC window. Give it WINDOW_START and WINDOW_END (and optionally OUTPUT_PATH); it writes "
+        "/mnt/session/outputs/social_media.json and replies with the same JSON: scored, de-duplicated "
+        "by story, each with a story_key, plus a short collector_summary."
+    ),
     # Team standard for collectors: Haiku 5.5 at medium effort, with reasoning (adaptive thinking).
     # Managed Agents runs thinking by default; effort is pinned explicitly so it doesn't drift.
     "model": {"id": "claude-haiku-5-5", "effort": "medium"},

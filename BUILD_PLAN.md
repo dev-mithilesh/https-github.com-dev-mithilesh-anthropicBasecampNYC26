@@ -57,6 +57,9 @@ Collector method, as built in the prototype:
 - **Window:** from the end of the last successful run to now; the first run (manual or queued) covers the last 24 hours. The coordinator should own the window later and pass the same one to every collector.
 - **One JSON output** per collector in a shared shape, so the coordinator can merge them without special cases.
 - **Checked:** `collectors/run_collector.py` checks each output (item cap, URL and in-window date on every item, summary present, any lane-specific cap) and only a passing run moves the window forward.
+- **One item per story:** collectors de-duplicate by story, not by link, and tag each item with a `story_key` so the coordinator can also drop a story two collectors both report.
+- **Ready for the coordinator:** every collector takes the same call contract (`WINDOW_START`, `WINDOW_END`, `OUTPUT_PATH`), has a `description` the coordinator reads to pick it, and is listed in `collectors/registry.py`, which builds the coordinator's roster. `collectors/test_coordinator_call.py` proves a collector answers a coordinator's call correctly.
+- **Next collector:** the Amazon GPU Pricing Collector is planned in `collectors/plans/gpu_pricing.md` (scaffolded, not yet built).
 
 ## Proposed report shape
 
@@ -94,7 +97,7 @@ Correction (2026-12-16): this template has no `acceptance.txt` checker; that exi
 | Stocks collector | _open_ |
 | Social media collector | Gio (prototype, beta) |
 | AI announcements collector | _open_ |
-| GPU pricing collector | Gio (next) |
+| GPU pricing collector | Gio (planned; scaffold in `collectors/plans/gpu_pricing.md`) |
 | Demo and acceptance check | _open_ |
 
 ## Housekeeping

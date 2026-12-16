@@ -25,7 +25,10 @@ We are not using the template's RFP intake (Deal Desk) scenario. Our goal is our
 - **Window:** the run message gives `WINDOW_START` and `WINDOW_END` in UTC. Nothing outside the window is reported. The window runs from the end of the last successful run to now; the first run (manual or queued) covers the last 24 hours. `run_collector.py` keeps this per collector for testing; the coordinator should own it later and pass one window to every collector.
 - **Weighted, max 5:** score every candidate with the skill's weighting and return only the 5 best. Fewer is fine; never pad.
 - **Own summary:** each collector writes a 2 to 3 sentence `collector_summary` of its findings.
-- **One output file** in `/mnt/session/outputs/<name>.json` with the shape below, so the coordinator can merge collectors without special cases.
+- **De-duplicate by story, not by link:** one real-world event is one item, whatever the number of outlets, threads and headlines. Pick the primary source as the link, list the others in `also_seen_at`, and give every item a `story_key` (an `org-event` slug) so the coordinator can also remove a story two collectors both report. `run_collector.py` fails a run with a shared `story_key`, a shared link or near-identical titles.
+- **Call contract:** every collector accepts the same task message, `WINDOW_START`, `WINDOW_END` and optional `OUTPUT_PATH`, and replies with `Wrote <OUTPUT_PATH>` plus the same JSON in one json code block. The full text is `CALL_CONTRACT` in `collectors/registry.py`.
+- **A `description` the coordinator can read:** the coordinator chooses whom to call from each agent's name and description, so the description says what the collector covers and what to send it.
+- **One output file** in `/mnt/session/outputs/<name>.json` with the shape below, so the coordinator can merge collectors without special cases. The coordinator shares the collectors' filesystem, so it can read the file directly.
 
 ```json
 {
@@ -33,20 +36,33 @@ We are not using the template's RFP intake (Deal Desk) scenario. Our goal is our
   "window": {"start": "...", "end": "..."},
   "collector_summary": "...",
   "candidates_considered": 0,
-  "items": [{"title": "", "summary": "", "url": "", "source": "", "published_at": "", "score": 0, "score_breakdown": {}, "why_it_matters": ""}],
+  "items": [{"story_key": "org-event-slug", "title": "", "summary": "", "url": "", "source": "", "published_at": "", "score": 0, "score_breakdown": {}, "why_it_matters": "", "also_seen_at": []}],
   "sources_checked": [{"source": "", "status": "ok | failed | empty", "items_in_window": 0}]
 }
 ```
 
 ## Add your collector
 
-1. Copy `collectors/social_media.py` to `collectors/<name>.py` and change `key`, `name`, `skill_dir`, `output_file` and the system prompt.
-2. Write `skills/<name>-collector/SKILL.md` (YAML header with `name` and `description`, then sources, weighting, rules, output).
-3. Run it: `python collectors/run_collector.py <name>`. It reports `CHECK: passed` when the output has at most 5 items, each with a URL and a date inside the window, plus a summary.
+1. Copy `collectors/social_media.py` to `collectors/<name>.py` and change `key`, `status`, `name`, `description`, `skill_dir`, `output_file` and the system prompt. Use `status: "planned"` until it's ready to run.
+2. Write `skills/<name>-collector/SKILL.md` (YAML header with `name` and `description`, then the call contract, sources, de-duplication, weighting, rules, output and reply). `skills/social-media-collector/SKILL.md` is the reference.
+3. Add the module name to `COLLECTORS` in `collectors/registry.py`.
+4. Run it alone: `python collectors/run_collector.py <name>`. It reports `CHECK: passed` when the output has at most 5 items, no duplicate stories, a URL, `story_key` and in-window date on each item, plus a summary.
+5. Test it the way the coordinator will call it: `python collectors/test_coordinator_call.py <name>`. A small test coordinator delegates to your collector with the call contract and checks the result; it reports `TEST: passed`.
+
+## For the swarmmaster coordinator (later)
+
+- Build the coordinator only after the collectors exist, and re-save it whenever a collector changes; it pins each collector's version when it is saved (template rule).
+- Roster: `registry.roster_entries()` gives `multiagent.subagents.predefined_agents` for every built collector.
+- Prompt: include `registry.CALL_CONTRACT`, send every collector the same window, then de-duplicate across collectors by `story_key` and URL.
+- `collectors/test_coordinator_call.py` shows a working roster and delegation in a few lines.
+
+## Plans
+
+- `collectors/plans/gpu_pricing.md`: Amazon GPU Pricing Collector (planned).
 
 ## Collectors
 
 | Collector | Owner | Model | Sources | Status |
 |---|---|---|---|---|
 | `social_media` | Gio | Haiku 5.5, medium, reasoning | Hacker News, Lobsters, Anthropic News, Claude Blog, Claude Platform release notes, Claude Code releases, web search for X / Reddit / LinkedIn chatter | Prototype (beta), test runs passing; Anthropic capped at 2 of 5 |
-| `gpu_pricing` | Gio | Haiku 5.5, medium, reasoning (planned) | Amazon GPU pricing | Next |
+| `gpu_pricing` | Gio | Haiku 5.5, medium, reasoning | AWS GPU and accelerator on-demand and Spot prices, AWS What's New and News Blog | Planned: scaffold and plan in `collectors/plans/gpu_pricing.md` |
