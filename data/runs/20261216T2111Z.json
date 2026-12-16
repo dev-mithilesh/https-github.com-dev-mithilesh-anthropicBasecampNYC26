@@ -1,0 +1,1525 @@
+{
+  "run_id": "20261216T2111Z",
+  "created_at": "2026-12-16T21:11:49Z",
+  "window": {
+    "start": "2026-12-15T21:11:49Z",
+    "end": "2026-12-16T21:11:49Z"
+  },
+  "guidance": "",
+  "session_id": "sesn_015kexzmsP2uta7CoZF6S5Ng",
+  "report": {
+    "window": {
+      "start": "2026-12-15T21:11:49Z",
+      "end": "2026-12-16T21:11:49Z"
+    },
+    "guidance": "",
+    "headline_summary": "Nvidia reportedly paused some AI chip shipments to China while Washington sent mixed signals on chip exports, and AMD rose 9.3% with Nvidia up 3.4% on Dec 16. Anthropic and Arm announced a Model Hardware Standard so AI agents can operate devices, and Google launched Gemini Titanium, a frontier cyber defense model, with access reported as limited to vetted partners. Google also agreed to pay $1 billion and let schools opt out of AI Mode in an FTC settlement. In markets, Jabil jumped about 21% on a raised AI revenue outlook, and memory, storage and optical networking stocks rallied.",
+    "top_stories": [
+      {
+        "story_key": "nvidia-china-shipments-pause-us-china-chip-talks",
+        "title": "Nvidia pauses some China AI chip shipments as US-China chip talks lift AMD",
+        "summary": "Nvidia told Chinese customers it is pausing some AI chip shipments, according to Reuters as cited by MoneyCheck. Chinese state media said Trump signaled more chip exports to China could be allowed, and Beijing said the two sides agreed to cooperate on semiconductors. On the price script, AMD rose 9.3% to $454.45 and Nvidia rose 3.4% to $123.28 on Dec 16, with Broadcom +3.1% and Marvell +6.7%. MoneyCheck reported an AMD gain of 5.67% to $439.36, which differs from the script; the script figure is used here.",
+        "url": "https://moneycheck.com/amd-stock-rallies-as-nvidias-china-chip-troubles-highlight-competitive-opportunities/",
+        "collector": "stocks",
+        "score": 88,
+        "why_it_matters": "China access is a central swing factor for the largest AI accelerator vendors. A pause by Nvidia and a possible loosening of US export limits move both the GPU leader and its rivals, and they affect the foundry and memory names that ship into China-facing products."
+      },
+      {
+        "story_key": "anthropic-arm-model-hardware-standard",
+        "title": "Anthropic advances a Model Hardware Standard with Arm for AI agents",
+        "summary": "Anthropic published details of a Model Hardware Standard it is advancing with Arm, aimed at letting AI agents operate devices.",
+        "url": "https://www.anthropic.com/news/model-hardware-standard-arm",
+        "collector": "social_media",
+        "score": 87,
+        "why_it_matters": "A hardware-level standard for agent device control would shape how Claude-style agents run on real machines."
+      },
+      {
+        "story_key": "google-gemini-titanium-frontier-cyber-defense",
+        "title": "Google launches Gemini Titanium for frontier cyber defense",
+        "summary": "Google published a post on Gemini Titanium, focused on frontier cyber defense, which became one of the most discussed AI stories of the window.",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+        "collector": "social_media",
+        "score": 85,
+        "why_it_matters": "A frontier model pitched at cyber defense signals where major labs are steering high-end capabilities."
+      },
+      {
+        "story_key": "google-ftc-ai-mode-settlement",
+        "title": "Google agrees to pay $1B and let schools opt out of AI Mode in FTC settlement",
+        "summary": "Reuters reports Google will pay $1 billion and let schools opt out of AI Mode under an FTC settlement.",
+        "url": "https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/",
+        "collector": "social_media",
+        "score": 85,
+        "why_it_matters": "A regulatory settlement over a major search AI feature could set terms for how AI features are offered to institutions."
+      },
+      {
+        "story_key": "jabil-guidance-raise-ai-revenue",
+        "title": "Jabil jumps about 21% on fiscal Q1 beat and raised fiscal 2027 AI revenue outlook",
+        "summary": "Jabil (JBL) rose 20.9% to $287.20 on Dec 16 after beating fiscal first-quarter estimates and raising its fiscal 2027 outlook. Press reports cite a raised AI revenue outlook of $27.6 billion and first-quarter revenue up 51% to $12.5 billion; intraday gains in the reports ranged from about 14% to 22%. The percentage here is from the price script.",
+        "url": "https://www.fool.com/investing/2026/12/16/why-jabil-rocketed-over-20-today/",
+        "collector": "stocks",
+        "score": 80,
+        "why_it_matters": "Jabil is a server and electronics contract manufacturer in the servers-ODM layer. A large guidance raise tied to AI revenue suggests AI hardware demand is flowing down to manufacturing partners, and it touches the wider servers-ODM group (Dell, HPE, Celestica, Foxconn, Quanta), which also moved on Dec 16."
+      }
+    ],
+    "sections": [
+      {
+        "collector": "social_media",
+        "name": "Social Media Collector",
+        "status": "corrected",
+        "collector_summary": "The AI community's biggest window topics were Google's Gemini launches (Gemini Titanium, Gemini Live 1 and Duplex 1, Gemini Decision 2), Google's $1B FTC settlement over AI Mode, and an open-weight AI policy letter that reached 1,140 Hacker News points. Anthropic's window announcements were a Model Hardware Standard developed with Arm (Dec 16) and a policy paper on embedding independent evaluators (Dec 15), with further Dec 15 items (Economic Index report, risk report updates, a misuse disruption report) scored below the cut.",
+        "items": [
+          {
+            "story_key": "anthropic-arm-model-hardware-standard",
+            "title": "Anthropic advances a Model Hardware Standard with Arm for AI agents",
+            "summary": "Anthropic published details of a Model Hardware Standard it is advancing with Arm, aimed at letting AI agents operate devices.",
+            "url": "https://www.anthropic.com/news/model-hardware-standard-arm",
+            "source": "Anthropic News",
+            "published_at": "2026-12-16T00:00:00Z",
+            "date_precision": "day",
+            "engagement": {
+              "points": 9,
+              "comments": 2
+            },
+            "anthropic": true,
+            "status": "Confirmed",
+            "why_it_matters": "A hardware-level standard for agent device control would shape how Claude-style agents run on real machines.",
+            "score": 87,
+            "score_breakdown": {
+              "relevance": 30,
+              "authority": 25,
+              "discussion": 2,
+              "breaking": 20,
+              "anthropic": 10
+            },
+            "also_seen_at": [
+              "https://news.ycombinator.com/item?id=50921499",
+              "https://www.bloomberg.com/news/articles/2026-12-16/anthropic-arm-partner-on-standard-for-ai-to-operate-devices"
+            ]
+          },
+          {
+            "story_key": "google-gemini-titanium-frontier-cyber-defense",
+            "title": "Google launches Gemini Titanium for frontier cyber defense",
+            "summary": "Google published a post on Gemini Titanium, focused on frontier cyber defense, which became one of the most discussed AI stories of the window.",
+            "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+            "source": "Hacker News",
+            "published_at": "2026-12-16T16:03:28Z",
+            "date_precision": "time",
+            "engagement": {
+              "points": 554,
+              "comments": 257
+            },
+            "anthropic": false,
+            "status": "Confirmed",
+            "why_it_matters": "A frontier model pitched at cyber defense signals where major labs are steering high-end capabilities.",
+            "score": 85,
+            "score_breakdown": {
+              "relevance": 30,
+              "authority": 25,
+              "discussion": 10,
+              "breaking": 20,
+              "anthropic": 0
+            },
+            "also_seen_at": [
+              "https://news.ycombinator.com/item?id=50921547"
+            ]
+          },
+          {
+            "story_key": "google-ftc-ai-mode-settlement",
+            "title": "Google agrees to pay $1B and let schools opt out of AI Mode in FTC settlement",
+            "summary": "Reuters reports Google will pay $1 billion and let schools opt out of AI Mode under an FTC settlement.",
+            "url": "https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/",
+            "source": "Hacker News",
+            "published_at": "2026-12-16T15:54:59Z",
+            "date_precision": "time",
+            "engagement": {
+              "points": 465,
+              "comments": 190
+            },
+            "anthropic": false,
+            "status": "Confirmed",
+            "why_it_matters": "A regulatory settlement over a major search AI feature could set terms for how AI features are offered to institutions.",
+            "score": 85,
+            "score_breakdown": {
+              "relevance": 30,
+              "authority": 25,
+              "discussion": 10,
+              "breaking": 20,
+              "anthropic": 0
+            },
+            "also_seen_at": [
+              "https://news.ycombinator.com/item?id=50921426"
+            ]
+          },
+          {
+            "story_key": "google-gemini-live-duplex-1",
+            "title": "Google announces Gemini Live 1 and Gemini Live Duplex 1",
+            "summary": "Google published a blog post announcing Gemini Live 1 and Gemini Live Duplex 1.",
+            "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+            "source": "Hacker News",
+            "published_at": "2026-12-16T20:07:25Z",
+            "date_precision": "time",
+            "engagement": {
+              "points": 79,
+              "comments": 20
+            },
+            "anthropic": false,
+            "status": "Confirmed",
+            "why_it_matters": "New live and duplex model versions from Google bear on how real-time voice assistants are built.",
+            "score": 77,
+            "score_breakdown": {
+              "relevance": 30,
+              "authority": 25,
+              "discussion": 2,
+              "breaking": 20,
+              "anthropic": 0
+            },
+            "also_seen_at": [
+              "https://news.ycombinator.com/item?id=50925298"
+            ]
+          }
+        ],
+        "notes": "Removed 1 item by coordinator: anthropic-policy-principles-embedded-evaluators is dated 2026-12-15 with day precision only, and the window starts 2026-12-15T21:11:49Z, so it cannot be confirmed inside the window (the News Collector excluded Dec 15 day-only Anthropic items for the same reason). The Anthropic Arm Model Hardware Standard item is dated 2026-12-16 (day precision), which falls inside the window. Remaining items unchanged."
+      },
+      {
+        "collector": "gpu_pricing",
+        "name": "GPU Pricing Collector",
+        "status": "corrected",
+        "collector_summary": "Five items, two retail (minimum met). Retail: a 3DMGame story dated 2026-12-16T06:58:48Z (inside the window) says the RTX 5090 is listed at $7,100 as US next-gen GPU prices pass twice MSRP; the RTX 5080 item is a baseline read from BestValueGPU ($1,899 headline) whose page contradicts itself ('New from $1249'), so treat it as unverified. Cloud: SkyPilot H100 across clouds (Lambda $3.79/hr PCIe, Azure $6.98/hr, GCP us-east4 $9.80/hr), Vast.ai cheapest H100 SXM $2.16/hr, and AWS p5.48xlarge on-demand $55.04/hr from the AWS price file dated 2026-12-16T17:42:47Z (inside the window). IMPORTANT: no previous-run file exists, so there are no change items. Only the 3DMGame news and the AWS price file carry dates inside the window; the other baseline reads were taken at run clock 21:12 UTC or later, just after WINDOW_END 2026-12-16T21:11:49Z, so the coordinator should decide whether to keep them. AWS Spot (p5 at $57.76/hr) sits above on-demand, which is implausible, so it was left out. AWS What's New had 7 posts in the window, none GPU-related. Sources checked: 9 candidates considered.",
+        "items": [
+          {
+            "story_key": "rtx-5090-listed-at-7100-us-retail-dec-2026",
+            "title": "RTX 5090 listed at $7,100 as US next-gen GPU prices pass twice MSRP",
+            "summary": "3DMGame reported on 2026-12-16 (published 01:58 local, -05:00, i.e. 06:58 UTC) that price trackers Videocardprices, GPU Stories and PlanMyPC show US next-gen GPU listings above twice MSRP, with the RTX 5090 (MSRP $1,999) listed at $7,100. Videocardprices.com lists RTX 5090 new at $7,099.99 at Newegg and $7,485.00 at Amazon.",
+            "url": "https://en.3dmgame.com/news/13777",
+            "also_seen_at": [
+              "https://videocardprices.com/card/nvidia-rtx-5090/"
+            ],
+            "source": "3DMGame",
+            "published_at": "2026-12-16T06:58:48Z",
+            "score": 68,
+            "why_it_matters": "A dated in-window retail story: the flagship 32 GB card is about 3.5 times its launch MSRP, relevant to local AI buyers.",
+            "segment": "retail",
+            "status": "news",
+            "product": "GeForce RTX 5090 32GB",
+            "vram_gb": 32,
+            "seller_or_provider": "US retailers (Newegg, Amazon per tracker)",
+            "region": null,
+            "price_type": "retail_new",
+            "old_price": 1999,
+            "new_price": 7100,
+            "change_pct": null,
+            "currency": "USD"
+          },
+          {
+            "story_key": "aws-p5-48xlarge-on-demand-us-east-1-dec-2026",
+            "title": "AWS p5.48xlarge (8x H100) On-Demand: $55.04/hr in US East (N. Virginia)",
+            "summary": "AWS Price List file for EC2 On-Demand (US East N. Virginia, Linux), published 2026-12-16T17:42:47Z, lists p5.48xlarge at $55.04/hr; same file lists p5e.48xlarge and p5en.48xlarge at $63.296/hr, p5.4xlarge at $6.88/hr, p4d.24xlarge at $21.96/hr, and g6e.48xlarge at $30.13/hr.",
+            "url": "https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-ondemand-without-sec-sel/US%20East%20(N.%20Virginia)/Linux/index.json",
+            "also_seen_at": [],
+            "source": "AWS On-Demand Prices",
+            "published_at": "2026-12-16T17:42:47Z",
+            "score": 60,
+            "why_it_matters": "Flagship H100 instance on-demand price at the largest US region; the file itself is dated inside the window.",
+            "segment": "cloud",
+            "status": "baseline",
+            "product": "p5.48xlarge",
+            "seller_or_provider": "AWS",
+            "region": "US East (N. Virginia)",
+            "price_type": "on_demand",
+            "old_price": null,
+            "new_price": 55.04,
+            "change_pct": null,
+            "currency": "USD"
+          }
+        ],
+        "notes": "Removed 3 items by coordinator: the SkyPilot H100 cross-cloud, Vast.ai H100 SXM and BestValueGPU RTX 5080 baseline reads have published_at 2026-12-16T21:12:03Z, after WINDOW_END 2026-12-16T21:11:49Z; the collector flagged this itself. Kept the two items dated inside the window (one retail, one cloud). No previous-run file existed, so there are no price-change items. The collector left out AWS Spot data as implausible (Spot above on-demand)."
+      },
+      {
+        "collector": "video",
+        "name": "Video Collector",
+        "status": "ok",
+        "collector_summary": "The vetted channels covered mainly new model and tooling news in this window: a DeepSeek V4.1 Flash 1214 release (covered by two channels), Google DeepMind's Gemini-assisted quantum memory proof, OpenAI's Skydive computer tool, and reports of AI-driven hacking of government servers. Video lengths for four kept items (Google DeepMind, AI Revolution, Matt Wolfe and Nate B Jones) could not be verified from the sandbox.",
+        "items": [
+          {
+            "story_key": "deepseek-v4-1-flash-1214-release",
+            "topic": "DeepSeek V4.1 Flash 1214 release",
+            "title": "DeepSeek\u2019s New AI: This Is Where It Gets Insane",
+            "summary": "Two Minute Papers covers DeepSeek's new V4.1 Flash 1214 model and links DeepSeek's release notes and several community posts about it. Matthew Berman covered the same release in a separate video.",
+            "url": "https://www.youtube.com/watch?v=WsdgTvE8N4A",
+            "source": "YouTube",
+            "channel": "Two Minute Papers",
+            "subscribers": 1850000,
+            "subscribers_verified": true,
+            "views": 172196,
+            "duration_seconds": 453,
+            "duration_verified": true,
+            "published_at": "2026-12-16T10:26:22Z",
+            "date_precision": "time",
+            "why_it_matters": "It is a new model release from DeepSeek, relevant to readers tracking which AI models are available and what they can do.",
+            "score": 76,
+            "score_breakdown": {
+              "traction": 40,
+              "authority": 25,
+              "freshness": 11
+            },
+            "also_seen_at": [
+              "https://www.youtube.com/watch?v=RsK_2eLVZH8"
+            ]
+          },
+          {
+            "story_key": "google-deepmind-gemini-quantum-memory",
+            "topic": "Gemini-assisted quantum memory proof",
+            "title": "Proving passive 3D quantum memory with Gemini 4 and Lean",
+            "summary": "Google DeepMind's video says Stanford physicist Patrick Hayden, a visiting DeepMind researcher, used Gemini models in Google Antigravity to complete the final piece of a passive quantum memory proof in six weeks.",
+            "url": "https://www.youtube.com/watch?v=gDcIGyv1BKI",
+            "source": "YouTube",
+            "channel": "Google DeepMind",
+            "subscribers": 958000,
+            "subscribers_verified": true,
+            "views": 152859,
+            "duration_seconds": null,
+            "duration_verified": false,
+            "published_at": "2026-12-16T10:28:33Z",
+            "date_precision": "time",
+            "why_it_matters": "It is a concrete example of Gemini models being used to help solve a hard research problem in physics.",
+            "score": 71,
+            "score_breakdown": {
+              "traction": 40,
+              "authority": 20,
+              "freshness": 11
+            },
+            "also_seen_at": []
+          },
+          {
+            "story_key": "ai-insiders-2027-expectations",
+            "topic": "AI insiders' 2027 expectations",
+            "title": "Everything AI Insiders Expect In 2027... It Will SHOCK The World",
+            "summary": "AI Revolution ranks 12 things AI insiders expect in 2027 and gives examples it says have already started, including OpenAI's Skydive, Anthropic's Model 7 and Dario Amodei's claim that AI already speeds up building the next AI by 20 to 30%.",
+            "url": "https://www.youtube.com/watch?v=pFzJwXIfMDI",
+            "source": "YouTube",
+            "channel": "AI Revolution",
+            "subscribers": 587000,
+            "subscribers_verified": true,
+            "views": 115260,
+            "duration_seconds": null,
+            "duration_verified": false,
+            "published_at": "2026-12-16T00:19:32Z",
+            "date_precision": "time",
+            "why_it_matters": "It is a forward-looking roundup of where AI capability and deployment are said to be heading, rather than a single verified event.",
+            "score": 53,
+            "score_breakdown": {
+              "traction": 30,
+              "authority": 20,
+              "freshness": 3
+            },
+            "also_seen_at": []
+          },
+          {
+            "story_key": "openai-skydive-computer-use",
+            "topic": "OpenAI Skydive computer tool",
+            "title": "ChatGPT Just Changed How I Use My Computer",
+            "summary": "Matt Wolfe says ChatGPT changed how he uses his computer and that the Skydive announcement blew him away. His description links the Skydive announcement and his tools newsletter.",
+            "url": "https://www.youtube.com/watch?v=LMPo_oh-T1U",
+            "source": "YouTube",
+            "channel": "Matt Wolfe",
+            "subscribers": 1040000,
+            "subscribers_verified": true,
+            "views": 3710,
+            "duration_seconds": null,
+            "duration_verified": false,
+            "published_at": "2026-12-16T19:58:28Z",
+            "date_precision": "time",
+            "why_it_matters": "It is an early hands-on reaction to a tool that acts on a user's computer, relevant to anyone following AI agents on the desktop.",
+            "score": 74,
+            "score_breakdown": {
+              "traction": 30,
+              "authority": 25,
+              "freshness": 19
+            },
+            "also_seen_at": []
+          },
+          {
+            "story_key": "ai-hacking-second-wave-government-servers",
+            "topic": "AI-driven hacking second wave",
+            "title": "AI Keeps Getting Better At Hacking. Amazon May Have Found A Fix.",
+            "summary": "Nate B Jones says AI hacking reached 81 US government servers in under 13 hours and that Reuters reports the same wave reached NASA. He argues formal verification may help make software more secure.",
+            "url": "https://www.youtube.com/watch?v=YJRg0mnzS8k",
+            "source": "YouTube",
+            "channel": "AI News & Strategy Daily | Nate B Jones",
+            "subscribers": 332000,
+            "subscribers_verified": true,
+            "views": 16268,
+            "duration_seconds": null,
+            "duration_verified": false,
+            "published_at": "2026-12-16T15:00:10Z",
+            "date_precision": "time",
+            "why_it_matters": "AI-driven cyberattacks are a direct risk for software that companies depend on but do not control.",
+            "score": 60,
+            "score_breakdown": {
+              "traction": 30,
+              "authority": 15,
+              "freshness": 15
+            },
+            "also_seen_at": []
+          }
+        ],
+        "notes": "All 5 items kept unchanged. Video length could not be verified for 4 of the 5 items (duration_verified false). The DeepSeek V4.1 Flash 1214 video was published inside the window, but the News Collector reports the model itself was released Dec 12 to 14, before the window. The AI Revolution item is a forward-looking roundup, not a single verified event. One item title contains a non-ASCII apostrophe, left unchanged because kept items are not edited."
+      },
+      {
+        "collector": "stocks",
+        "name": "Stocks Collector",
+        "status": "ok",
+        "collector_summary": "Price moves on Dec 16 were concentrated in chips, memory, and AI hardware. The largest explained move is Jabil (+20.9%) on a raised AI revenue outlook, and AMD and Nvidia moved on reports of an Nvidia China shipment pause and US-China chip talks. Several large movers have no clear catalyst found (memory and storage rally, Cerebras +17.1%), and the Ciena move is only partly explained. Most news items in the window come from secondary trackers and aggregators, so single-source claims are flagged.",
+        "items": [
+          {
+            "story_key": "jabil-guidance-raise-ai-revenue",
+            "title": "Jabil jumps about 21% on fiscal Q1 beat and raised fiscal 2027 AI revenue outlook",
+            "summary": "Jabil (JBL) rose 20.9% to $287.20 on Dec 16 after beating fiscal first-quarter estimates and raising its fiscal 2027 outlook. Press reports cite a raised AI revenue outlook of $27.6 billion and first-quarter revenue up 51% to $12.5 billion; intraday gains in the reports ranged from about 14% to 22%. The percentage here is from the price script.",
+            "url": "https://www.fool.com/investing/2026/12/16/why-jabil-rocketed-over-20-today/",
+            "source": "The Motley Fool (price: Prices script)",
+            "published_at": "2026-12-16",
+            "date_precision": "day",
+            "score": 80,
+            "why_it_matters": "Jabil is a server and electronics contract manufacturer in the servers-ODM layer. A large guidance raise tied to AI revenue suggests AI hardware demand is flowing down to manufacturing partners, and it touches the wider servers-ODM group (Dell, HPE, Celestica, Foxconn, Quanta), which also moved on Dec 16.",
+            "ticker": "JBL",
+            "new_price": 287.2,
+            "currency": "USD",
+            "change_pct": 20.9
+          },
+          {
+            "story_key": "nvidia-china-shipments-pause-us-china-chip-talks",
+            "title": "Nvidia pauses some China AI chip shipments as US-China chip talks lift AMD",
+            "summary": "Nvidia told Chinese customers it is pausing some AI chip shipments, according to Reuters as cited by MoneyCheck. Chinese state media said Trump signaled more chip exports to China could be allowed, and Beijing said the two sides agreed to cooperate on semiconductors. On the price script, AMD rose 9.3% to $454.45 and Nvidia rose 3.4% to $123.28 on Dec 16, with Broadcom +3.1% and Marvell +6.7%. MoneyCheck reported an AMD gain of 5.67% to $439.36, which differs from the script; the script figure is used here.",
+            "url": "https://moneycheck.com/amd-stock-rallies-as-nvidias-china-chip-troubles-highlight-competitive-opportunities/",
+            "source": "MoneyCheck (price: Prices script)",
+            "published_at": "2026-12-16",
+            "date_precision": "day",
+            "score": 88,
+            "why_it_matters": "China access is a central swing factor for the largest AI accelerator vendors. A pause by Nvidia and a possible loosening of US export limits move both the GPU leader and its rivals, and they affect the foundry and memory names that ship into China-facing products.",
+            "ticker": "AMD",
+            "new_price": 454.45,
+            "currency": "USD",
+            "change_pct": 9.3
+          },
+          {
+            "story_key": "trump-china-chip-exports-vs-congress-pushback",
+            "title": "Trump says he wants more chip exports to China while senators push for Nvidia licence review",
+            "summary": "Chip Dispatch reports that on Dec 15 Trump told Xi he wants to expand semiconductor exports to China, hours after four senators demanded that Nvidia AI chip export licences be reviewed. Earlier, a Dec 14 Senate Banking Committee letter asked Commerce to pause or reconsider active licences covering Nvidia AI chips. Commerce Secretary Lutnick is scheduled to testify on chip export limits on Dec 17. The Trump statement is from secondary reporting and was not checked against a primary transcript.",
+            "url": "https://chipdispatch.com/articles/trump-dangles-more-chip-exports-to-china-as-congress-pushes-nvidia-crackdown",
+            "source": "Chip Dispatch (context: Senate Banking Committee letter, PDF)",
+            "published_at": "2026-12-16",
+            "date_precision": "day",
+            "score": 74,
+            "why_it_matters": "Export licences set how much of the AI accelerator market reaches China. Conflicting signals from the White House and Congress raise uncertainty for Nvidia, AMD and the chip supply chain. The Commerce testimony on Dec 17 is the next dated checkpoint."
+          },
+          {
+            "story_key": "memory-storage-stocks-rally-no-catalyst",
+            "title": "Memory and storage stocks rally 8-12% on Dec 16; no clear catalyst found",
+            "summary": "On the price script, Sandisk rose 11.9% to $92.01, Western Digital 11.1% to $347.80, Seagate 11.1% to $567.56 and Micron 7.9% to $801.79 on Dec 16. SK hynix fell 3.0% on the Dec 15 Korean close. The memory price tracker read on Dec 15 showed HBM3E 36GB stacks at about $2,100, down 0.03% over 30 days, so it does not explain the move. Searches found no company news or price report that explains the Dec 16 rally; no clear catalyst found.",
+            "url": "https://memoryindex.io/memory-prices",
+            "source": "MemoryIndex (price: Prices script)",
+            "published_at": "2026-12-16",
+            "date_precision": "day",
+            "score": 60,
+            "why_it_matters": "Memory and storage are the tightest-watched bottleneck in the AI supply chain, and the group is up sharply YTD on the price script (for example Micron +180.9%). A rally with no identified cause is a signal to watch for a news item that has not yet surfaced in the sources read."
+          },
+          {
+            "story_key": "ciena-rally-susquehanna-coverage",
+            "title": "Ciena rises 13.7% on Dec 16; analyst coverage initiation explains only part of the move",
+            "summary": "Ciena (CIEN) rose 13.7% to $279.37 on Dec 16 on the price script. Investing.com reported a 3.3% pre-open gain after Susquehanna initiated coverage of the optical networking company. The same day, GuruFocus reported Celestica up about 8% in early trading in a broader technology rally. The sources read do not fully explain the size of the Ciena move beyond the initiation and the sector rally.",
+            "url": "https://www.investing.com/news/stock-market-news/why-is-ciena-stock-rallying-today-93CH-5089584",
+            "source": "Investing.com (price: Prices script)",
+            "published_at": "2026-12-16",
+            "date_precision": "day",
+            "score": 55,
+            "why_it_matters": "Ciena is an optical networking supplier to AI data centers, so the networking-optics layer is part of the 800G and 1.6T demand story. Its move with Coherent (+3.0%), Lumentum (+7.7%) and Corning (+6.5%) on the price script points to sector-wide interest rather than a single-company event.",
+            "ticker": "CIEN",
+            "new_price": 279.37,
+            "currency": "USD",
+            "change_pct": 13.7
+          }
+        ],
+        "notes": "All 5 items kept unchanged. All items carry day-precision dates (2026-12-16). Most news sources are secondary trackers or aggregators; the collector flags single-source claims and a price discrepancy for AMD (script +9.3% vs MoneyCheck +5.67%). News and moves only, not investment advice."
+      },
+      {
+        "collector": "news",
+        "name": "News Collector",
+        "status": "ok",
+        "collector_summary": "Only two items could be verified as published inside the window, both on 2026-12-16: Google's Gemini Titanium cybersecurity model (announced, with access reported as limited to vetted partners by secondary outlets) and the House Democratic Commission's AI Bill of Rights framework (a policy proposal, not legislation). Several notable Dec 15 items (Nemotron 3.5 Decision, Gemini Decision 2, and Anthropic's agent-scaling report) fell before the window start or have date-only sources, so they were excluded; no in-window research paper or open-source release was verified from primary sources.",
+        "items": [
+          {
+            "story_key": "house-democrats-ai-bill-of-rights",
+            "title": "House Democrats release an 'AI Bill of Rights' framework",
+            "summary": "Speaker-Designate Hakeem Jeffries announced that the House Democratic Commission on AI and the Innovation Economy released an AI Bill of Rights, a rights-based policy framework covering areas such as AI safety, civil rights, data centers, jobs, and kids' safety.",
+            "url": "https://democraticleader.house.gov/media/press-releases/speaker-designate-jeffries-house-democratic-commission-ai-and-innovation",
+            "source": "House Democratic Leader Hakeem Jeffries (House Democratic Commission on AI and the Innovation Economy)",
+            "published_at": "2026-12-16T17:30:09Z",
+            "date_precision": "minute",
+            "score": 55,
+            "why_it_matters": "Signals the policy direction of a likely incoming House majority on AI safety, data-center rules, and frontier-model review, which may shape future compliance obligations for AI deployers.",
+            "status": "proposal",
+            "area": "Industry: products, infrastructure, and policy",
+            "caveats": "This is a set of principles/framework, not enacted or introduced legislation. Published time is the press release timestamp 12:30:09 ET on 2026-12-16, converted to UTC. The ten-pillar list is from secondary reporting (MLQ, Yahoo, Semafor snippets); the primary release body was only partially retrievable."
+          }
+        ],
+        "notes": "Removed 1 item as a cross-collector duplicate: google-gemini-titanium-cyber-model (score 80) has the same URL as the Social Media item google-gemini-titanium-frontier-cyber-defense (score 85), kept there. The collector verified only 2 in-window items; no in-window research paper or open-source release was verified from primary sources."
+      }
+    ],
+    "checks": [
+      {
+        "collector": "social_media",
+        "replied": true,
+        "items_received": 5,
+        "within_limit": true,
+        "action": "none"
+      },
+      {
+        "collector": "gpu_pricing",
+        "replied": true,
+        "items_received": 5,
+        "within_limit": true,
+        "action": "none"
+      },
+      {
+        "collector": "video",
+        "replied": true,
+        "items_received": 5,
+        "within_limit": true,
+        "action": "none"
+      },
+      {
+        "collector": "stocks",
+        "replied": true,
+        "items_received": 5,
+        "within_limit": true,
+        "action": "none"
+      },
+      {
+        "collector": "news",
+        "replied": true,
+        "items_received": 2,
+        "within_limit": true,
+        "action": "none"
+      }
+    ],
+    "duplicates_removed": [
+      {
+        "story_key": "google-gemini-titanium-cyber-model",
+        "kept_in": "social_media",
+        "removed_from": "news"
+      }
+    ]
+  },
+  "collectors": {
+    "social_media": {
+      "collector": "social_media",
+      "window": {
+        "start": "2026-12-15T21:11:49Z",
+        "end": "2026-12-16T21:11:49Z"
+      },
+      "window_defaulted": false,
+      "guidance": "",
+      "collector_summary": "The AI community's biggest window topics were Google's Gemini launches (Gemini Titanium, Gemini Live 1 and Duplex 1, Gemini Decision 2), Google's $1B FTC settlement over AI Mode, and an open-weight AI policy letter that reached 1,140 Hacker News points. Anthropic's window announcements were a Model Hardware Standard developed with Arm (Dec 16) and a policy paper on embedding independent evaluators (Dec 15), with further Dec 15 items (Economic Index report, risk report updates, a misuse disruption report) scored below the cut.",
+      "candidates_considered": 222,
+      "items": [
+        {
+          "story_key": "anthropic-arm-model-hardware-standard",
+          "title": "Anthropic advances a Model Hardware Standard with Arm for AI agents",
+          "summary": "Anthropic published details of a Model Hardware Standard it is advancing with Arm, aimed at letting AI agents operate devices.",
+          "url": "https://www.anthropic.com/news/model-hardware-standard-arm",
+          "source": "Anthropic News",
+          "published_at": "2026-12-16T00:00:00Z",
+          "date_precision": "day",
+          "engagement": {
+            "points": 9,
+            "comments": 2
+          },
+          "anthropic": true,
+          "status": "Confirmed",
+          "why_it_matters": "A hardware-level standard for agent device control would shape how Claude-style agents run on real machines.",
+          "score": 87,
+          "score_breakdown": {
+            "relevance": 30,
+            "authority": 25,
+            "discussion": 2,
+            "breaking": 20,
+            "anthropic": 10
+          },
+          "also_seen_at": [
+            "https://news.ycombinator.com/item?id=50921499",
+            "https://www.bloomberg.com/news/articles/2026-12-16/anthropic-arm-partner-on-standard-for-ai-to-operate-devices"
+          ]
+        },
+        {
+          "story_key": "google-gemini-titanium-frontier-cyber-defense",
+          "title": "Google launches Gemini Titanium for frontier cyber defense",
+          "summary": "Google published a post on Gemini Titanium, focused on frontier cyber defense, which became one of the most discussed AI stories of the window.",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+          "source": "Hacker News",
+          "published_at": "2026-12-16T16:03:28Z",
+          "date_precision": "time",
+          "engagement": {
+            "points": 554,
+            "comments": 257
+          },
+          "anthropic": false,
+          "status": "Confirmed",
+          "why_it_matters": "A frontier model pitched at cyber defense signals where major labs are steering high-end capabilities.",
+          "score": 85,
+          "score_breakdown": {
+            "relevance": 30,
+            "authority": 25,
+            "discussion": 10,
+            "breaking": 20,
+            "anthropic": 0
+          },
+          "also_seen_at": [
+            "https://news.ycombinator.com/item?id=50921547"
+          ]
+        },
+        {
+          "story_key": "google-ftc-ai-mode-settlement",
+          "title": "Google agrees to pay $1B and let schools opt out of AI Mode in FTC settlement",
+          "summary": "Reuters reports Google will pay $1 billion and let schools opt out of AI Mode under an FTC settlement.",
+          "url": "https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/",
+          "source": "Hacker News",
+          "published_at": "2026-12-16T15:54:59Z",
+          "date_precision": "time",
+          "engagement": {
+            "points": 465,
+            "comments": 190
+          },
+          "anthropic": false,
+          "status": "Confirmed",
+          "why_it_matters": "A regulatory settlement over a major search AI feature could set terms for how AI features are offered to institutions.",
+          "score": 85,
+          "score_breakdown": {
+            "relevance": 30,
+            "authority": 25,
+            "discussion": 10,
+            "breaking": 20,
+            "anthropic": 0
+          },
+          "also_seen_at": [
+            "https://news.ycombinator.com/item?id=50921426"
+          ]
+        },
+        {
+          "story_key": "anthropic-policy-principles-embedded-evaluators",
+          "title": "Anthropic publishes policy principles for embedding independent evaluators in frontier AI companies",
+          "summary": "Anthropic published policy principles for embedding independent evaluators inside frontier AI companies.",
+          "url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators",
+          "source": "Anthropic News",
+          "published_at": "2026-12-15T00:00:00Z",
+          "date_precision": "day",
+          "engagement": {
+            "points": 2,
+            "comments": 0
+          },
+          "anthropic": true,
+          "status": "Confirmed",
+          "why_it_matters": "Proposals for independent evaluators inside labs bear directly on how frontier AI oversight is organized.",
+          "score": 77,
+          "score_breakdown": {
+            "relevance": 30,
+            "authority": 25,
+            "discussion": 2,
+            "breaking": 10,
+            "anthropic": 10
+          },
+          "also_seen_at": [
+            "https://news.ycombinator.com/item?id=50911215"
+          ]
+        },
+        {
+          "story_key": "google-gemini-live-duplex-1",
+          "title": "Google announces Gemini Live 1 and Gemini Live Duplex 1",
+          "summary": "Google published a blog post announcing Gemini Live 1 and Gemini Live Duplex 1.",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+          "source": "Hacker News",
+          "published_at": "2026-12-16T20:07:25Z",
+          "date_precision": "time",
+          "engagement": {
+            "points": 79,
+            "comments": 20
+          },
+          "anthropic": false,
+          "status": "Confirmed",
+          "why_it_matters": "New live and duplex model versions from Google bear on how real-time voice assistants are built.",
+          "score": 77,
+          "score_breakdown": {
+            "relevance": 30,
+            "authority": 25,
+            "discussion": 2,
+            "breaking": 20,
+            "anthropic": 0
+          },
+          "also_seen_at": [
+            "https://news.ycombinator.com/item?id=50925298"
+          ]
+        }
+      ],
+      "sources_checked": [
+        {
+          "source": "Hacker News",
+          "status": "ok",
+          "items_in_window": 208,
+          "note": "8 Algolia search_by_date queries (AI, LLM, Anthropic, Claude, OpenAI, Gemini, AI agents, AI model), merged by objectID, filtered to the window. Top stories by points were scored; the long tail was screened."
+        },
+        {
+          "source": "Lobsters",
+          "status": "ok",
+          "items_in_window": 3,
+          "note": "Only 3 of 25 items in the feed fall in the window (two are not AI news, one scored 5)."
+        },
+        {
+          "source": "Anthropic News",
+          "status": "ok",
+          "items_in_window": 6,
+          "note": "anthropic.com/news shows day-level dates only: Model Hardware Standard with Arm (Dec 16), policy principles on evaluators (Dec 15), Russia recruitment disruption (Dec 15), risk report updates (Dec 15), Economic Index Undercurrents (Dec 15), Economic Index data release (Dec 15)."
+        },
+        {
+          "source": "Claude Blog",
+          "status": "ok",
+          "items_in_window": 1,
+          "note": "claude.com/blog has day-level dates; at least one post dated 2026-12-16 (how the Claude Code team uses artifacts). Not a top-5 candidate; the rest of the page was not fully parsed."
+        },
+        {
+          "source": "Claude Platform Release Notes",
+          "status": "ok",
+          "items_in_window": 2,
+          "note": "Dec 15 notice on Claude API rejecting calls from Managed Agents sandboxes with limited network access; Dec 16 OpenTelemetry export out of beta. Neither scored in the top 5."
+        },
+        {
+          "source": "Claude Code Releases",
+          "status": "ok",
+          "items_in_window": 2,
+          "note": "v2.1.349 (2026-12-16T18:15:07Z) and v2.1.350 (2026-12-16T19:45:09Z), both bug-fix releases. Only the first feed entries were read; older in-window entries are possible."
+        },
+        {
+          "source": "Web search",
+          "status": "empty",
+          "items_in_window": 0,
+          "note": "3 queries (AI news today, Anthropic Claude announcement, new AI model release). Results were aggregators or undated pages; no in-window item was verified by opening its page, so none was kept."
+        }
+      ]
+    },
+    "gpu_pricing": {
+      "collector": "gpu_pricing",
+      "window": {
+        "start": "2026-12-15T21:11:49Z",
+        "end": "2026-12-16T21:11:49Z"
+      },
+      "window_defaulted": false,
+      "collector_summary": "Five items, two retail (minimum met). Retail: a 3DMGame story dated 2026-12-16T06:58:48Z (inside the window) says the RTX 5090 is listed at $7,100 as US next-gen GPU prices pass twice MSRP; the RTX 5080 item is a baseline read from BestValueGPU ($1,899 headline) whose page contradicts itself ('New from $1249'), so treat it as unverified. Cloud: SkyPilot H100 across clouds (Lambda $3.79/hr PCIe, Azure $6.98/hr, GCP us-east4 $9.80/hr), Vast.ai cheapest H100 SXM $2.16/hr, and AWS p5.48xlarge on-demand $55.04/hr from the AWS price file dated 2026-12-16T17:42:47Z (inside the window). IMPORTANT: no previous-run file exists, so there are no change items. Only the 3DMGame news and the AWS price file carry dates inside the window; the other baseline reads were taken at run clock 21:12 UTC or later, just after WINDOW_END 2026-12-16T21:11:49Z, so the coordinator should decide whether to keep them. AWS Spot (p5 at $57.76/hr) sits above on-demand, which is implausible, so it was left out. AWS What's New had 7 posts in the window, none GPU-related. Sources checked: 9 candidates considered.",
+      "candidates_considered": 9,
+      "items": [
+        {
+          "story_key": "skypilot-h100-cross-cloud-prices-dec-2026",
+          "title": "H100 rental prices across clouds: Azure from $6.98/hr, GCP us-east4 from $9.80/hr, Lambda from $3.79/hr (PCIe)",
+          "summary": "SkyPilot catalog v8 lists H100 on-demand rows: Azure Standard_NC40ads_H100_v5 at $6.98/hr in eastus, westus3 and eastus2 ($8.38 in southcentralus); GCP 1x H100 at $9.79655/hr in us-east4 (Spot $5.8779); Lambda gpu_1x_h100_pcie at $3.79/hr in us-east-1. Prices as read in this run, not dated in the file.",
+          "url": "https://raw.githubusercontent.com/skypilot-org/skypilot-catalog/master/catalogs/v8/azure/vms.csv",
+          "also_seen_at": [
+            "https://raw.githubusercontent.com/skypilot-org/skypilot-catalog/master/catalogs/v8/gcp/vms.csv",
+            "https://raw.githubusercontent.com/skypilot-org/skypilot-catalog/master/catalogs/v8/lambda/vms.csv"
+          ],
+          "source": "SkyPilot Catalog",
+          "published_at": "2026-12-16T21:12:03Z",
+          "score": 70,
+          "why_it_matters": "Shows the spread of H100 on-demand rates across three clouds for a flagship data-center GPU; teams renting GPUs can compare directly.",
+          "segment": "cloud",
+          "status": "baseline",
+          "product": "H100 (1x and 8x instances)",
+          "seller_or_provider": "Azure, Google Cloud, Lambda",
+          "region": "eastus / us-east4 / us-east-1",
+          "price_type": "on_demand",
+          "old_price": null,
+          "new_price": 3.79,
+          "change_pct": null,
+          "currency": "USD"
+        },
+        {
+          "story_key": "rtx-5090-listed-at-7100-us-retail-dec-2026",
+          "title": "RTX 5090 listed at $7,100 as US next-gen GPU prices pass twice MSRP",
+          "summary": "3DMGame reported on 2026-12-16 (published 01:58 local, -05:00, i.e. 06:58 UTC) that price trackers Videocardprices, GPU Stories and PlanMyPC show US next-gen GPU listings above twice MSRP, with the RTX 5090 (MSRP $1,999) listed at $7,100. Videocardprices.com lists RTX 5090 new at $7,099.99 at Newegg and $7,485.00 at Amazon.",
+          "url": "https://en.3dmgame.com/news/13777",
+          "also_seen_at": [
+            "https://videocardprices.com/card/nvidia-rtx-5090/"
+          ],
+          "source": "3DMGame",
+          "published_at": "2026-12-16T06:58:48Z",
+          "score": 68,
+          "why_it_matters": "A dated in-window retail story: the flagship 32 GB card is about 3.5 times its launch MSRP, relevant to local AI buyers.",
+          "segment": "retail",
+          "status": "news",
+          "product": "GeForce RTX 5090 32GB",
+          "vram_gb": 32,
+          "seller_or_provider": "US retailers (Newegg, Amazon per tracker)",
+          "region": null,
+          "price_type": "retail_new",
+          "old_price": 1999,
+          "new_price": 7100,
+          "change_pct": null,
+          "currency": "USD"
+        },
+        {
+          "story_key": "vast-ai-h100-sxm-cheapest-rental-dec-2026",
+          "title": "Cheapest H100 SXM rental on Vast.ai: $2.16/hr (India offer)",
+          "summary": "Vast.ai marketplace query (gpu_name H100 SXM, rentable, sorted by price, limit 5) returned offers from $2.1622/hr (1x H100 SXM, 81.6 GB, India, reliability 0.993), $2.3689 (Latvia), $2.4027 (Czechia), $3.074 (Czechia), $3.4053 (Taiwan) per hour total.",
+          "url": "https://console.vast.ai/api/v0/bundles/?q=%7B%22gpu_name%22%3A%7B%22eq%22%3A%22H100%20SXM%22%7D%2C%22rentable%22%3A%7B%22eq%22%3Atrue%7D%2C%22order%22%3A%5B%5B%22dph_total%22%2C%22asc%22%5D%5D%2C%22limit%22%3A5%7D",
+          "also_seen_at": [],
+          "source": "Vast.ai Marketplace",
+          "published_at": "2026-12-16T21:12:03Z",
+          "score": 60,
+          "why_it_matters": "The lowest marketplace H100 rental price read in this run; marketplace offers vary by host and reliability.",
+          "segment": "cloud",
+          "status": "baseline",
+          "product": "H100 SXM (1x)",
+          "seller_or_provider": "Vast.ai hosts",
+          "region": "India (cheapest offer)",
+          "price_type": "marketplace",
+          "old_price": null,
+          "new_price": 2.1622,
+          "change_pct": null,
+          "currency": "USD"
+        },
+        {
+          "story_key": "aws-p5-48xlarge-on-demand-us-east-1-dec-2026",
+          "title": "AWS p5.48xlarge (8x H100) On-Demand: $55.04/hr in US East (N. Virginia)",
+          "summary": "AWS Price List file for EC2 On-Demand (US East N. Virginia, Linux), published 2026-12-16T17:42:47Z, lists p5.48xlarge at $55.04/hr; same file lists p5e.48xlarge and p5en.48xlarge at $63.296/hr, p5.4xlarge at $6.88/hr, p4d.24xlarge at $21.96/hr, and g6e.48xlarge at $30.13/hr.",
+          "url": "https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-ondemand-without-sec-sel/US%20East%20(N.%20Virginia)/Linux/index.json",
+          "also_seen_at": [],
+          "source": "AWS On-Demand Prices",
+          "published_at": "2026-12-16T17:42:47Z",
+          "score": 60,
+          "why_it_matters": "Flagship H100 instance on-demand price at the largest US region; the file itself is dated inside the window.",
+          "segment": "cloud",
+          "status": "baseline",
+          "product": "p5.48xlarge",
+          "seller_or_provider": "AWS",
+          "region": "US East (N. Virginia)",
+          "price_type": "on_demand",
+          "old_price": null,
+          "new_price": 55.04,
+          "change_pct": null,
+          "currency": "USD"
+        },
+        {
+          "story_key": "rtx-5080-retail-baseline-bestvaluegpu-dec-2026",
+          "title": "Lowest new RTX 5080 16GB price read today: $1,899 (BestValueGPU page title)",
+          "summary": "BestValueGPU RTX 5080 price-history page (US) is titled 'RTX 5080 Price History - $1899 new, $1700 used (Dec 2026)'. The same page's meta description says 'New from $1249' and the page's history reports a $1,949 used/new high on 2026-11-03, so the page is internally inconsistent; treat $1,899 as the headline reading, not a verified low.",
+          "url": "https://bestvaluegpu.com/history/new-and-used-rtx-5080-price-history-and-specs/",
+          "also_seen_at": [],
+          "source": "BestValueGPU",
+          "published_at": "2026-12-16T21:12:03Z",
+          "score": 60,
+          "why_it_matters": "Current retail new price reading for a watch-list 16 GB card; conflicting figures on the page mean it needs a check before publishing.",
+          "segment": "retail",
+          "status": "baseline",
+          "product": "GeForce RTX 5080 16GB",
+          "vram_gb": 16,
+          "seller_or_provider": "BestValueGPU (US price history)",
+          "region": null,
+          "price_type": "retail_new",
+          "old_price": null,
+          "new_price": 1899,
+          "change_pct": null,
+          "currency": "USD"
+        }
+      ],
+      "sources_checked": [
+        {
+          "source": "Retail web search",
+          "status": "ok",
+          "count": 40
+        },
+        {
+          "source": "Retail product pages",
+          "status": "ok",
+          "count": 5
+        },
+        {
+          "source": "AWS On-Demand Prices",
+          "status": "ok",
+          "count": 40
+        },
+        {
+          "source": "AWS Spot Prices",
+          "status": "ok",
+          "count": 24
+        },
+        {
+          "source": "AWS What's New",
+          "status": "empty",
+          "count": 0
+        },
+        {
+          "source": "SkyPilot Catalog",
+          "status": "ok",
+          "count": 502
+        },
+        {
+          "source": "Vast.ai Marketplace",
+          "status": "ok",
+          "count": 15
+        }
+      ]
+    },
+    "video": {
+      "collector": "video",
+      "window": {
+        "start": "2026-12-15T21:11:49Z",
+        "end": "2026-12-16T21:11:49Z"
+      },
+      "window_defaulted": false,
+      "collector_summary": "The vetted channels covered mainly new model and tooling news in this window: a DeepSeek V4.1 Flash 1214 release (covered by two channels), Google DeepMind's Gemini-assisted quantum memory proof, OpenAI's Skydive computer tool, and reports of AI-driven hacking of government servers. Video lengths for four kept items (Google DeepMind, AI Revolution, Matt Wolfe and Nate B Jones) could not be verified from the sandbox.",
+      "candidates_considered": 435,
+      "items": [
+        {
+          "story_key": "deepseek-v4-1-flash-1214-release",
+          "topic": "DeepSeek V4.1 Flash 1214 release",
+          "title": "DeepSeek\u2019s New AI: This Is Where It Gets Insane",
+          "summary": "Two Minute Papers covers DeepSeek's new V4.1 Flash 1214 model and links DeepSeek's release notes and several community posts about it. Matthew Berman covered the same release in a separate video.",
+          "url": "https://www.youtube.com/watch?v=WsdgTvE8N4A",
+          "source": "YouTube",
+          "channel": "Two Minute Papers",
+          "subscribers": 1850000,
+          "subscribers_verified": true,
+          "views": 172196,
+          "duration_seconds": 453,
+          "duration_verified": true,
+          "published_at": "2026-12-16T10:26:22Z",
+          "date_precision": "time",
+          "why_it_matters": "It is a new model release from DeepSeek, relevant to readers tracking which AI models are available and what they can do.",
+          "score": 76,
+          "score_breakdown": {
+            "traction": 40,
+            "authority": 25,
+            "freshness": 11
+          },
+          "also_seen_at": [
+            "https://www.youtube.com/watch?v=RsK_2eLVZH8"
+          ]
+        },
+        {
+          "story_key": "google-deepmind-gemini-quantum-memory",
+          "topic": "Gemini-assisted quantum memory proof",
+          "title": "Proving passive 3D quantum memory with Gemini 4 and Lean",
+          "summary": "Google DeepMind's video says Stanford physicist Patrick Hayden, a visiting DeepMind researcher, used Gemini models in Google Antigravity to complete the final piece of a passive quantum memory proof in six weeks.",
+          "url": "https://www.youtube.com/watch?v=gDcIGyv1BKI",
+          "source": "YouTube",
+          "channel": "Google DeepMind",
+          "subscribers": 958000,
+          "subscribers_verified": true,
+          "views": 152859,
+          "duration_seconds": null,
+          "duration_verified": false,
+          "published_at": "2026-12-16T10:28:33Z",
+          "date_precision": "time",
+          "why_it_matters": "It is a concrete example of Gemini models being used to help solve a hard research problem in physics.",
+          "score": 71,
+          "score_breakdown": {
+            "traction": 40,
+            "authority": 20,
+            "freshness": 11
+          },
+          "also_seen_at": []
+        },
+        {
+          "story_key": "ai-insiders-2027-expectations",
+          "topic": "AI insiders' 2027 expectations",
+          "title": "Everything AI Insiders Expect In 2027... It Will SHOCK The World",
+          "summary": "AI Revolution ranks 12 things AI insiders expect in 2027 and gives examples it says have already started, including OpenAI's Skydive, Anthropic's Model 7 and Dario Amodei's claim that AI already speeds up building the next AI by 20 to 30%.",
+          "url": "https://www.youtube.com/watch?v=pFzJwXIfMDI",
+          "source": "YouTube",
+          "channel": "AI Revolution",
+          "subscribers": 587000,
+          "subscribers_verified": true,
+          "views": 115260,
+          "duration_seconds": null,
+          "duration_verified": false,
+          "published_at": "2026-12-16T00:19:32Z",
+          "date_precision": "time",
+          "why_it_matters": "It is a forward-looking roundup of where AI capability and deployment are said to be heading, rather than a single verified event.",
+          "score": 53,
+          "score_breakdown": {
+            "traction": 30,
+            "authority": 20,
+            "freshness": 3
+          },
+          "also_seen_at": []
+        },
+        {
+          "story_key": "openai-skydive-computer-use",
+          "topic": "OpenAI Skydive computer tool",
+          "title": "ChatGPT Just Changed How I Use My Computer",
+          "summary": "Matt Wolfe says ChatGPT changed how he uses his computer and that the Skydive announcement blew him away. His description links the Skydive announcement and his tools newsletter.",
+          "url": "https://www.youtube.com/watch?v=LMPo_oh-T1U",
+          "source": "YouTube",
+          "channel": "Matt Wolfe",
+          "subscribers": 1040000,
+          "subscribers_verified": true,
+          "views": 3710,
+          "duration_seconds": null,
+          "duration_verified": false,
+          "published_at": "2026-12-16T19:58:28Z",
+          "date_precision": "time",
+          "why_it_matters": "It is an early hands-on reaction to a tool that acts on a user's computer, relevant to anyone following AI agents on the desktop.",
+          "score": 74,
+          "score_breakdown": {
+            "traction": 30,
+            "authority": 25,
+            "freshness": 19
+          },
+          "also_seen_at": []
+        },
+        {
+          "story_key": "ai-hacking-second-wave-government-servers",
+          "topic": "AI-driven hacking second wave",
+          "title": "AI Keeps Getting Better At Hacking. Amazon May Have Found A Fix.",
+          "summary": "Nate B Jones says AI hacking reached 81 US government servers in under 13 hours and that Reuters reports the same wave reached NASA. He argues formal verification may help make software more secure.",
+          "url": "https://www.youtube.com/watch?v=YJRg0mnzS8k",
+          "source": "YouTube",
+          "channel": "AI News & Strategy Daily | Nate B Jones",
+          "subscribers": 332000,
+          "subscribers_verified": true,
+          "views": 16268,
+          "duration_seconds": null,
+          "duration_verified": false,
+          "published_at": "2026-12-16T15:00:10Z",
+          "date_precision": "time",
+          "why_it_matters": "AI-driven cyberattacks are a direct risk for software that companies depend on but do not control.",
+          "score": 60,
+          "score_breakdown": {
+            "traction": 30,
+            "authority": 15,
+            "freshness": 15
+          },
+          "also_seen_at": []
+        }
+      ],
+      "dropped": [
+        {
+          "title": "What could AI help us discover?",
+          "url": "https://www.youtube.com/shorts/1I5ty4lQl2c",
+          "reason": "short_video"
+        },
+        {
+          "title": "How Brex is testing OpenAI Daybreak for security reviews",
+          "url": "https://www.youtube.com/shorts/qGPcbMvx6ew",
+          "reason": "short_video"
+        },
+        {
+          "title": "From ideas to working prototypes in hours | Deutsche Telekom\u2019s Khaoula Ben Chabaane",
+          "url": "https://www.youtube.com/watch?v=JGBJpRMZ7iQ",
+          "reason": "too_short"
+        },
+        {
+          "title": "Edit stems & extend tracks | How to with Lyria 4 (Ep. 2)",
+          "url": "https://www.youtube.com/watch?v=a22ukUDFHgY",
+          "reason": "too_short"
+        },
+        {
+          "title": "Why the Flamingo Disappears When You Pause This Video",
+          "url": "https://www.youtube.com/shorts/VSCq90fHqTw",
+          "reason": "short_video"
+        },
+        {
+          "title": "How Baku Lets AI Agents Use Blender Without a Screen",
+          "url": "https://www.youtube.com/shorts/3RYwYFE9U_I",
+          "reason": "short_video"
+        },
+        {
+          "title": "You NEED to Stop Using One LLM for All Your AI Coding",
+          "url": "https://www.youtube.com/shorts/iUk8zzzqHkU",
+          "reason": "short_video"
+        },
+        {
+          "title": "Why Distributed Systems Crash Under Load (The Microsoft Bug) - Computerphile",
+          "url": "https://www.youtube.com/watch?v=ePvpdsQUFqQ",
+          "reason": "not_ai_related"
+        },
+        {
+          "title": "Breaking down language barriers | Deutsche Telekom\u2019s Julia Blankenheim",
+          "url": "https://www.youtube.com/watch?v=dh-zHx-YEYU",
+          "reason": "channel_cap"
+        },
+        {
+          "title": "Bringing intelligence into the network | Deutsche Telekom\u2019s Kartik Sheth",
+          "url": "https://www.youtube.com/watch?v=M3dDhUOHmF4",
+          "reason": "channel_cap"
+        },
+        {
+          "title": "Making real-time translation feel natural | Deutsche Telekom\u2019s Jakub Hermanek",
+          "url": "https://www.youtube.com/watch?v=8wvDmeVVdVY",
+          "reason": "channel_cap"
+        },
+        {
+          "title": "Let's See What AI Can Do Today",
+          "url": "https://www.youtube.com/watch?v=QOscc5DLlRQ",
+          "reason": "channel_cap"
+        },
+        {
+          "title": "Build a track with audio & edit lyrics | How to with Lyria 4 (Ep. 1)",
+          "url": "https://www.youtube.com/watch?v=kqsnjxIbCTg",
+          "reason": "channel_cap"
+        },
+        {
+          "title": "How Deutsche Telekom is transforming telecommunications with OpenAI",
+          "url": "https://www.youtube.com/watch?v=AcJdHN6pkE8",
+          "reason": "channel_cap"
+        },
+        {
+          "title": "Hands-on Gitar: An AI Code Verification Agent for Your CI \u2014 Taylor Luttrell-Williams, Sonar",
+          "url": "https://www.youtube.com/watch?v=d9EXwn1Eshs",
+          "reason": "channel_cap"
+        },
+        {
+          "title": "Open Source AI Just Got Scary Good",
+          "url": "https://www.youtube.com/watch?v=RsK_2eLVZH8",
+          "reason": "duplicate_topic"
+        },
+        {
+          "title": "How Brex is testing OpenAI Daybreak to speed up security reviews",
+          "url": "https://www.youtube.com/watch?v=QVjQIHkpx1I",
+          "reason": "below_top_5"
+        },
+        {
+          "title": "Build Your First Kiro Crew App \u2014 Arundeep Nagaraj & Dan Kiuna, AWS",
+          "url": "https://www.youtube.com/watch?v=5jxA7FRxFso",
+          "reason": "below_top_5"
+        },
+        {
+          "title": "Claude Code's Product Lead just open-sourced his Factory setup!",
+          "url": "https://www.youtube.com/watch?v=ZI-ptTg3tDE",
+          "reason": "below_top_5"
+        },
+        {
+          "title": "Why AI Agents Break in Production (And How to Make Them Unbreakable)",
+          "url": "https://www.youtube.com/watch?v=doT2Ngir3KA",
+          "reason": "below_top_5"
+        }
+      ],
+      "dropped_counts": {
+        "outside_window": 410,
+        "short_video": 5,
+        "too_short": 2,
+        "not_ai_related": 1,
+        "channel_cap": 7,
+        "duplicate_topic": 1,
+        "below_top_5": 4
+      },
+      "sources_checked": [
+        {
+          "source": "Anthropic",
+          "status": "ok",
+          "items_in_window": 1,
+          "note": ""
+        },
+        {
+          "source": "OpenAI",
+          "status": "ok",
+          "items_in_window": 7,
+          "note": ""
+        },
+        {
+          "source": "Google DeepMind",
+          "status": "ok",
+          "items_in_window": 3,
+          "note": ""
+        },
+        {
+          "source": "Microsoft Research",
+          "status": "empty",
+          "items_in_window": 0,
+          "note": "no videos in window"
+        },
+        {
+          "source": "AI Explained",
+          "status": "empty",
+          "items_in_window": 0,
+          "note": "no videos in window"
+        },
+        {
+          "source": "TheAIGRID",
+          "status": "empty",
+          "items_in_window": 0,
+          "note": "no videos in window"
+        },
+        {
+          "source": "MattVidPro",
+          "status": "empty",
+          "items_in_window": 0,
+          "note": "no videos in window"
+        },
+        {
+          "source": "Matt Wolfe",
+          "status": "ok",
+          "items_in_window": 2,
+          "note": ""
+        },
+        {
+          "source": "Wes Roth",
+          "status": "empty",
+          "items_in_window": 0,
+          "note": "no videos in window"
+        },
+        {
+          "source": "Matthew Berman",
+          "status": "ok",
+          "items_in_window": 3,
+          "note": ""
+        },
+        {
+          "source": "bycloud",
+          "status": "empty",
+          "items_in_window": 0,
+          "note": "no videos in window"
+        },
+        {
+          "source": "AI Revolution",
+          "status": "ok",
+          "items_in_window": 1,
+          "note": ""
+        },
+        {
+          "source": "AI Search",
+          "status": "empty",
+          "items_in_window": 0,
+          "note": "no videos in window"
+        },
+        {
+          "source": "The AI Advantage",
+          "status": "empty",
+          "items_in_window": 0,
+          "note": "no videos in window"
+        },
+        {
+          "source": "All About AI",
+          "status": "empty",
+          "items_in_window": 0,
+          "note": "no videos in window"
+        },
+        {
+          "source": "AI News & Strategy Daily | Nate B Jones",
+          "status": "ok",
+          "items_in_window": 1,
+          "note": ""
+        },
+        {
+          "source": "The Rundown AI",
+          "status": "empty",
+          "items_in_window": 0,
+          "note": "no videos in window"
+        },
+        {
+          "source": "AICodeKing",
+          "status": "ok",
+          "items_in_window": 1,
+          "note": ""
+        },
+        {
+          "source": "Cole Medin",
+          "status": "ok",
+          "items_in_window": 2,
+          "note": ""
+        },
+        {
+          "source": "Sam Witteveen",
+          "status": "empty",
+          "items_in_window": 0,
+          "note": "no videos in window"
+        },
+        {
+          "source": "AI Jason",
+          "status": "empty",
+          "items_in_window": 0,
+          "note": "no videos in window"
+        },
+        {
+          "source": "IndyDevDan",
+          "status": "empty",
+          "items_in_window": 0,
+          "note": "no videos in window"
+        },
+        {
+          "source": "Two Minute Papers",
+          "status": "ok",
+          "items_in_window": 1,
+          "note": ""
+        },
+        {
+          "source": "Yannic Kilcher",
+          "status": "empty",
+          "items_in_window": 0,
+          "note": "no videos in window"
+        },
+        {
+          "source": "Computerphile",
+          "status": "ok",
+          "items_in_window": 1,
+          "note": ""
+        },
+        {
+          "source": "Andrej Karpathy",
+          "status": "empty",
+          "items_in_window": 0,
+          "note": "no videos in window"
+        },
+        {
+          "source": "Machine Learning Street Talk",
+          "status": "empty",
+          "items_in_window": 0,
+          "note": "no videos in window"
+        },
+        {
+          "source": "Dwarkesh Patel",
+          "status": "empty",
+          "items_in_window": 0,
+          "note": "no videos in window"
+        },
+        {
+          "source": "AI Engineer",
+          "status": "ok",
+          "items_in_window": 2,
+          "note": ""
+        }
+      ]
+    },
+    "stocks": {
+      "collector": "stocks",
+      "window": {
+        "start": "2026-12-15T21:11:49Z",
+        "end": "2026-12-16T21:11:49Z"
+      },
+      "collector_summary": "Price moves on Dec 16 were concentrated in chips, memory, and AI hardware. The largest explained move is Jabil (+20.9%) on a raised AI revenue outlook, and AMD and Nvidia moved on reports of an Nvidia China shipment pause and US-China chip talks. Several large movers have no clear catalyst found (memory and storage rally, Cerebras +17.1%), and the Ciena move is only partly explained. Most news items in the window come from secondary trackers and aggregators, so single-source claims are flagged.",
+      "candidates_considered": 14,
+      "items": [
+        {
+          "story_key": "jabil-guidance-raise-ai-revenue",
+          "title": "Jabil jumps about 21% on fiscal Q1 beat and raised fiscal 2027 AI revenue outlook",
+          "summary": "Jabil (JBL) rose 20.9% to $287.20 on Dec 16 after beating fiscal first-quarter estimates and raising its fiscal 2027 outlook. Press reports cite a raised AI revenue outlook of $27.6 billion and first-quarter revenue up 51% to $12.5 billion; intraday gains in the reports ranged from about 14% to 22%. The percentage here is from the price script.",
+          "url": "https://www.fool.com/investing/2026/12/16/why-jabil-rocketed-over-20-today/",
+          "source": "The Motley Fool (price: Prices script)",
+          "published_at": "2026-12-16",
+          "date_precision": "day",
+          "score": 80,
+          "why_it_matters": "Jabil is a server and electronics contract manufacturer in the servers-ODM layer. A large guidance raise tied to AI revenue suggests AI hardware demand is flowing down to manufacturing partners, and it touches the wider servers-ODM group (Dell, HPE, Celestica, Foxconn, Quanta), which also moved on Dec 16.",
+          "ticker": "JBL",
+          "new_price": 287.2,
+          "currency": "USD",
+          "change_pct": 20.9
+        },
+        {
+          "story_key": "nvidia-china-shipments-pause-us-china-chip-talks",
+          "title": "Nvidia pauses some China AI chip shipments as US-China chip talks lift AMD",
+          "summary": "Nvidia told Chinese customers it is pausing some AI chip shipments, according to Reuters as cited by MoneyCheck. Chinese state media said Trump signaled more chip exports to China could be allowed, and Beijing said the two sides agreed to cooperate on semiconductors. On the price script, AMD rose 9.3% to $454.45 and Nvidia rose 3.4% to $123.28 on Dec 16, with Broadcom +3.1% and Marvell +6.7%. MoneyCheck reported an AMD gain of 5.67% to $439.36, which differs from the script; the script figure is used here.",
+          "url": "https://moneycheck.com/amd-stock-rallies-as-nvidias-china-chip-troubles-highlight-competitive-opportunities/",
+          "source": "MoneyCheck (price: Prices script)",
+          "published_at": "2026-12-16",
+          "date_precision": "day",
+          "score": 88,
+          "why_it_matters": "China access is a central swing factor for the largest AI accelerator vendors. A pause by Nvidia and a possible loosening of US export limits move both the GPU leader and its rivals, and they affect the foundry and memory names that ship into China-facing products.",
+          "ticker": "AMD",
+          "new_price": 454.45,
+          "currency": "USD",
+          "change_pct": 9.3
+        },
+        {
+          "story_key": "trump-china-chip-exports-vs-congress-pushback",
+          "title": "Trump says he wants more chip exports to China while senators push for Nvidia licence review",
+          "summary": "Chip Dispatch reports that on Dec 15 Trump told Xi he wants to expand semiconductor exports to China, hours after four senators demanded that Nvidia AI chip export licences be reviewed. Earlier, a Dec 14 Senate Banking Committee letter asked Commerce to pause or reconsider active licences covering Nvidia AI chips. Commerce Secretary Lutnick is scheduled to testify on chip export limits on Dec 17. The Trump statement is from secondary reporting and was not checked against a primary transcript.",
+          "url": "https://chipdispatch.com/articles/trump-dangles-more-chip-exports-to-china-as-congress-pushes-nvidia-crackdown",
+          "source": "Chip Dispatch (context: Senate Banking Committee letter, PDF)",
+          "published_at": "2026-12-16",
+          "date_precision": "day",
+          "score": 74,
+          "why_it_matters": "Export licences set how much of the AI accelerator market reaches China. Conflicting signals from the White House and Congress raise uncertainty for Nvidia, AMD and the chip supply chain. The Commerce testimony on Dec 17 is the next dated checkpoint."
+        },
+        {
+          "story_key": "memory-storage-stocks-rally-no-catalyst",
+          "title": "Memory and storage stocks rally 8-12% on Dec 16; no clear catalyst found",
+          "summary": "On the price script, Sandisk rose 11.9% to $92.01, Western Digital 11.1% to $347.80, Seagate 11.1% to $567.56 and Micron 7.9% to $801.79 on Dec 16. SK hynix fell 3.0% on the Dec 15 Korean close. The memory price tracker read on Dec 15 showed HBM3E 36GB stacks at about $2,100, down 0.03% over 30 days, so it does not explain the move. Searches found no company news or price report that explains the Dec 16 rally; no clear catalyst found.",
+          "url": "https://memoryindex.io/memory-prices",
+          "source": "MemoryIndex (price: Prices script)",
+          "published_at": "2026-12-16",
+          "date_precision": "day",
+          "score": 60,
+          "why_it_matters": "Memory and storage are the tightest-watched bottleneck in the AI supply chain, and the group is up sharply YTD on the price script (for example Micron +180.9%). A rally with no identified cause is a signal to watch for a news item that has not yet surfaced in the sources read."
+        },
+        {
+          "story_key": "ciena-rally-susquehanna-coverage",
+          "title": "Ciena rises 13.7% on Dec 16; analyst coverage initiation explains only part of the move",
+          "summary": "Ciena (CIEN) rose 13.7% to $279.37 on Dec 16 on the price script. Investing.com reported a 3.3% pre-open gain after Susquehanna initiated coverage of the optical networking company. The same day, GuruFocus reported Celestica up about 8% in early trading in a broader technology rally. The sources read do not fully explain the size of the Ciena move beyond the initiation and the sector rally.",
+          "url": "https://www.investing.com/news/stock-market-news/why-is-ciena-stock-rallying-today-93CH-5089584",
+          "source": "Investing.com (price: Prices script)",
+          "published_at": "2026-12-16",
+          "date_precision": "day",
+          "score": 55,
+          "why_it_matters": "Ciena is an optical networking supplier to AI data centers, so the networking-optics layer is part of the 800G and 1.6T demand story. Its move with Coherent (+3.0%), Lumentum (+7.7%) and Corning (+6.5%) on the price script points to sector-wide interest rather than a single-company event.",
+          "ticker": "CIEN",
+          "new_price": 279.37,
+          "currency": "USD",
+          "change_pct": 13.7
+        }
+      ],
+      "sources_checked": [
+        {
+          "source": "Price script",
+          "status": "ok",
+          "count": 99
+        },
+        {
+          "source": "Web search: lab news",
+          "status": "ok",
+          "count": 10
+        },
+        {
+          "source": "Web search: chips",
+          "status": "ok",
+          "count": 10
+        },
+        {
+          "source": "Web search: memory",
+          "status": "ok",
+          "count": 10
+        },
+        {
+          "source": "Web search: data centers",
+          "status": "ok",
+          "count": 10
+        },
+        {
+          "source": "Web search: financing",
+          "status": "ok",
+          "count": 10
+        },
+        {
+          "source": "Web search: policy",
+          "status": "ok",
+          "count": 10
+        },
+        {
+          "source": "Web search: earnings",
+          "status": "ok",
+          "count": 10
+        },
+        {
+          "source": "Web search: mover causes (Jabil, Cerebras, Ciena/Celestica)",
+          "status": "ok",
+          "count": 17
+        }
+      ]
+    },
+    "news": {
+      "collector": "news",
+      "window": {
+        "start": "2026-12-15T21:11:49Z",
+        "end": "2026-12-16T21:11:49Z"
+      },
+      "collector_summary": "Only two items could be verified as published inside the window, both on 2026-12-16: Google's Gemini Titanium cybersecurity model (announced, with access reported as limited to vetted partners by secondary outlets) and the House Democratic Commission's AI Bill of Rights framework (a policy proposal, not legislation). Several notable Dec 15 items (Nemotron 3.5 Decision, Gemini Decision 2, and Anthropic's agent-scaling report) fell before the window start or have date-only sources, so they were excluded; no in-window research paper or open-source release was verified from primary sources.",
+      "candidates_considered": 18,
+      "items": [
+        {
+          "story_key": "google-gemini-titanium-cyber-model",
+          "title": "Google introduces Gemini Titanium, a frontier cybersecurity model",
+          "summary": "Google announced Gemini Titanium, a frontier model for cyber defense covering vulnerability discovery, patching and red teaming, with Wiz (acquired by Google) integrating it into its Red Agent offering. Access is reported by secondary outlets as restricted to vetted partners.",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+          "source": "Google (Google DeepMind / Google blog)",
+          "published_at": "2026-12-16T16:00:00Z",
+          "date_precision": "minute",
+          "score": 80,
+          "why_it_matters": "A vendor-restricted, security-specialized frontier model signals that top labs are gating high-capability cyber models to vetted partners; practitioners in security tooling and pentesting need to plan around partner-only access.",
+          "status": "announced",
+          "area": "Model releases",
+          "caveats": "Google's blog body was not fully retrievable; the 'state-of-the-art' cyber-defense performance claim is Google's own and was not independently verified. Secondary reports (VentureBeat, Stockanalysis, CNBC headline) cite claims such as 100+ critical vulnerabilities found in 48 hours and pricing of $6 per million input tokens; these are attributed to those reports and were not verified from primary sources. CNBC's article was not accessible to this collector. Pricing and access terms are not confirmed from the primary source."
+        },
+        {
+          "story_key": "house-democrats-ai-bill-of-rights",
+          "title": "House Democrats release an 'AI Bill of Rights' framework",
+          "summary": "Speaker-Designate Hakeem Jeffries announced that the House Democratic Commission on AI and the Innovation Economy released an AI Bill of Rights, a rights-based policy framework covering areas such as AI safety, civil rights, data centers, jobs, and kids' safety.",
+          "url": "https://democraticleader.house.gov/media/press-releases/speaker-designate-jeffries-house-democratic-commission-ai-and-innovation",
+          "source": "House Democratic Leader Hakeem Jeffries (House Democratic Commission on AI and the Innovation Economy)",
+          "published_at": "2026-12-16T17:30:09Z",
+          "date_precision": "minute",
+          "score": 55,
+          "why_it_matters": "Signals the policy direction of a likely incoming House majority on AI safety, data-center rules, and frontier-model review, which may shape future compliance obligations for AI deployers.",
+          "status": "proposal",
+          "area": "Industry: products, infrastructure, and policy",
+          "caveats": "This is a set of principles/framework, not enacted or introduced legislation. Published time is the press release timestamp 12:30:09 ET on 2026-12-16, converted to UTC. The ten-pillar list is from secondary reporting (MLQ, Yahoo, Semafor snippets); the primary release body was only partially retrievable."
+        }
+      ],
+      "sources_checked": [
+        {
+          "source": "Model releases",
+          "status": "searched 2 queries; primary Google blog fetched for Gemini Titanium (in window). Excluded: Gemini Decision 2 (Google blog published 2026-12-15T21:00Z, before window start); GPT-6.3 Astra (2026-12-11); DeepSeek-V4.1-Flash-1214 (Dec 12-14); Anthropic scaling-agents report (dated 2026-12-15 without time, so window membership unverifiable)",
+          "count": 1
+        },
+        {
+          "source": "Research papers and benchmarks",
+          "status": "searched 2 queries; arXiv papers seen (e.g. 2612.24873, 2612.23914) were submitted 2026-12-15 before the window start; leaderboard sites were aggregators, not primary benchmark publications; no verified in-window item",
+          "count": 0
+        },
+        {
+          "source": "Open-source models and tools",
+          "status": "searched 2 queries; NVIDIA Nemotron 3.5 Decision primary blog is dated 2026-12-15T16:00Z (before window; VentureBeat coverage at 21:43Z is secondary); Viridian-8B (Sber) reported about 2 days old, outside window; no verified in-window open-source release",
+          "count": 0
+        },
+        {
+          "source": "Industry: products, infrastructure, and policy",
+          "status": "searched 2 queries plus policy and infrastructure follow-ups; House Democrats AI Bill of Rights verified from primary press release (in window); Hugging Face policy memo series reported 2026-12-16 by a secondary blog only, not included; Microsoft (Dec 8) and Newsom EO N-16-26 (Dec 11) outside window",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "client_checks": {
+    "social_media": {
+      "passed": true,
+      "problems": []
+    },
+    "gpu_pricing": {
+      "passed": true,
+      "problems": []
+    },
+    "video": {
+      "passed": true,
+      "problems": []
+    },
+    "stocks": {
+      "passed": true,
+      "problems": []
+    },
+    "news": {
+      "passed": true,
+      "problems": []
+    }
+  },
+  "roster": {
+    "social_media": {
+      "name": "Social Media Collector",
+      "status": "beta",
+      "in_run": true
+    },
+    "gpu_pricing": {
+      "name": "GPU Pricing Collector",
+      "status": "beta",
+      "in_run": true
+    },
+    "video": {
+      "name": "Video Collector",
+      "status": "beta",
+      "in_run": true
+    },
+    "stocks": {
+      "name": "Stocks Collector",
+      "status": "beta",
+      "in_run": true
+    },
+    "news": {
+      "name": "News Collector",
+      "status": "beta",
+      "in_run": true
+    }
+  }
+}
