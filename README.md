@@ -6,6 +6,7 @@ Run it by hand whenever you want the latest AI news. A **Swarmmaster** coordinat
 
 - **Site:** https://dev-mithilesh.github.io/https-github.com-dev-mithilesh-anthropicBasecampNYC26/ (live once Pages is switched on; see [`DEPLOY.md`](DEPLOY.md))
 - **Full plan:** [`BUILD_PLAN.md`](BUILD_PLAN.md), the single source of truth for goal, design, checks, owners, decisions and open questions
+- **Releases:** https://github.com/dev-mithilesh/https-github.com-dev-mithilesh-anthropicBasecampNYC26/releases, one per milestone of the build, each linking what it added
 
 ## How it works
 
@@ -13,11 +14,11 @@ Run it by hand whenever you want the latest AI news. A **Swarmmaster** coordinat
 person --(one input: optional guidance)--> swarm/run_swarm.py
                                               v
                                       Swarmmaster (coordinator)
-                 +------------------+---------+--------+-------------------+
-                 v                  v                  v                   v
-          Social Media        GPU Pricing          Stocks           (more collectors)
-             (beta)            (planned)        (in progress)
-                 +---- each returns its top 5 weighted items -------------+
+        +---------------+---------------+------+--------+---------------+---------------+
+        v               v               v               v               v               v
+  Social Media        Video        GPU Pricing       Stocks           News        (more collectors)
+     (beta)           (beta)        (planned)     (skill only)    (skill only)
+        +---------------- each returns its top 5 weighted items -----------------------+
                                               v
               checked, de-duplicated, top stories picked, published to the site
 ```
@@ -26,8 +27,10 @@ person --(one input: optional guidance)--> swarm/run_swarm.py
 |---|---|---|
 | Swarmmaster (`swarm/`) | Beta | Calls every collector in parallel, checks each returns at most 5 items, removes cross-collector duplicates, writes the report |
 | Social Media Collector | Beta, the reference build | Top AI general news people are discussing (Hacker News, Lobsters, web search for X, Reddit and LinkedIn chatter) plus Anthropic's official announcements, at most 2 of them |
+| Video Collector | Beta | Top AI topics from 29 vetted AI YouTube channels (public RSS feeds), at most one video per channel; built by Kevin |
 | GPU Pricing Collector | Planned | Retail graphics cards with 16 to 32 GB of VRAM and cloud GPU rental prices; at least 2 of 5 items retail |
-| Stocks Collector | In progress | AI-related market moves |
+| Stocks Collector | Skill on `main` | AI-related market moves (`skills/stocks-collector/`); needs a `collectors/stocks.py` spec and a registry entry to join the swarm |
+| News Collector | Skill on `main` | Source-backed AI news: model releases, research, open source, industry and policy (`skills/news-collector/`); needs a spec and a registry entry to join the swarm |
 | News site (`swarm/pages.py`) | Beta | One page per run, full run history, search, sidebar, dark AI theme |
 
 ## Run it
