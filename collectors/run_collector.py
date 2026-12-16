@@ -25,6 +25,7 @@ import hashlib
 import importlib
 import json
 import os
+import re
 import sys
 import time
 from datetime import datetime, timedelta, timezone
@@ -60,7 +61,7 @@ def folder_hash(folder: Path) -> str:
 
 
 def spec_hash(spec: dict) -> str:
-    keep = {k: spec[k] for k in ("name", "model", "system", "tools")}
+    keep = {k: spec.get(k) for k in ("name", "description", "model", "system", "tools")}
     return hashlib.sha256(json.dumps(keep, sort_keys=True).encode()).hexdigest()[:16]
 
 
@@ -104,6 +105,7 @@ def ensure_skill(client: Anthropic, spec: dict, state: dict) -> str:
 def ensure_agent(client: Anthropic, spec: dict, state: dict, skill_id: str):
     fields = dict(
         name=spec["name"],
+        description=spec["description"],
         model=spec["model"],
         system=spec["system"],
         tools=spec["tools"],
@@ -144,6 +146,13 @@ def pick_window(state: dict, hours: float | None) -> tuple[datetime, datetime, s
     return end - timedelta(hours=24), end, "first run: last 24 hours"
 
 
+def call_message(spec: dict, start: datetime, end: datetime) -> str:
+    """The call contract every collector accepts; the coordinator sends the same shape."""
+    return (f"Collect for this window and follow your skill: a full pass of every source, then only your top 5.\n"
+            f"WINDOW_START={iso_z(start)}\nWINDOW_END={iso_z(end)}\n"
+            f"OUTPUT_PATH=/mnt/session/outputs/{spec['output_file']}")
+
+
 def run_session(client: Anthropic, spec: dict, agent, environment_id: str,
                 start: datetime, end: datetime) -> Path:
     window = f"WINDOW_START={iso_z(start)}  WINDOW_END={iso_z(end)}"
@@ -155,8 +164,7 @@ def run_session(client: Anthropic, spec: dict, agent, environment_id: str,
     )
     print(f"\nSession {session.id}\nTrace: https://platform.claude.com/workspaces/default/agents/sessions/{session.id}")
     print(f"Window: {window}\n")
-    message = (f"Collect for this window and follow your skill.\n{window}\n"
-               f"Write /mnt/session/outputs/{spec['output_file']} and reply with your summary.")
+    message = call_message(spec, start, end)
     with client.beta.sessions.events.stream(session_id=session.id) as stream:
         client.beta.sessions.events.send(
             session_id=session.id,
@@ -203,15 +211,53 @@ def run_session(client: Anthropic, spec: dict, agent, environment_id: str,
     return out_dir
 
 
-def check_output(spec: dict, out_dir: Path) -> bool:
-    path = out_dir / spec["output_file"]
-    if not path.exists():
-        print(f"CHECK: {spec['output_file']} missing")
-        return False
-    data = json.loads(path.read_text())
+STOPWORDS = {"the", "and", "for", "with", "from", "that", "this", "its", "new", "into", "over",
+              "after", "about", "are", "was", "will", "has", "have", "now", "how", "why", "what"}
+
+
+def title_words(title: str) -> set:
+    return {w for w in re.findall(r"[a-z0-9]+", (title or "").lower()) if len(w) > 2 and w not in STOPWORDS}
+
+
+def duplicate_problems(items: list) -> list:
+    """Story-level duplicate check: shared story_key, shared URL (incl. also_seen_at), or near-identical titles."""
+    problems, seen_keys, seen_urls = [], {}, {}
+    for i, it in enumerate(items, 1):
+        key = (it.get("story_key") or "").strip().lower()
+        if not key:
+            problems.append(f"item {i} has no story_key")
+        elif key in seen_keys:
+            problems.append(f"items {seen_keys[key]} and {i} share story_key '{key}'")
+        else:
+            seen_keys[key] = i
+        for url in [it.get("url")] + list(it.get("also_seen_at") or []):
+            u = (url or "").rstrip("/").lower()
+            if not u:
+                continue
+            if u in seen_urls and seen_urls[u] != i:
+                problems.append(f"items {seen_urls[u]} and {i} share the link {u}")
+            seen_urls.setdefault(u, i)
+    return problems
+
+
+def similar_title_warnings(items: list) -> list:
+    """Advisory only: titles that share most of their words. A shared story_key or link is a hard
+    failure above; similar titles alone are not, because two different launches from one company
+    ("Google publishes Gemini Titanium post" / "... Gemini Decision 2 post") read alike."""
+    warnings = []
+    for a in range(len(items)):
+        for b in range(a + 1, len(items)):
+            wa, wb = title_words(items[a].get("title")), title_words(items[b].get("title"))
+            if wa and wb and len(wa & wb) / len(wa | wb) >= 0.5:
+                warnings.append(f"items {a + 1} and {b + 1} have similar titles; confirm they are different stories")
+    return warnings
+
+
+def validate_output(spec: dict, data: dict) -> list:
+    """All checks on one collector's output; returns a list of problems (empty means passed)."""
     items = data.get("items", [])
     start = datetime.fromisoformat(data["window"]["start"].replace("Z", "+00:00"))
-    problems = []
+    problems = duplicate_problems(items)
     if len(items) > 5:
         problems.append(f"{len(items)} items, max is 5")
     max_anthropic = spec.get("max_anthropic_items")
@@ -236,7 +282,29 @@ def check_output(spec: dict, out_dir: Path) -> bool:
             problems.append(f"item {i} has no published_at")
     if not data.get("collector_summary"):
         problems.append("no collector_summary")
-    print(f"CHECK: {len(items)} items, {data.get('candidates_considered', '?')} candidates scored")
+    # Full pass: every required source must appear in sources_checked (ok, empty or failed).
+    checked = " | ".join(str(s.get("source", "")).lower() for s in data.get("sources_checked", []))
+    missing = [s for s in spec.get("required_sources", []) if s.lower() not in checked]
+    if missing:
+        problems.append("sources not checked (full pass required): " + ", ".join(missing))
+    # Lane-specific minimums, e.g. the GPU collector's retail items.
+    for field, (key, value, minimum) in (spec.get("min_items_where") or {}).items():
+        n = sum(1 for it in items if str(it.get(key, "")).lower() == value)
+        if n < minimum:
+            problems.append(f"{n} {field} items, at least {minimum} required")
+    return problems
+
+
+def check_output(spec: dict, out_dir: Path) -> bool:
+    path = out_dir / spec["output_file"]
+    if not path.exists():
+        print(f"CHECK: {spec['output_file']} missing")
+        return False
+    data = json.loads(path.read_text())
+    problems = validate_output(spec, data)
+    print(f"CHECK: {len(data.get('items', []))} items, {data.get('candidates_considered', '?')} candidates scored")
+    for w in similar_title_warnings(data.get("items", [])):
+        print(f"CHECK WARNING: {w}")
     print("CHECK: " + ("passed" if not problems else "FAILED: " + "; ".join(problems)))
     return not problems
 
@@ -251,6 +319,8 @@ def main() -> None:
 
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     spec = importlib.import_module(args.collector).SPEC
+    if spec.get("status") == "planned":
+        raise SystemExit(f"{spec['name']} is still a plan (status 'planned'); see its skill and plan doc.")
     load_key()
     client = Anthropic()
 
