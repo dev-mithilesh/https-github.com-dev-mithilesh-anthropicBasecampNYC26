@@ -1,5 +1,5 @@
 ---
-name: newsagent-collector
+name: news-collector
 description: Collect and verify recent AI news within a requested date window across four areas: model releases, research papers and benchmarks, open-source models and tools, and industry product, infrastructure, and policy updates. Use for source-backed reporting with dates, status, and direct links.
 ---
 
