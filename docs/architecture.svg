@@ -105,9 +105,9 @@
     <text x="722" y="546" class="m">Skill: pavan4awsus-debug</text>
   </g>
   <g>
-    <rect x="928" y="372" width="212" height="190" rx="12" class="plan"/>
+    <rect x="928" y="372" width="212" height="190" rx="12" class="box"/>
     <text x="944" y="398" class="h">GPU Pricing</text>
-    <text x="944" y="418" class="tag" fill="#9aa0c7">PLANNED, NOT CALLED YET</text>
+    <text x="944" y="418" class="tag" fill="#34d399">BETA</text>
     <text x="944" y="438" class="m">Haiku 5.5, medium</text>
     <text x="944" y="460" class="t">Retail cards 16 to 32 GB VRAM</text>
     <text x="944" y="478" class="t">plus cloud GPU rentals (AWS,</text>
@@ -120,6 +120,7 @@
   <path d="M362,562 L362,612" class="line" marker-end="url(#arrow)"/>
   <path d="M584,562 L584,612" class="line" marker-end="url(#arrow)"/>
   <path d="M806,562 L806,612" class="line" marker-end="url(#arrow)"/>
+  <path d="M1034,562 L1034,612" class="line" marker-end="url(#arrow)"/>
   <rect x="34" y="574" width="1112" height="22" rx="6" fill="#0a0b16"/>
   <text x="590" y="590" text-anchor="middle" class="t">Every collector: one skill, a FULL pass of all its sources on every call, weighted scoring, de-duplication by story, then ONLY its top 5 items plus a short summary.</text>
   <rect x="40" y="616" width="1100" height="44" rx="10" class="box"/>

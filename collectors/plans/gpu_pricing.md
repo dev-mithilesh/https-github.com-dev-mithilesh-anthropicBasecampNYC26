@@ -1,6 +1,6 @@
 # Plan: GPU Pricing Collector
 
-**Owner:** Gio. **Status:** planned (scaffold only). **Method:** same as the Social Media Collector prototype (beta): minimal agent on Haiku 5.5 at medium effort with reasoning, knowledge in the skill, the standard call contract, a full pass of every source on every run, de-duplication by story, weighted top 5 with its own summary, output checked by `run_collector.py`.
+**Owner:** Gio. **Status:** beta since 2026-12-16 (steps G1, G3, G4 and G5 done; G2 price history, G6, G7 and G8 still open, so current prices are reported as baseline items). **Method:** same as the Social Media Collector prototype (beta): minimal agent on Haiku 5.5 at medium effort with reasoning, knowledge in the skill, the standard call contract, a full pass of every source on every run, de-duplication by story, weighted top 5 with its own summary, output checked by `run_collector.py`.
 
 Files scaffolded:
 

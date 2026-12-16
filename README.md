@@ -19,7 +19,7 @@ The diagram source is [`docs/architecture.svg`](docs/architecture.svg).
 | Swarmmaster (`swarm/`) | Beta | Calls every collector in parallel, checks each returns at most 5 items, removes cross-collector duplicates, writes the report |
 | Social Media Collector | Beta, the reference build | Top AI general news people are discussing (Hacker News, Lobsters, web search for X, Reddit and LinkedIn chatter) plus Anthropic's official announcements, at most 2 of them |
 | Video Collector | Beta | Top AI topics from 29 vetted AI YouTube channels (public RSS feeds), at most one video per channel; built by Kevin |
-| GPU Pricing Collector | Planned | Retail graphics cards with 16 to 32 GB of VRAM and cloud GPU rental prices; at least 2 of 5 items retail |
+| GPU Pricing Collector | Beta | Retail graphics cards with 16 to 32 GB of VRAM (consumer NVIDIA) and cloud GPU rental prices (AWS, SkyPilot catalog, Vast.ai); at least 2 of 5 items retail. Reports current prices as baseline items until price history is wired |
 | Stocks Collector | Beta, wraps the team skill | AI stock moves with their causes and market-moving AI industry news, from Mithilesh's `skills/stocks-collector/` (price script plus themed searches). News only: no buy or sell picks |
 | News Collector | Beta, wraps the team skill | Source-backed AI news: model releases, research, open source, industry and policy, from `skills/news-collector/` (pavan4awsus-debug) |
 | News site (`swarm/pages.py`) | Beta | One page per run, full run history, search, sidebar, dark AI theme; a tab for every collector (ones not in a run say why); `demo.html` is the whole site in one file |
